@@ -160,17 +160,25 @@
       <h1>PyClip Web</h1>
       <div class="sub" id="hdrSub">98 моделей • 1178 блоків • Uces.xml</div>
     </div>
-    <div id="statusBadge" class="badge">Не підключено</div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="btnLang" style="padding:4px 8px;font-size:11px;border-radius:999px;">UK</button>
+      <div id="statusBadge" class="badge">Не підключено</div>
+    </div>
   </header>
 
   <!-- VIEW 1: HOME -->
   <section id="view-home">
     <div class="card">
       <div class="sub" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.04em;">1. Тип підключення</div>
-      <div class="grid3" style="margin-bottom:8px;">
-        <button id="connBle" class="conn-btn">🔵<span>BLE ELM327</span></button>
-        <button id="connDemo" class="conn-btn">🟠<span>Демо-режим</span></button>
+      <div class="grid4" style="margin-bottom:8px;">
+        <button id="connBle" class="conn-btn">🔵<span>BLE</span></button>
+        <button id="connWifi" class="conn-btn">📶<span>Wi‑Fi</span></button>
+        <button id="connDemo" class="conn-btn">🟠<span>Демо</span></button>
         <button id="connTerm" class="conn-btn">⌨️<span>Термінал</span></button>
+      </div>
+      <div id="wifiBar" class="hidden" style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
+        <input id="wifiUrl" type="text" value="ws://192.168.0.10:8765" placeholder="ws://192.168.0.10:8765" style="padding:7px 9px;font-size:12px;font-family:ui-monospace,monospace;" />
+        <button id="btnWifiGo" class="primary" style="padding:7px 10px;font-size:12px;white-space:nowrap;">OK</button>
       </div>
       <div class="grid4">
         <div class="stat"><div class="lbl">АКБ</div><div class="val" id="b-volt">—</div></div>
@@ -339,7 +347,7 @@
   let liveId = {}, livePr = {}, liveEt = {}, liveDtc = [];
   let cmdResults = {};
   let activeScreenIdx = 0;
-  let txChar = null, rxChar = null, isDemo = false, connMode = 'off';
+  let txChar = null, rxChar = null, wsSock = null, isDemo = false, connMode = 'off', curLang = 'uk', ruDict = null;
   let rxBuffer = '', pendingResolve = null;
   let autoTimer = null, kaTimer = null, scanning = false, lastViewBeforeTerm = 'home';
   let currentProtoCmd = '';
@@ -504,9 +512,10 @@
   function setConnUI(mode) {
     connMode = mode;
     const b = $('statusBadge');
-    b.textContent = mode === 'ble' ? 'BLE підключено' : (mode === 'demo' ? 'Демо-режим' : 'Не підключено');
-    b.className = 'badge ' + (mode === 'ble' ? 'ok' : (mode === 'demo' ? 'demo' : ''));
+    b.textContent = mode === 'ble' ? 'BLE підключено' : (mode === 'wifi' ? 'Wi‑Fi підключено' : (mode === 'demo' ? 'Демо-режим' : 'Не підключено'));
+    b.className = 'badge ' + ((mode === 'ble' || mode === 'wifi') ? 'ok' : (mode === 'demo' ? 'demo' : ''));
     $('connBle').classList.toggle('active', mode === 'ble');
+    $('connWifi').classList.toggle('active', mode === 'wifi');
     $('connDemo').classList.toggle('active', mode === 'demo');
     const en = mode !== 'off';
     ['btnPollOnce','btnPollAuto','btnSend'].forEach(id => $(id).disabled = !en);
@@ -519,6 +528,14 @@
       const resp = demoResp(cmd);
       log('< ' + resp.replace(/\r/g, ' '), 'rx');
       return resp;
+    }
+    if (connMode === 'wifi' && wsSock && wsSock.readyState === 1) {
+      rxBuffer = '';
+      wsSock.send(cmd + '\r');
+      return await new Promise(res => {
+        pendingResolve = res;
+        setTimeout(() => { if (pendingResolve) { pendingResolve(rxBuffer); pendingResolve = null; } }, timeoutMs);
+      });
     }
     if (!txChar) return '';
     rxBuffer = '';
@@ -751,28 +768,28 @@
     let actHtml = '';
     if (liveDtc.length) {
       actHtml = `<div class="sub" style="margin:4px 0 6px;color:var(--err);">Активні / збережені (${liveDtc.length}):</div>` +
-        liveDtc.map(d => `<div class="dtc-item active-dtc"><div class="dtc-code">${d.code}</div><div class="dtc-desc">${d.name}</div></div>`).join('');
+        liveDtc.map(d => `<div class="dtc-item active-dtc"><div class="dtc-code">${d.code}</div><div class="dtc-desc">${tr(d.name)}</div></div>`).join('');
     }
     const dfList = (currentEcu.defaults || []).filter(match);
     $('sub-df').innerHTML = dtcBtns + actHtml + `<div class="sub" style="margin:6px 0;">Довідник помилок блоку (${dfList.length}):</div>` +
-      dfList.map(x => `<div class="dtc-item"><div class="dtc-code">${x.code}</div><div class="dtc-desc">${x.name}</div></div>`).join('');
+      dfList.map(x => `<div class="dtc-item"><div class="dtc-code">${x.code}</div><div class="dtc-desc">${tr(x.name)}</div></div>`).join('');
 
     // ID
     const idList = (currentEcu.ident || []).filter(match);
     $('sub-id').innerHTML = idList.length ? idList.map(x => `
-      <div class="param-row"><span class="param-code">${x.code}</span><div class="param-name"><div>${x.name}</div><div class="param-formula">${x.formula||''}</div></div><span class="param-val">${liveId[x.code]!==undefined?liveId[x.code]:'—'}</span></div>`).join('') : '<div class="sub">Порожньо.</div>';
+      <div class="param-row"><span class="param-code">${x.code}</span><div class="param-name"><div>${tr(x.name)}</div><div class="param-formula">${x.formula||''}</div></div><span class="param-val">${liveId[x.code]!==undefined?liveId[x.code]:'—'}</span></div>`).join('') : '<div class="sub">Порожньо.</div>';
 
     // PR
     const prList = (currentEcu.params || []).filter(match);
     $('sub-pr').innerHTML = prList.length ? prList.map(p => `
-      <div class="param-row"><span class="param-code">${p.code}</span><div class="param-name"><div>${p.name}</div><div class="param-formula">${p.formula||''}</div></div><span class="param-val">${livePr[p.code]!==undefined?livePr[p.code]:'—'} ${p.unit?'<span style="color:var(--muted);font-weight:400;">'+p.unit+'</span>':''}</span></div>`).join('') : '<div class="sub">Немає параметрів.</div>';
+      <div class="param-row"><span class="param-code">${p.code}</span><div class="param-name"><div>${tr(p.name)}</div><div class="param-formula">${p.formula||''}</div></div><span class="param-val">${livePr[p.code]!==undefined?livePr[p.code]:'—'} ${p.unit?'<span style="color:var(--muted);font-weight:400;">'+p.unit+'</span>':''}</span></div>`).join('') : '<div class="sub">Немає параметрів.</div>';
 
     // ET
     const etList = (currentEcu.states || []).filter(match);
     $('sub-et').innerHTML = etList.length ? etList.map(s => {
       const val = liveEt[s.code];
       const cls = val && (val.toUpperCase().includes('ACTIF') || val === '1' || val.toUpperCase().includes('OUI')) ? 'et-on' : 'et-off';
-      return `<div class="param-row"><span class="param-code">${s.code}</span><div class="param-name"><div>${s.name}</div><div class="param-formula">${s.formula||''}</div></div><span class="param-val ${cls}">${val!==undefined?val:'—'}</span></div>`;
+      return `<div class="param-row"><span class="param-code">${s.code}</span><div class="param-name"><div>${tr(s.name)}</div><div class="param-formula">${s.formula||''}</div></div><span class="param-val ${cls}">${val!==undefined?val:'—'}</span></div>`;
     }).join('') : '<div class="sub">Немає станів.</div>';
 
     // Screens
@@ -792,7 +809,7 @@
         if (it.kind === 'id' && liveId[it.code]!==undefined) v = liveId[it.code];
         if (it.kind === 'pr' && livePr[it.code]!==undefined) v = livePr[it.code] + (it.unit?' '+it.unit:'');
         if (it.kind === 'et' && liveEt[it.code]!==undefined) v = liveEt[it.code];
-        return `<div class="param-row"><span class="param-code">${it.code}</span><span class="param-name">${it.name}</span><span class="param-val">${v}</span></div>`;
+        return `<div class="param-row"><span class="param-code">${it.code}</span><span class="param-name">${tr(it.name)}</span><span class="param-val">${v}</span></div>`;
       }).join('');
       $('sub-sc').innerHTML = `<div style="margin-bottom:8px;">${pills}</div>${itemsHtml || '<div class="sub">Порожній екран.</div>'}`;
     }
@@ -815,8 +832,8 @@
           <span class="param-code">${c.code} [${c.type||'CMD'}] ${hex?'• '+hex:''}${hasParams?' • +arg':''}</span>
           ${hex ? `<button class="danger" style="padding:5px 10px; font-size:11px;" onclick="execCmd('${c.code}','${hex}','${(c.pre||'').replace(/'/g,'')}')">Виконати</button>` : '<span class="sub">немає HEX</span>'}
         </div>
-        <div class="cmd-title">${c.name}</div>
-        ${c.pre ? `<div class="cmd-sub">Умова: ${c.pre}</div>` : ''}
+        <div class="cmd-title">${tr(c.name)}</div>
+        ${c.pre ? `<div class="cmd-sub">${curLang==='ru'?'Условие':'Умова'}: ${tr(c.pre)}</div>` : ''}
         ${pHtml}
         ${hasParams ? `<div class="param-formula" id="cmdprev_${c.code}" style="margin-top:6px;color:var(--blue);">TX: ${buildCmdHex(hex, c.params, c.code)}</div>` : ''}
         ${resHtml}
@@ -836,8 +853,8 @@
             <span class="param-code" style="color:var(--blue);">МАЙСТЕР: ${activeScenario.id} (Крок ${activeScenarioStep+1}/${cmdsArr.length})</span>
             <button style="padding:3px 8px;font-size:11px;" onclick="closeScenario()">✕</button>
           </div>
-          <div class="cmd-title">Команда: ${curCmd} ${cObj ? '— '+cObj.name : ''}</div>
-          ${cObj && cObj.pre ? `<div class="cmd-sub">Умова: ${cObj.pre}</div>` : ''}
+          <div class="cmd-title">Команда: ${curCmd} ${cObj ? '— '+tr(cObj.name) : ''}</div>
+          ${cObj && cObj.pre ? `<div class="cmd-sub">${curLang==='ru'?'Условие':'Умова'}: ${tr(cObj.pre)}</div>` : ''}
           ${lastR ? `<div class="cmd-res ${lastR.ok?'ok':'err'}">${lastR.ok?'OK':'ПОМИЛКА'} • RX: ${lastR.rx}</div>` : ''}
           <div class="grid3" style="margin-top:8px;">
             <button onclick="stepScenario(-1)" ${activeScenarioStep===0?'disabled':''}>← Назад</button>
@@ -1027,6 +1044,68 @@
     $('pollStatus').textContent = `Застосовано фільтр: ATSH${tx||'—'} / ATCRA${rx||'RESET'}`;
   });
   $('btnSend').addEventListener('click', async () => { const c = $('cmdInput').value.trim(); if (!c) return; await sendCmd(c); $('cmdInput').value = ''; });
+
+
+  $('connWifi').addEventListener('click', () => {
+    $('wifiBar').classList.toggle('hidden');
+  });
+
+  $('btnWifiGo').addEventListener('click', async () => {
+    const url = ($('wifiUrl').value || '').trim();
+    if (!url) return;
+    try {
+      stopAuto(); stopKeepAlive(); isDemo = false;
+      if (wsSock) { try { wsSock.close(); } catch(e){} }
+      wsSock = new WebSocket(url);
+      wsSock.onopen = async () => {
+        log('Wi‑Fi WS підключено: ' + url, 'sys');
+        setConnUI('wifi');
+        await initBasicOBD();
+      };
+      wsSock.onmessage = e => {
+        rxBuffer += String(e.data || '');
+        if (rxBuffer.includes('>') && pendingResolve) {
+          log('< ' + rxBuffer.replace(/\r/g, ' '), 'rx');
+          pendingResolve(rxBuffer);
+          pendingResolve = null;
+        }
+      };
+      wsSock.onerror = () => {
+        log('Помилка Wi‑Fi WS: ' + url, 'sys');
+        setConnUI('off');
+      };
+      wsSock.onclose = () => {
+        if (connMode === 'wifi') setConnUI('off');
+      };
+    } catch (e) {
+      log('Wi‑Fi err: ' + e.message, 'sys');
+      setConnUI('off');
+    }
+  });
+
+  const tr = s => {
+    if (!s) return s;
+    const k = String(s).trim();
+    if (curLang === 'ru' && ruDict && ruDict[k]) return ruDict[k];
+    return s;
+  };
+
+  $('btnLang').addEventListener('click', async () => {
+    curLang = curLang === 'uk' ? 'ru' : 'uk';
+    $('btnLang').textContent = curLang.toUpperCase();
+    if (curLang === 'ru' && !ruDict) {
+      try {
+        const r = await fetch('./db/ru.json');
+        if (r.ok) ruDict = await r.json();
+      } catch(e) {}
+    }
+    const isRu = curLang === 'ru';
+    document.querySelector('[data-sub="df"]').textContent = isRu ? 'DE/DF (Ошибки)' : 'DE/DF (Помилки)';
+    document.querySelector('[data-sub="pr"]').textContent = isRu ? 'PR (Параметры)' : 'PR (Параметри)';
+    document.querySelector('[data-sub="et"]').textContent = isRu ? 'ET (Состояния)' : 'ET (Стани)';
+    document.querySelector('[data-sub="cmd"]').textContent = isRu ? 'Команды / Настройки' : 'Команди / Налаштування';
+    if (currentEcu) renderEcu();
+  });
 
   loadVehicles();
 </script>
