@@ -647,8 +647,9 @@
       setTimeout(() => {
         if (pendingResolve) {
           if (!rxBuffer) log('(таймаут — відповіді немає)', 'sys');
-          pendingResolve(rxBuffer);
+          const r = rxBuffer;
           pendingResolve = null;
+          r && r.includes('SEARCHING') ? setTimeout(() => res(r), 250) : res(r);
         }
       }, timeoutMs);
     });
@@ -685,13 +686,9 @@
 
   async function initBasicOBD() {
     currentProtoCmd = '';
-    for (const c of ['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP0']) await sendCmd(c, c === 'ATZ' ? 2200 : 1000);
-    const v = await sendCmd('ATRV'); const vm = v.match(/(\d+\.\d+)/); if (vm) $('b-volt').textContent = vm[1] + ' В';
-    const pr = await sendCmd('ATDP'); $('b-proto').textContent = pr.replace(/[\r>]/g,'').trim().slice(0,12) || 'AUTO';
-    const rpmB = hexToBytes(await sendCmd('010C'));
-    if (rpmB.length >= 4 && rpmB[0] === 0x41) $('b-rpm').textContent = Math.round(((rpmB[2]*256)+rpmB[3])/4);
-    const ectB = hexToBytes(await sendCmd('0105'));
-    if (ectB.length >= 3 && ectB[0] === 0x41) $('b-ect').textContent = (ectB[2]-40) + '°C';
+    for (const c of ['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP5']) await sendCmd(c, c === 'ATZ' ? 2500 : 1200);
+    const v = await sendCmd('ATRV', 1200); const vm = v.match(/(\d+\.\d+)/); if (vm) $('b-volt').textContent = vm[1] + ' В';
+    const pr = await sendCmd('ATDP', 1200); $('b-proto').textContent = pr.replace(/[\r>]/g,'').trim().slice(0,12) || 'KWP2000';
   }
 
   $('connDemo').addEventListener('click', async () => {
