@@ -642,7 +642,15 @@
         await txChar.writeValue(payload);
       }
     } catch (e) {
-      log('Помилка запису BLE: ' + (e.message || e), 'sys');
+      const msg = e.message || String(e);
+      log('Помилка запису BLE: ' + msg, 'sys');
+      if (msg.includes('disconnected') || msg.includes('GATT Server')) {
+        scanning = false;
+        stopAuto();
+        stopKeepAlive();
+        txChar = null; rxChar = null;
+        setConnUI('off');
+      }
       return '';
     }
     return await new Promise(res => {
@@ -745,7 +753,10 @@
       rxChar.addEventListener('characteristicvaluechanged', e => {
         const chunk = new TextDecoder().decode(e.target.value);
         rxBuffer += chunk;
-        if (chunk) log('< ' + chunk.replace(/\r/g, ' ').replace(/\n/g, ''), 'rx');
+        const clean = chunk.replace(/\r/g, ' ').replace(/\n/g, '').trim();
+        if (clean && !/^410D00$/i.test(clean)) {
+          log('< ' + clean, 'rx');
+        }
         if (rxBuffer.includes('>') && pendingResolve) { pendingResolve(rxBuffer); pendingResolve = null; }
       });
       setConnUI('ble'); await initBasicOBD();
@@ -850,7 +861,8 @@
     scanning = false;
     $('scanProgressCard').classList.add('hidden');
     if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
-    $('scanSummary').textContent = `${stopped ? 'Зупинено • ' : ''}Перевірено унікальних адрес: ${targets.length} (з ${ecus.length} записів) • Відповіло: ${answered} • Помилок: ${totalErrs}`;
+    const discNote = (connMode === 'off') ? 'BLE обірвався (перепідключіть) • ' : '';
+    $('scanSummary').textContent = `${discNote}${stopped ? 'Зупинено • ' : ''}Перевірено унікальних адрес: ${targets.length} (з ${ecus.length} записів) • Відповіло: ${answered} • Помилок: ${totalErrs}`;
   }
 
   function renderScanResults() {
