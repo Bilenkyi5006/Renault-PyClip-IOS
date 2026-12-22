@@ -247,7 +247,10 @@
       <div class="sub">Використовуємо точні адреси та протокол з Uces.xml.</div>
     </div>
 
-    <button id="btnDirectS2000" class="ok" style="width:100%;margin-bottom:8px;" onclick="openDirectS2000()">⚡ Відкрити двигун S2000 (0x7A) напряму</button>
+    <div class="grid2" style="margin-bottom:8px;">
+      <button id="btnDirectS2000" class="ok" onclick="openDirectS2000()">⚡ Двигун S2000 (0x7A)</button>
+      <button id="btnDirectABS" class="primary" onclick="openDirectABS()">🛞 Блок ABS (0x01)</button>
+    </div>
     <div id="scanSummary" class="sub" style="margin-bottom:8px;"></div>
     <div id="scanResults"></div>
   </section>
@@ -712,6 +715,7 @@
     homeBusy = false;
   }
 
+  let homeSessReady = false;
   async function homePollLoop() {
     const onHome = !$('view-home').classList.contains('hidden');
     if (!onHome || scanning || autoTimer || connMode === 'off') {
@@ -724,18 +728,36 @@
       const vm = v.match(/(\d+\.\d+)/);
       if (vm) $('b-volt').textContent = vm[1] + ' В';
 
-      const rpmResp = await sendCmd('010C', 1000);
-      const rb = hexToBytes(rpmResp);
-      if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
-        $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
+      if (!homeSessReady) {
+        if (currentProtoCmd !== 'ATSP5') {
+          await sendCmd('ATSP5', 900);
+          currentProtoCmd = 'ATSP5';
+        }
+        await sendCmd('ATSH817AF1', 800);
+        const s = await sendCmd('10C0', 1800);
+        if (s && (/50|BUS INIT:\s*OK/i.test(s) || isDemo)) {
+          homeSessReady = true;
+        }
       }
 
-      const ectResp = await sendCmd('0105', 1000);
-      const eb = hexToBytes(ectResp);
-      if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
-        $('b-ect').textContent = (eb[2] - 40) + ' °C';
+      if (homeSessReady || isDemo) {
+        const rpmResp = await sendCmd('010C', 1000);
+        const rb = hexToBytes(rpmResp);
+        if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
+          $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
+        } else if (/NO DATA|ERROR|STOPPED/i.test(rpmResp)) {
+          homeSessReady = false;
+        }
+
+        const ectResp = await sendCmd('0105', 1000);
+        const eb = hexToBytes(ectResp);
+        if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
+          $('b-ect').textContent = (eb[2] - 40) + ' °C';
+        }
       }
-    } catch (e) {}
+    } catch (e) {
+      homeSessReady = false;
+    }
     homeBusy = false;
     // Wait AFTER previous commands finish (prevents overlapping BLE requests)
     if (connMode !== 'off') homeTimer = setTimeout(homePollLoop, 1000);
@@ -853,6 +875,23 @@
       await window.openEcu(target.id, target.file);
     } else {
       alert('У вибраній моделі не знайдено блок S2000 (10202).');
+    }
+  };
+
+  window.openDirectABS = async () => {
+    scanning = false;
+    stopHomePoll();
+    if ($('btnRescan')) $('btnRescan').disabled = false;
+    if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
+    if (connMode === 'off') { isDemo = true; setConnUI('demo'); await initBasicOBD(); }
+    const ecus = (currentVeh && currentVeh.ecus) || [];
+    const target = ecus.find(e => ((e.proto && e.proto.targetAddr) || '').toUpperCase() === '01') ||
+                   ecus.find(e => String(e.fam) === '2') ||
+                   ecus.find(e => (e.name || '').toUpperCase().includes('ABS'));
+    if (target) {
+      await window.openEcu(target.id, target.file);
+    } else {
+      alert('У вибраній моделі не знайдено блок ABS (0x01).');
     }
   };
 
