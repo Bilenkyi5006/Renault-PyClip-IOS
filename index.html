@@ -173,6 +173,17 @@
       background: var(--card2); border: 1px solid var(--border); color: var(--text);
     }
     .mod-btn.active { border-color: var(--accent); background: rgba(240,136,62,.16); color: var(--accent); }
+    .ecu-menu-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .ecu-menu-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      background: #1c2128; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 13px; font-weight: 600; color: var(--text);
+    }
+    .ecu-menu-btn:active { background: #262c36; border-color: var(--blue); }
+    .ecu-menu-code {
+      font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent);
+      min-width: 42px; font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -198,15 +209,10 @@
   <section id="view-home">
     <div class="card">
       <div class="sub" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.04em;">1. Тип підключення</div>
-      <div class="grid4" style="margin-bottom:8px;">
+      <div class="grid3" style="margin-bottom:8px;">
         <button id="connBle" class="conn-btn">🔵<span>BLE</span></button>
-        <button id="connWifi" class="conn-btn">📶<span>Wi‑Fi</span></button>
         <button id="connDemo" class="conn-btn">🟠<span>Демо</span></button>
         <button id="connTerm" class="conn-btn">⌨️<span>Термінал</span></button>
-      </div>
-      <div id="wifiBar" class="hidden" style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
-        <input id="wifiUrl" type="text" value="ws://192.168.0.10:8765" placeholder="ws://192.168.0.10:8765" style="padding:7px 9px;font-size:12px;font-family:ui-monospace,monospace;" />
-        <button id="btnWifiGo" class="primary" style="padding:7px 10px;font-size:12px;white-space:nowrap;">OK</button>
       </div>
       <div class="grid4">
         <div class="stat"><div class="lbl">АКБ</div><div class="val" id="b-volt">—</div></div>
@@ -247,10 +253,6 @@
       <div class="sub">Використовуємо точні адреси та протокол з Uces.xml.</div>
     </div>
 
-    <div class="grid2" style="margin-bottom:8px;">
-      <button id="btnDirectS2000" class="ok" onclick="openDirectS2000()">⚡ Двигун S2000 (0x7A)</button>
-      <button id="btnDirectABS" class="primary" onclick="openDirectABS()">🛞 Блок ABS (0x01)</button>
-    </div>
     <div id="scanSummary" class="sub" style="margin-bottom:8px;"></div>
     <div id="scanResults"></div>
   </section>
@@ -278,24 +280,27 @@
       </div>
     </div>
 
-    <div class="subtabs">
-      <div class="subtab active" data-sub="df">DE/DF (Помилки)</div>
-      <div class="subtab" data-sub="id">ID</div>
-      <div class="subtab" data-sub="pr">PR (Параметри)</div>
-      <div class="subtab" data-sub="et">ET (Стани)</div>
-      <div class="subtab" data-sub="sc">Screens</div>
-      <div class="subtab" data-sub="cmd">Команди / Налаштування</div>
+    <div id="ecuMenuGrid" class="ecu-menu-list">
+      <button class="ecu-menu-btn" onclick="openEcuSub('df')"><span class="ecu-menu-code">DE</span><span>Помилки блоку (Device errors)</span></button>
+      <button class="ecu-menu-btn" onclick="openEcuSub('id')"><span class="ecu-menu-code">ID</span><span>Ідентифікація (Identifications)</span></button>
+      <button class="ecu-menu-btn" onclick="openEcuSub('pr')"><span class="ecu-menu-code">PR</span><span>Параметри (Live parameters)</span></button>
+      <button class="ecu-menu-btn" onclick="openEcuSub('et')"><span class="ecu-menu-code">SY</span><span>Стани системи (System state)</span></button>
+      <button class="ecu-menu-btn" onclick="openEcuSub('sc')"><span class="ecu-menu-code">LC</span><span>Екрани / Конфігурація (System configuration)</span></button>
+      <button class="ecu-menu-btn" onclick="openEcuSub('cmd')"><span class="ecu-menu-code">ECM</span><span>Команди / Скидання / Налаштування</span></button>
     </div>
 
-    <input id="innerSearch" type="search" placeholder="Фільтр по коду, назві, HEX..." style="margin-bottom:6px;" />
-    <div id="pollStatus" class="sub" style="margin-bottom:6px;"></div>
+    <div id="ecuSubWrap" class="hidden">
+      <button onclick="backToEcuMenu()" style="width:100%;margin-bottom:8px;text-align:left;padding:8px 12px;font-size:12px;">← Меню блоку</button>
+      <input id="innerSearch" type="search" placeholder="Фільтр по коду, назві, HEX..." style="margin-bottom:6px;" />
+      <div id="pollStatus" class="sub" style="margin-bottom:6px;"></div>
 
-    <div id="sub-df"></div>
-    <div id="sub-id" class="hidden"></div>
-    <div id="sub-pr" class="hidden"></div>
-    <div id="sub-et" class="hidden"></div>
-    <div id="sub-sc" class="hidden"></div>
-    <div id="sub-cmd" class="hidden"></div>
+      <div id="sub-df" class="hidden"></div>
+      <div id="sub-id" class="hidden"></div>
+      <div id="sub-pr" class="hidden"></div>
+      <div id="sub-et" class="hidden"></div>
+      <div id="sub-sc" class="hidden"></div>
+      <div id="sub-cmd" class="hidden"></div>
+    </div>
   </section>
 
   <!-- VIEW 4: TERMINAL -->
@@ -337,7 +342,7 @@
         <button id="obdFreezeBtn">Стоп-кадр (02)</button>
         <button class="danger" id="obdClearDtc">Скинути (04)</button>
       </div>
-      <div id="obdStatus" class="sub" style="margin-top:8px;">Підключіть BLE / Wi‑Fi або Демо-режим на головному екрані.</div>
+      <div id="obdStatus" class="sub" style="margin-top:8px;">Підключіть BLE або Демо-режим на головному екрані.</div>
     </div>
     <div id="obdVinBox" class="card hidden" style="padding:8px 12px;font-family:ui-monospace,monospace;font-size:12px;"></div>
     <div id="obdLiveGrid" class="obd-grid"></div>
@@ -441,7 +446,7 @@
   let liveId = {}, livePr = {}, liveEt = {}, liveDtc = [];
   let cmdResults = {};
   let activeScreenIdx = 0;
-  let txChar = null, rxChar = null, wsSock = null, isDemo = false, connMode = 'off', curLang = 'uk', ruDict = null;
+  let txChar = null, rxChar = null, isDemo = false, connMode = 'off', curLang = 'uk', ruDict = null;
   let rxBuffer = '', pendingResolve = null;
   let autoTimer = null, kaTimer = null, homeTimer = null, homeBusy = false, scanning = false, lastViewBeforeTerm = 'home';
   let currentProtoCmd = '';
@@ -549,8 +554,11 @@
     } else {
       if (target) await sendCmd(`ATSH81${target}${tool}`, 900);
     }
-    if (p.startSess) {
-      await sendCmd(p.startSess, 3500);
+    const noSessAddrs = ['01', '26', '2C', '29'];
+    if (p.startSess && !noSessAddrs.includes(target)) {
+      await sendCmd(p.startSess, 2500);
+    } else if (noSessAddrs.includes(target)) {
+      await sendCmd('2180', 1800);
     }
   }
 
@@ -605,10 +613,9 @@
   function setConnUI(mode) {
     connMode = mode;
     const b = $('statusBadge');
-    b.textContent = mode === 'ble' ? 'BLE підключено' : (mode === 'wifi' ? 'Wi‑Fi підключено' : (mode === 'demo' ? 'Демо-режим' : 'Не підключено'));
-    b.className = 'badge ' + ((mode === 'ble' || mode === 'wifi') ? 'ok' : (mode === 'demo' ? 'demo' : ''));
+    b.textContent = mode === 'ble' ? 'BLE підключено' : (mode === 'demo' ? 'Демо-режим' : 'Не підключено');
+    b.className = 'badge ' + (mode === 'ble' ? 'ok' : (mode === 'demo' ? 'demo' : ''));
     $('connBle').classList.toggle('active', mode === 'ble');
-    $('connWifi').classList.toggle('active', mode === 'wifi');
     $('connDemo').classList.toggle('active', mode === 'demo');
     const en = mode !== 'off';
     ['btnPollOnce','btnPollAuto','btnSend'].forEach(id => $(id).disabled = !en);
@@ -621,14 +628,6 @@
       const resp = demoResp(cmd);
       log('< ' + resp.replace(/\r/g, ' '), 'rx');
       return resp;
-    }
-    if (connMode === 'wifi' && wsSock && wsSock.readyState === 1) {
-      rxBuffer = '';
-      wsSock.send(cmd + '\r');
-      return await new Promise(res => {
-        pendingResolve = res;
-        setTimeout(() => { if (pendingResolve) { pendingResolve(rxBuffer); pendingResolve = null; } }, timeoutMs);
-      });
     }
     if (!txChar) return '';
     rxBuffer = '';
@@ -741,18 +740,18 @@
       }
 
       if (homeSessReady || isDemo) {
-        const rpmResp = await sendCmd('010C', 1000);
-        const rb = hexToBytes(rpmResp);
-        if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
-          $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
-        } else if (/NO DATA|ERROR|STOPPED/i.test(rpmResp)) {
+        // Sagem S2000 live frame 21A2 (confirmed in PyClip ecu_log.txt)
+        const a2 = await sendCmd('21A2', 1100);
+        const b = hexToBytes(a2);
+        if (b.length >= 18 && b[0] === 0x61 && b[1] === 0xA2) {
+          // Byte 11..12 (index 10,11) ~ RPM; Byte 17 (index 16) ~ Coolant Temp (-40)
+          const rawRpm = (b[10] << 8) | b[11];
+          if (rawRpm > 0 && rawRpm < 9000) $('b-rpm').textContent = rawRpm + ' об/хв';
+          else $('b-rpm').textContent = '0 об/хв';
+          const ect = b[16] - 40;
+          if (ect >= -40 && ect <= 140) $('b-ect').textContent = ect + ' °C';
+        } else if (/NO DATA|ERROR|STOPPED/i.test(a2)) {
           homeSessReady = false;
-        }
-
-        const ectResp = await sendCmd('0105', 1000);
-        const eb = hexToBytes(ectResp);
-        if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
-          $('b-ect').textContent = (eb[2] - 40) + ' °C';
         }
       }
     } catch (e) {
@@ -861,40 +860,6 @@
     $('btnStopScan').addEventListener('click', () => { scanning = false; });
   }
 
-  window.openDirectS2000 = async () => {
-    scanning = false;
-    if ($('btnRescan')) $('btnRescan').disabled = false;
-    if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
-    if (connMode === 'off') { isDemo = true; setConnUI('demo'); await initBasicOBD(); }
-    const ecus = (currentVeh && currentVeh.ecus) || [];
-    const target = ecus.find(e => String(e.id) === '10202') ||
-                   ecus.find(e => String(e.id) === '10203') ||
-                   ecus.find(e => ((e.proto && e.proto.targetAddr) || '').toUpperCase() === '7A') ||
-                   ecus[0];
-    if (target) {
-      await window.openEcu(target.id, target.file);
-    } else {
-      alert('У вибраній моделі не знайдено блок S2000 (10202).');
-    }
-  };
-
-  window.openDirectABS = async () => {
-    scanning = false;
-    stopHomePoll();
-    if ($('btnRescan')) $('btnRescan').disabled = false;
-    if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
-    if (connMode === 'off') { isDemo = true; setConnUI('demo'); await initBasicOBD(); }
-    const ecus = (currentVeh && currentVeh.ecus) || [];
-    const target = ecus.find(e => ((e.proto && e.proto.targetAddr) || '').toUpperCase() === '01') ||
-                   ecus.find(e => String(e.fam) === '2') ||
-                   ecus.find(e => (e.name || '').toUpperCase().includes('ABS'));
-    if (target) {
-      await window.openEcu(target.id, target.file);
-    } else {
-      alert('У вибраній моделі не знайдено блок ABS (0x01).');
-    }
-  };
-
   async function runAutoScan() {
     if (!currentVeh || scanning) return;
     stopHomePoll();
@@ -964,20 +929,30 @@
         if (t.addr) await sendCmd(`ATSH81${t.addr}${tool}`, 700);
       }
 
-      // Open diagnostic session via 10C0 first (reliable KWP2000 Fast Init on Laguna II / S2000)
-      const sessResp = await sendCmd('10C0', 1600);
-      const bs = hexToBytes(sessResp);
-      const noReply = !sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp);
-      let ok = false, dtcCount = 0;
-      if (bs.length >= 1 && bs[0] === 0x50) { ok = true; }
+      // Exact PyClip init logic from user logs:
+      // 7A (S2000), 0E (Parktronic), 07 (Xenon) use 10C0 -> 2180
+      // 01 (ABS), 26 (UCH), 2C (Airbag), 29 (Climate), 51 (Dash) do NOT use 10C0 — probe directly via 2180
+      const needs10C0 = ['7A', '0E', '07'].includes(t.addr);
+      let ok = false, dtcCount = 0, noReply = false;
 
-      // Skip slow 1800FF00 if block didn't answer 10C0 (prevents hanging on 0x51 / 0x01)
+      if (needs10C0) {
+        const sessResp = await sendCmd('10C0', 1600);
+        const bs = hexToBytes(sessResp);
+        if (bs.length >= 1 && bs[0] === 0x50) { ok = true; }
+        else if (!sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp)) { noReply = true; }
+      } else {
+        const idResp = await sendCmd('2180', 1600);
+        const bi = hexToBytes(idResp);
+        if (bi.length >= 2 && bi[0] === 0x61 && bi[1] === 0x80) { ok = true; }
+        else if (!idResp || /NO DATA|ERROR|STOPPED/i.test(idResp)) { noReply = true; }
+      }
+
       if (!noReply || isDemo) {
-        const dtcResp = await sendCmd('1800FF00', 1500);
+        // Real PyClip uses 17FF00 (57 xx ...) on Laguna II K-Line ECUs
+        const dtcResp = await sendCmd('17FF00', 1400);
         const b = hexToBytes(dtcResp);
-        if (b.length >= 2 && b[0] === 0x58) { ok = true; dtcCount = b[1]; }
-        else if (b.length >= 2 && b[0] === 0x57) { ok = true; dtcCount = b[1]; }
-        else if (b.length >= 1 && (b[0] === 0x7F || b[0] === 0x50)) { ok = true; }
+        if (b.length >= 2 && b[0] === 0x57) { ok = true; dtcCount = b[1]; }
+        else if (b.length >= 2 && b[0] === 0x58) { ok = true; dtcCount = b[1]; }
         else if (isDemo) { ok = true; dtcCount = 0; }
       }
 
@@ -1020,13 +995,15 @@
     }).join('');
   }
 
-  document.querySelectorAll('.subtab').forEach(t => {
-    t.addEventListener('click', () => {
-      document.querySelectorAll('.subtab').forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      ['df','id','pr','et','sc','cmd'].forEach(id => $('sub-' + id).classList.toggle('hidden', id !== t.dataset.sub));
-    });
-  });
+  window.openEcuSub = (sub) => {
+    $('ecuMenuGrid').classList.add('hidden');
+    $('ecuSubWrap').classList.remove('hidden');
+    ['df','id','pr','et','sc','cmd'].forEach(id => $('sub-' + id).classList.toggle('hidden', id !== sub));
+  };
+  window.backToEcuMenu = () => {
+    $('ecuSubWrap').classList.add('hidden');
+    $('ecuMenuGrid').classList.remove('hidden');
+  };
 
   window.openEcu = async (id, file) => {
     stopAuto(); stopKeepAlive();
@@ -1035,6 +1012,7 @@
     $('ecuMetaTxt').textContent = `ID: ${id}`;
     $('innerSearch').value = '';
     liveId = {}; livePr = {}; liveEt = {}; liveDtc = []; cmdResults = {}; activeScreenIdx = 0;
+    backToEcuMenu();
     try {
       const res = await fetch('./' + file);
       currentEcu = await res.json();
@@ -1236,32 +1214,32 @@
     }
 
     if (!handled) {
-      const resp = await sendCmd('1800FF00', 2200);
-      const b = hexToBytes(resp);
-      if (b.length >= 2 && b[0] === 0x58) {
-        const cnt = b[1];
-        for (let i = 0; i < cnt && (2 + i*3 + 2) < b.length; i++) {
-          const rawHex = ((b[2+i*3] << 8) | b[3+i*3]).toString(16).toUpperCase().padStart(4,'0');
-          const stByte = b[4+i*3];
+      const r17 = await sendCmd('17FF00', 2000);
+      const b17 = hexToBytes(r17);
+      if (b17.length >= 2 && b17[0] === 0x57) {
+        const cnt = b17[1];
+        for (let i = 0; i < cnt && (2 + i*3 + 2) < b17.length; i++) {
+          const rawHex = ((b17[2+i*3] << 8) | b17[3+i*3]).toString(16).toUpperCase().padStart(4,'0');
+          const stByte = b17[4+i*3];
           const st = stByte.toString(16).toUpperCase().padStart(2,'0');
           const stDesc = decodeDtcStatus(stByte);
           const dfCode = 'DF' + rawHex.slice(-3);
           const found = (currentEcu.defaults||[]).find(x => x.code === dfCode);
-          liveDtc.push({ code: `${dfCode} (0x${rawHex}, ${st}) — ${stDesc}`, name: found ? found.name : 'Заводська помилка Renault' });
+          liveDtc.push({ code: `${dfCode} (0x${rawHex}, ${st}) — ${stDesc}`, name: found ? found.name : 'KWP17 / Заводська помилка' });
         }
       } else {
-        const r17 = await sendCmd('17FF00', 2200);
-        const b17 = hexToBytes(r17);
-        if (b17.length >= 2 && b17[0] === 0x57) {
-          const cnt = b17[1];
-          for (let i = 0; i < cnt && (2 + i*3 + 2) < b17.length; i++) {
-            const rawHex = ((b17[2+i*3] << 8) | b17[3+i*3]).toString(16).toUpperCase().padStart(4,'0');
-            const stByte = b17[4+i*3];
+        const resp = await sendCmd('1800FF00', 2000);
+        const b = hexToBytes(resp);
+        if (b.length >= 2 && b[0] === 0x58) {
+          const cnt = b[1];
+          for (let i = 0; i < cnt && (2 + i*3 + 2) < b.length; i++) {
+            const rawHex = ((b[2+i*3] << 8) | b[3+i*3]).toString(16).toUpperCase().padStart(4,'0');
+            const stByte = b[4+i*3];
             const st = stByte.toString(16).toUpperCase().padStart(2,'0');
             const stDesc = decodeDtcStatus(stByte);
             const dfCode = 'DF' + rawHex.slice(-3);
             const found = (currentEcu.defaults||[]).find(x => x.code === dfCode);
-            liveDtc.push({ code: `${dfCode} (0x${rawHex}, ${st}) — ${stDesc}`, name: found ? found.name : 'KWP17 / Заводська помилка' });
+            liveDtc.push({ code: `${dfCode} (0x${rawHex}, ${st}) — ${stDesc}`, name: found ? found.name : 'Заводська помилка Renault' });
           }
         }
       }
@@ -1368,42 +1346,7 @@
   $('btnSend').addEventListener('click', async () => { const c = $('cmdInput').value.trim(); if (!c) return; await sendCmd(c); $('cmdInput').value = ''; });
 
 
-  $('connWifi').addEventListener('click', () => {
-    $('wifiBar').classList.toggle('hidden');
-  });
 
-  $('btnWifiGo').addEventListener('click', async () => {
-    const url = ($('wifiUrl').value || '').trim();
-    if (!url) return;
-    try {
-      stopAuto(); stopKeepAlive(); isDemo = false;
-      if (wsSock) { try { wsSock.close(); } catch(e){} }
-      wsSock = new WebSocket(url);
-      wsSock.onopen = async () => {
-        log('Wi‑Fi WS підключено: ' + url, 'sys');
-        setConnUI('wifi');
-        await initBasicOBD();
-      };
-      wsSock.onmessage = e => {
-        rxBuffer += String(e.data || '');
-        if (rxBuffer.includes('>') && pendingResolve) {
-          log('< ' + rxBuffer.replace(/\r/g, ' '), 'rx');
-          pendingResolve(rxBuffer);
-          pendingResolve = null;
-        }
-      };
-      wsSock.onerror = () => {
-        log('Помилка Wi‑Fi WS: ' + url, 'sys');
-        setConnUI('off');
-      };
-      wsSock.onclose = () => {
-        if (connMode === 'wifi') setConnUI('off');
-      };
-    } catch (e) {
-      log('Wi‑Fi err: ' + e.message, 'sys');
-      setConnUI('off');
-    }
-  });
 
   const tr = s => {
     if (!s) return s;
