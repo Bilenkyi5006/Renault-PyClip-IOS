@@ -247,6 +247,7 @@
       <div class="sub">Використовуємо точні адреси та протокол з Uces.xml.</div>
     </div>
 
+    <button id="btnDirectS2000" class="ok" style="width:100%;margin-bottom:8px;" onclick="openDirectS2000()">⚡ Відкрити двигун S2000 (0x7A) напряму</button>
     <div id="scanSummary" class="sub" style="margin-bottom:8px;"></div>
     <div id="scanResults"></div>
   </section>
@@ -795,6 +796,23 @@
     $('btnStopScan').addEventListener('click', () => { scanning = false; });
   }
 
+  window.openDirectS2000 = async () => {
+    scanning = false;
+    if ($('btnRescan')) $('btnRescan').disabled = false;
+    if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
+    if (connMode === 'off') { isDemo = true; setConnUI('demo'); await initBasicOBD(); }
+    const ecus = (currentVeh && currentVeh.ecus) || [];
+    const target = ecus.find(e => String(e.id) === '10202') ||
+                   ecus.find(e => String(e.id) === '10203') ||
+                   ecus.find(e => ((e.proto && e.proto.targetAddr) || '').toUpperCase() === '7A') ||
+                   ecus[0];
+    if (target) {
+      await window.openEcu(target.id, target.file);
+    } else {
+      alert('У вибраній моделі не знайдено блок S2000 (10202).');
+    }
+  };
+
   async function runAutoScan() {
     if (!currentVeh || scanning) return;
     stopKeepAlive();
@@ -843,6 +861,7 @@
       $('scanProgressBar').style.width = pct + '%';
       $('scanProgressPct').textContent = pct + '%';
       $('scanProgressText').textContent = `Адреса 0x${t.addr || '?'} (${i+1}/${targets.length}): ${e.name || e.id}`;
+      await new Promise(r => setTimeout(r, 40));
 
       const spCmd = t.useCan ? 'ATSP6' : 'ATSP5';
       if (spCmd !== currentProtoCmd) {
