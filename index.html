@@ -698,62 +698,52 @@
   }
 
   async function initBasicOBD() {
+    stopHomePoll();
     currentProtoCmd = '';
     for (const c of ['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP5']) await sendCmd(c, c === 'ATZ' ? 2500 : 1200);
     const v = await sendCmd('ATRV', 1200); const vm = v.match(/(\d+\.\d+)/); if (vm) $('b-volt').textContent = vm[1] + ' В';
     const pr = await sendCmd('ATDP', 1200); $('b-proto').textContent = pr.replace(/[\r>]/g,'').trim().slice(0,12) || 'KWP2000';
-
-    // Query RPM (010C) and Coolant Temp (0105) for the home screen cards
-    const rpmResp = await sendCmd('010C', 1400);
-    const rb = hexToBytes(rpmResp);
-    if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
-      $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
-    }
-    const ectResp = await sendCmd('0105', 1400);
-    const eb = hexToBytes(ectResp);
-    if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
-      $('b-ect').textContent = (eb[2] - 40) + ' °C';
-    }
     startHomePoll();
   }
 
   function stopHomePoll() {
-    clearInterval(homeTimer);
+    clearTimeout(homeTimer);
     homeTimer = null;
     homeBusy = false;
   }
 
+  async function homePollLoop() {
+    const onHome = !$('view-home').classList.contains('hidden');
+    if (!onHome || scanning || autoTimer || connMode === 'off') {
+      homeTimer = setTimeout(homePollLoop, 800);
+      return;
+    }
+    homeBusy = true;
+    try {
+      const v = await sendCmd('ATRV', 1000);
+      const vm = v.match(/(\d+\.\d+)/);
+      if (vm) $('b-volt').textContent = vm[1] + ' В';
+
+      const rpmResp = await sendCmd('010C', 1000);
+      const rb = hexToBytes(rpmResp);
+      if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
+        $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
+      }
+
+      const ectResp = await sendCmd('0105', 1000);
+      const eb = hexToBytes(ectResp);
+      if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
+        $('b-ect').textContent = (eb[2] - 40) + ' °C';
+      }
+    } catch (e) {}
+    homeBusy = false;
+    // Wait AFTER previous commands finish (prevents overlapping BLE requests)
+    if (connMode !== 'off') homeTimer = setTimeout(homePollLoop, 1000);
+  }
+
   function startHomePoll() {
     stopHomePoll();
-    let homeTick = 0;
-    homeTimer = setInterval(async () => {
-      const onHome = !$('view-home').classList.contains('hidden');
-      if (!onHome || scanning || autoTimer || homeBusy || connMode === 'off') return;
-      homeBusy = true;
-      try {
-        const rpmResp = await sendCmd('010C', 350);
-        const rb = hexToBytes(rpmResp);
-        if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
-          $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
-        }
-
-        if (homeTick % 4 === 0) {
-          const v = await sendCmd('ATRV', 350);
-          const vm = v.match(/(\d+\.\d+)/);
-          if (vm) $('b-volt').textContent = vm[1] + ' В';
-        }
-
-        if (homeTick % 8 === 0) {
-          const ectResp = await sendCmd('0105', 350);
-          const eb = hexToBytes(ectResp);
-          if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
-            $('b-ect').textContent = (eb[2] - 40) + ' °C';
-          }
-        }
-        homeTick++;
-      } catch (e) {}
-      homeBusy = false;
-    }, 400);
+    homeTimer = setTimeout(homePollLoop, 600);
   }
 
   $('connDemo').addEventListener('click', async () => {
@@ -868,6 +858,7 @@
 
   async function runAutoScan() {
     if (!currentVeh || scanning) return;
+    stopHomePoll();
     stopKeepAlive();
     scanning = true;
     if ($('btnRescan')) $('btnRescan').disabled = true;
