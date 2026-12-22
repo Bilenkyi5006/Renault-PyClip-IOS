@@ -796,9 +796,10 @@
   }
 
   async function runAutoScan() {
-    if (!currentVeh) return;
+    if (!currentVeh || scanning) return;
     stopKeepAlive();
     scanning = true;
+    if ($('btnRescan')) $('btnRescan').disabled = true;
     scanList = [];
     $('scanResults').innerHTML = '';
     $('scanProgressCard').classList.remove('hidden');
@@ -887,6 +888,7 @@
     }
     const stopped = !scanning;
     scanning = false;
+    if ($('btnRescan')) $('btnRescan').disabled = false;
     $('scanProgressCard').classList.add('hidden');
     if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
     const discNote = (connMode === 'off') ? 'BLE обірвався (перепідключіть) • ' : '';
