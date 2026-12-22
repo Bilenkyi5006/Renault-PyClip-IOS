@@ -1,0 +1,734 @@
+[
+  {
+    "file": "Vehicles/TCOM_005.xml",
+    "code": "X64",
+    "name": "MEGANE/SCEN.",
+    "tcom": "5"
+  },
+  {
+    "file": "Vehicles/TCOM_008.xml",
+    "code": "X65",
+    "name": "CLIO II",
+    "tcom": "8"
+  },
+  {
+    "file": "Vehicles/TCOM_010.xml",
+    "code": "X56",
+    "name": "LAGUNA",
+    "tcom": "10"
+  },
+  {
+    "file": "Vehicles/TCOM_013.xml",
+    "code": "X76",
+    "name": "KANGOO",
+    "tcom": "13"
+  },
+  {
+    "file": "Vehicles/TCOM_026.xml",
+    "code": "X70",
+    "name": "MASTER",
+    "tcom": "26"
+  },
+  {
+    "file": "Vehicles/TCOM_034.xml",
+    "code": "X06",
+    "name": "TWINGO ph2",
+    "tcom": "34"
+  },
+  {
+    "file": "Vehicles/TCOM_035.xml",
+    "code": "X56",
+    "name": "LAGUNA ph2",
+    "tcom": "35"
+  },
+  {
+    "file": "Vehicles/TCOM_054.xml",
+    "code": "X66   ",
+    "name": "ESPACE",
+    "tcom": "54"
+  },
+  {
+    "file": "Vehicles/TCOM_064.xml",
+    "code": "x65",
+    "name": "CLIO V6",
+    "tcom": "64"
+  },
+  {
+    "file": "Vehicles/TCOM_066.xml",
+    "code": "X83",
+    "name": "TRAFIC II",
+    "tcom": "66"
+  },
+  {
+    "file": "Vehicles/TCOM_067.xml",
+    "code": "X65",
+    "name": "CLIOIIp2/3/4",
+    "tcom": "67"
+  },
+  {
+    "file": "Vehicles/TCOM_069.xml",
+    "code": "X66",
+    "name": "AVANTIME",
+    "tcom": "69"
+  },
+  {
+    "file": "Vehicles/TCOM_073.xml",
+    "code": "X76",
+    "name": "KANGOO MUX",
+    "tcom": "73"
+  },
+  {
+    "file": "Vehicles/TCOM_077.xml",
+    "code": "X65",
+    "name": "THALIA/SYMBOL",
+    "tcom": "77"
+  },
+  {
+    "file": "Vehicles/TCOM_086.xml",
+    "code": "X84",
+    "name": "MEGANE II",
+    "tcom": "86"
+  },
+  {
+    "file": "Vehicles/TCOM_087.xml",
+    "code": "XGF",
+    "name": "LADA VESTA",
+    "tcom": "087"
+  },
+  {
+    "file": "Vehicles/TCOM_088.xml",
+    "code": "X65",
+    "name": "CLIO V6 ph2",
+    "tcom": "88"
+  },
+  {
+    "file": "Vehicles/TCOM_089.xml",
+    "code": "",
+    "name": "X65 CLIO THALIA SYMBOL + X76 KANGOO BETAVERSION",
+    "tcom": "089"
+  },
+  {
+    "file": "Vehicles/TCOM_107.xml",
+    "code": "X24",
+    "name": "MASTER PROP.",
+    "tcom": "107"
+  },
+  {
+    "file": "Vehicles/TCOM_108.xml",
+    "code": "X84",
+    "name": "SCENIC II",
+    "tcom": "108"
+  },
+  {
+    "file": "Vehicles/TCOM_110.xml",
+    "code": "XDXX",
+    "name": "MASTER ph2",
+    "tcom": "110"
+  },
+  {
+    "file": "Vehicles/TCOM_111.xml",
+    "code": "J77",
+    "name": "MODUS",
+    "tcom": "111"
+  },
+  {
+    "file": "Vehicles/TCOM_113.xml",
+    "code": "X85",
+    "name": "CLIO III",
+    "tcom": "113"
+  },
+  {
+    "file": "Vehicles/TCOM_114.xml",
+    "code": "X70",
+    "name": "MAST.PRO.ph2",
+    "tcom": "114"
+  },
+  {
+    "file": "Vehicles/TCOM_116.xml",
+    "code": "X74X",
+    "name": "LAGUNA II",
+    "tcom": "116"
+  },
+  {
+    "file": "Vehicles/TCOM_117.xml",
+    "code": "X81X",
+    "name": "ESPACE IV",
+    "tcom": "117"
+  },
+  {
+    "file": "Vehicles/TCOM_118.xml",
+    "code": "X73",
+    "name": "VEL SATIS",
+    "tcom": "118"
+  },
+  {
+    "file": "Vehicles/TCOM_119.xml",
+    "code": "X73",
+    "name": "VELSATIS ph2",
+    "tcom": "119"
+  },
+  {
+    "file": "Vehicles/TCOM_121.xml",
+    "code": "X74",
+    "name": "LAGUNAII ph2",
+    "tcom": "121"
+  },
+  {
+    "file": "Vehicles/TCOM_122.xml",
+    "code": "",
+    "name": "SM7",
+    "tcom": "122"
+  },
+  {
+    "file": "Vehicles/TCOM_123.xml",
+    "code": "SM5 05MY",
+    "name": "SM5 - EX",
+    "tcom": "123"
+  },
+  {
+    "file": "Vehicles/TCOM_124.xml",
+    "code": "X65X",
+    "name": " ClioII p2/3",
+    "tcom": "124"
+  },
+  {
+    "file": "Vehicles/TCOM_125.xml",
+    "code": "",
+    "name": "SM3",
+    "tcom": "125"
+  },
+  {
+    "file": "Vehicles/TCOM_126.xml",
+    "code": "",
+    "name": "SM3 - 06 MY",
+    "tcom": "126"
+  },
+  {
+    "file": "Vehicles/TCOM_127.xml",
+    "code": "SM5",
+    "name": "SM5",
+    "tcom": "127"
+  },
+  {
+    "file": "Vehicles/TCOM_128.xml",
+    "code": "X44",
+    "name": "TWINGO II",
+    "tcom": "128"
+  },
+  {
+    "file": "Vehicles/TCOM_129.xml",
+    "code": "X81 P2",
+    "name": "ESPACEIV ph2/3/4",
+    "tcom": "129"
+  },
+  {
+    "file": "Vehicles/TCOM_130.xml",
+    "code": "X83",
+    "name": "TRAFICIIp2/3",
+    "tcom": "130"
+  },
+  {
+    "file": "Vehicles/TCOM_131.xml",
+    "code": "X70",
+    "name": "MASTER ph3",
+    "tcom": "131"
+  },
+  {
+    "file": "Vehicles/TCOM_132.xml",
+    "code": "X91",
+    "name": "LAGUNA III",
+    "tcom": "132"
+  },
+  {
+    "file": "Vehicles/TCOM_133.xml",
+    "code": "X24",
+    "name": "MAST.PRO.ph3",
+    "tcom": "133"
+  },
+  {
+    "file": "Vehicles/TCOM_134.xml",
+    "code": "H45",
+    "name": "KOLEOS/QM5",
+    "tcom": "134"
+  },
+  {
+    "file": "Vehicles/TCOM_135.xml",
+    "code": "X61",
+    "name": "KANGOO II",
+    "tcom": "135"
+  },
+  {
+    "file": "Vehicles/TCOM_136.xml",
+    "code": "X90",
+    "name": "LOGAN",
+    "tcom": "136"
+  },
+  {
+    "file": "Vehicles/TCOM_137.xml",
+    "code": "RSM",
+    "name": "SM5 - 07MY",
+    "tcom": "137"
+  },
+  {
+    "file": "Vehicles/TCOM_138.xml",
+    "code": "X95",
+    "name": "MEGANEIII/SCENICIII",
+    "tcom": "138"
+  },
+  {
+    "file": "Vehicles/TCOM_139.xml",
+    "code": "B90",
+    "name": "SANDERO",
+    "tcom": "139"
+  },
+  {
+    "file": "Vehicles/TCOM_140.xml",
+    "code": "LF",
+    "name": "SM7 - 07MY",
+    "tcom": "140"
+  },
+  {
+    "file": "Vehicles/TCOM_141.xml",
+    "code": "L35",
+    "name": "THALIA/SYMB.2",
+    "tcom": "141"
+  },
+  {
+    "file": "Vehicles/TCOM_142.xml",
+    "code": "X38",
+    "name": "NEW SM3/FLUENCE/MEGANE",
+    "tcom": "142"
+  },
+  {
+    "file": "Vehicles/TCOM_143.xml",
+    "code": "X43",
+    "name": "LATITUDE/SM5",
+    "tcom": "143"
+  },
+  {
+    "file": "Vehicles/TCOM_144.xml",
+    "code": "X62",
+    "name": "MASTER III",
+    "tcom": "144"
+  },
+  {
+    "file": "Vehicles/TCOM_145.xml",
+    "code": "W33",
+    "name": "WIND",
+    "tcom": "145"
+  },
+  {
+    "file": "Vehicles/TCOM_146.xml",
+    "code": "X79",
+    "name": "DUSTER",
+    "tcom": "146"
+  },
+  {
+    "file": "Vehicles/TCOM_147.xml",
+    "code": "X61",
+    "name": "KANGOO ZE/StopStart/ph2",
+    "tcom": "147"
+  },
+  {
+    "file": "Vehicles/TCOM_148.xml",
+    "code": "X47",
+    "name": "SM7 - L47",
+    "tcom": "148"
+  },
+  {
+    "file": "Vehicles/TCOM_149.xml",
+    "code": "X92",
+    "name": "LODGY",
+    "tcom": "149"
+  },
+  {
+    "file": "Vehicles/TCOM_150.xml",
+    "code": "X67",
+    "name": "DOKKER/KANGOO",
+    "tcom": "150"
+  },
+  {
+    "file": "Vehicles/TCOM_151.xml",
+    "code": "X52",
+    "name": "LOGAN II/SANDERO II",
+    "tcom": "151"
+  },
+  {
+    "file": "Vehicles/TCOM_152.xml",
+    "code": "X09",
+    "name": "TWIZY",
+    "tcom": "152"
+  },
+  {
+    "file": "Vehicles/TCOM_154.xml",
+    "code": "X10",
+    "name": "ZOE",
+    "tcom": "154"
+  },
+  {
+    "file": "Vehicles/TCOM_155.xml",
+    "code": "X98",
+    "name": "CLIO IV",
+    "tcom": "155"
+  },
+  {
+    "file": "Vehicles/TCOM_156.xml",
+    "code": "X87",
+    "name": "CAPTUR/QM3/KABIN",
+    "tcom": "156"
+  },
+  {
+    "file": "Vehicles/TCOM_157.xml",
+    "code": "X65 p6",
+    "name": "CLIOIIph6",
+    "tcom": "157"
+  },
+  {
+    "file": "Vehicles/TCOM_158.xml",
+    "code": "X82",
+    "name": "TRAFIC III",
+    "tcom": "158"
+  },
+  {
+    "file": "Vehicles/TCOM_159.xml",
+    "code": "X79",
+    "name": "DUSTER ph2",
+    "tcom": "159"
+  },
+  {
+    "file": "Vehicles/TCOM_160.xml",
+    "code": "X07",
+    "name": "TWINGO III",
+    "tcom": "160"
+  },
+  {
+    "file": "Vehicles/TCOM_161.xml",
+    "code": "XFC",
+    "name": "ESPACE V",
+    "tcom": "161"
+  },
+  {
+    "file": "Vehicles/TCOM_162.xml",
+    "code": "X76",
+    "name": "KANGOO VLL",
+    "tcom": "162"
+  },
+  {
+    "file": "Vehicles/TCOM_163.xml",
+    "code": "XBA",
+    "name": "KWID",
+    "tcom": "163"
+  },
+  {
+    "file": "Vehicles/TCOM_164.xml",
+    "code": "XFE",
+    "name": "KADJAR",
+    "tcom": "164"
+  },
+  {
+    "file": "Vehicles/TCOM_165.xml",
+    "code": "XHA",
+    "name": "CAPTUR/KAPTUR BR/IN/RU",
+    "tcom": "165"
+  },
+  {
+    "file": "Vehicles/TCOM_166.xml",
+    "code": "XFD",
+    "name": "TALISMAN/SM6",
+    "tcom": "166"
+  },
+  {
+    "file": "Vehicles/TCOM_167.xml",
+    "code": "XFA",
+    "name": "SCENIC IV",
+    "tcom": "167"
+  },
+  {
+    "file": "Vehicles/TCOM_168.xml",
+    "code": "XFB",
+    "name": "MEGANE IV",
+    "tcom": "168"
+  },
+  {
+    "file": "Vehicles/TCOM_169.xml",
+    "code": "XZH",
+    "name": "KADJAR CN",
+    "tcom": "169"
+  },
+  {
+    "file": "Vehicles/TCOM_170.xml",
+    "code": "XZG",
+    "name": "KOLEOS II/QM6",
+    "tcom": "170"
+  },
+  {
+    "file": "Vehicles/TCOM_171.xml",
+    "code": "XZJ",
+    "name": "KOLEOS II CN/QM6 CN",
+    "tcom": "171"
+  },
+  {
+    "file": "Vehicles/TCOM_173.xml",
+    "code": "XFF",
+    "name": "MEGANE IV SEDAN",
+    "tcom": "173"
+  },
+  {
+    "file": "Vehicles/TCOM_174.xml",
+    "code": "D23",
+    "name": "ALASKAN",
+    "tcom": "174"
+  },
+  {
+    "file": "Vehicles/TCOM_175.xml",
+    "code": "XBB",
+    "name": "KWID BR",
+    "tcom": "175"
+  },
+  {
+    "file": "Vehicles/TCOM_176.xml",
+    "code": "XEF",
+    "name": "ALPINE A110",
+    "tcom": "176"
+  },
+  {
+    "file": "Vehicles/TCOM_177.xml",
+    "code": "XJD",
+    "name": "DUSTER ph3",
+    "tcom": "177"
+  },
+  {
+    "file": "Vehicles/TCOM_178.xml",
+    "code": "XJA",
+    "name": "CLIO V",
+    "tcom": "178"
+  },
+  {
+    "file": "Vehicles/TCOM_179.xml",
+    "code": "XJC",
+    "name": "ARKANA",
+    "tcom": "179"
+  },
+  {
+    "file": "Vehicles/TCOM_180.xml",
+    "code": "XBC",
+    "name": "TRIBER/KIGER",
+    "tcom": "180"
+  },
+  {
+    "file": "Vehicles/TCOM_181.xml",
+    "code": "XJB",
+    "name": "CAPTUR II",
+    "tcom": "181"
+  },
+  {
+    "file": "Vehicles/TCOM_182.xml",
+    "code": "XJE",
+    "name": "CAPTUR II CN",
+    "tcom": "182"
+  },
+  {
+    "file": "Vehicles/TCOM_183.xml",
+    "code": "XFB",
+    "name": "MEGANE IV ph2",
+    "tcom": "183"
+  },
+  {
+    "file": "Vehicles/TCOM_184.xml",
+    "code": "XFC",
+    "name": "ESPACE V ph2",
+    "tcom": "184"
+  },
+  {
+    "file": "Vehicles/TCOM_185.xml",
+    "code": "XFD",
+    "name": "TALISMAN/SM6 ph2",
+    "tcom": "185"
+  },
+  {
+    "file": "Vehicles/TCOM_186.xml",
+    "code": "X10",
+    "name": "NOUVELLE ZOE",
+    "tcom": "186"
+  },
+  {
+    "file": "Vehicles/TCOM_187.xml",
+    "code": "XJH",
+    "name": "ARKANA CN",
+    "tcom": "187"
+  },
+  {
+    "file": "Vehicles/TCOM_188.xml",
+    "code": "XJL",
+    "name": "XM3/NEW ARKANA",
+    "tcom": "188"
+  },
+  {
+    "file": "Vehicles/TCOM_189.xml",
+    "code": "XBG",
+    "name": "CITY K-ZE/SPRING",
+    "tcom": "189"
+  },
+  {
+    "file": "Vehicles/TCOM_190.xml",
+    "code": "XJK",
+    "name": "EXPRESS II",
+    "tcom": "190"
+  },
+  {
+    "file": "Vehicles/TCOM_191.xml",
+    "code": "XJF",
+    "name": "SANDERO/LOGAN III FAMILY",
+    "tcom": "191"
+  },
+  {
+    "file": "Vehicles/TCOM_192.xml",
+    "code": "XFF",
+    "name": "MEGANE IV SEDAN ph2",
+    "tcom": "192"
+  },
+  {
+    "file": "Vehicles/TCOM_194.xml",
+    "code": "65B2",
+    "name": "CLIO II B2",
+    "tcom": "194"
+  },
+  {
+    "file": "Vehicles/TCOM_195.xml",
+    "code": "X82",
+    "name": "TRAFIC III ph2",
+    "tcom": "195"
+  },
+  {
+    "file": "Vehicles/TCOM_196.xml",
+    "code": "65B2",
+    "name": "MASTER B2",
+    "tcom": "196"
+  },
+  {
+    "file": "Vehicles/TCOM_197.xml",
+    "code": "76B2",
+    "name": "KANGOO B2",
+    "tcom": "197"
+  },
+  {
+    "file": "Vehicles/TCOM_198.xml",
+    "code": "M2B2",
+    "name": "MASTER Ph2 B2",
+    "tcom": "198"
+  },
+  {
+    "file": "Vehicles/TCOM_199.xml",
+    "code": "T2B2",
+    "name": "TRAFIC II B2",
+    "tcom": "199"
+  },
+  {
+    "file": "Vehicles/TCOM_200.xml",
+    "code": "7XB2",
+    "name": "KANGOO MUX B2",
+    "tcom": "200"
+  },
+  {
+    "file": "Vehicles/TCOM_201.xml",
+    "code": "DE66",
+    "name": "AVANTIME B2",
+    "tcom": "201"
+  },
+  {
+    "file": "Vehicles/TCOM_202.xml",
+    "code": "CBB2",
+    "name": "CLIO V6 B2",
+    "tcom": "202"
+  },
+  {
+    "file": "Vehicles/TCOM_203.xml",
+    "code": "C2B2",
+    "name": "CLIO V6 Ph2 B2",
+    "tcom": "203"
+  },
+  {
+    "file": "Vehicles/TCOM_204.xml",
+    "code": "C4B2",
+    "name": "CLIOIIp2/3/4 B2",
+    "tcom": "204"
+  },
+  {
+    "file": "Vehicles/TCOM_205.xml",
+    "code": "X5B2",
+    "name": "LAGUNA Ph2 B2",
+    "tcom": "205"
+  },
+  {
+    "file": "Vehicles/TCOM_206.xml",
+    "code": "YHB2",
+    "name": "MAST.PRO.ph2 B2",
+    "tcom": "206"
+  },
+  {
+    "file": "Vehicles/TCOM_207.xml",
+    "code": "XHB2",
+    "name": "MASTER PROP. B2",
+    "tcom": "207"
+  },
+  {
+    "file": "Vehicles/TCOM_208.xml",
+    "code": "64B2",
+    "name": "MEGANE/SCEN. B2",
+    "tcom": "208"
+  },
+  {
+    "file": "Vehicles/TCOM_209.xml",
+    "code": "THB2",
+    "name": "THALIA/SYMBOL B2",
+    "tcom": "209"
+  },
+  {
+    "file": "Vehicles/TCOM_210.xml",
+    "code": "TPB2",
+    "name": "TRAFIC B2",
+    "tcom": "210"
+  },
+  {
+    "file": "Vehicles/TCOM_211.xml",
+    "code": "T1B2",
+    "name": "TWINGO B2",
+    "tcom": "211"
+  },
+  {
+    "file": "Vehicles/TCOM_212.xml",
+    "code": "T2B2",
+    "name": "TWINGO Ph2 B2",
+    "tcom": "212"
+  },
+  {
+    "file": "Vehicles/TCOM_213.xml",
+    "code": "94B2",
+    "name": "SPIDER B2",
+    "tcom": "213"
+  },
+  {
+    "file": "Vehicles/TCOM_214.xml",
+    "code": "X62",
+    "name": "MASTER III ETECH BT4 EOBD",
+    "tcom": "214"
+  },
+  {
+    "file": "Vehicles/TCOM_215.xml",
+    "code": "X62",
+    "name": "MASTER III ETECH BT4 BAT",
+    "tcom": "215"
+  },
+  {
+    "file": "Vehicles/TCOM_216.xml",
+    "code": "XJB",
+    "name": "CAPTUR II ph2",
+    "tcom": "216"
+  },
+  {
+    "file": "Vehicles/TCOM_DB.xml",
+    "code": "",
+    "name": "",
+    "tcom": ""
+  }
+]

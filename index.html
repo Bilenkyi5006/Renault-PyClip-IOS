@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PyClip Web — Full Renault / Dacia / Lada</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --card2: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #f0883e;
+      --ok: #3fb950;
+      --warn: #d29922;
+      --err: #f85149;
+      --blue: #58a6ff;
+      --purple: #bc8cff;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 12px 12px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    h1 { font-size: 17px; margin: 0; font-weight: 700; }
+    .sub { font-size: 11px; color: var(--muted); }
+    .badge {
+      font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: #21262d; border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .badge.ok { color: var(--ok); border-color: var(--ok); background: rgba(63,185,80,.1); }
+    .badge.demo { color: var(--accent); border-color: var(--accent); background: rgba(240,136,62,.1); }
+    .badge.err { color: var(--err); border-color: var(--err); background: rgba(248,81,73,.1); }
+
+    button {
+      border: 1px solid var(--border); background: #21262d; color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--blue); color: #0d1117; border-color: var(--blue); }
+    button.demo { background: rgba(240,136,62,.15); color: var(--accent); border-color: var(--accent); }
+    button.ok { background: rgba(63,185,80,.15); color: var(--ok); border-color: var(--ok); }
+    button.danger { background: rgba(248,81,73,.15); color: var(--err); border-color: var(--err); }
+    button:disabled { opacity: 0.45; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center; }
+    .stat .lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .stat .val { font-size: 14px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .conn-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 10px 6px; border-radius: 10px; background: var(--card2); border: 1px solid var(--border);
+    }
+    .conn-btn.active { border-color: var(--blue); background: rgba(88,166,255,.14); color: var(--text); }
+
+    input[type="text"], input[type="search"], input[type="number"], select {
+      width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 12px; border-radius: 10px; font-size: 13px;
+    }
+
+    .row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 8px; cursor: pointer;
+    }
+    .row:active { background: var(--card2); }
+    .row-title { font-weight: 700; font-size: 14px; }
+    .row-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid var(--border); background: #21262d; color: var(--muted);
+    }
+    .pill.ok { color: var(--ok); border-color: rgba(63,185,80,.4); background: rgba(63,185,80,.12); }
+    .pill.err { color: var(--err); border-color: rgba(248,81,73,.4); background: rgba(248,81,73,.12); }
+
+    .progress-wrap { height: 8px; background: #21262d; border-radius: 999px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { height: 100%; width: 0%; background: var(--blue); transition: width .15s; }
+
+    .subtabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; margin: 8px 0; scrollbar-width: none; }
+    .subtabs::-webkit-scrollbar { display: none; }
+    .subtab {
+      flex: 1 0 auto; text-align: center; padding: 7px 10px; font-size: 11px; font-weight: 700;
+      border-radius: 8px; background: var(--card); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .subtab.active { color: var(--text); border-color: var(--accent); background: rgba(240,136,62,.15); }
+
+    .param-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 9px 10px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 9px; margin-bottom: 6px; font-size: 12px;
+    }
+    .param-code { font-family: ui-monospace, monospace; font-weight: 700; color: var(--accent); font-size: 11px; flex: 0 0 auto; }
+    .param-name { flex: 1; color: var(--text); min-width: 0; }
+    .param-formula { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; word-break: break-all; }
+    .param-val { font-weight: 700; font-family: ui-monospace, monospace; color: var(--blue); flex: 0 0 auto; text-align: right; max-width: 42%; }
+    .param-val.et-on { color: var(--ok); }
+    .param-val.et-off { color: var(--muted); }
+
+    .cmd-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .cmd-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cmd-title { font-size: 13px; font-weight: 700; margin-top: 4px; }
+    .cmd-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .cmd-params { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .cmd-param-box { display: flex; flex-direction: column; gap: 3px; flex: 1 1 90px; }
+    .cmd-param-box label { font-size: 10px; color: var(--muted); }
+    .cmd-param-box input { padding: 6px 8px; font-size: 12px; font-family: ui-monospace, monospace; }
+    .cmd-res {
+      margin-top: 8px; font-size: 11px; font-family: ui-monospace, monospace;
+      padding: 6px 8px; border-radius: 8px; background: #010409; border: 1px solid var(--border);
+    }
+    .cmd-res.ok { color: var(--ok); border-color: rgba(63,185,80,.4); }
+    .cmd-res.err { color: var(--err); border-color: rgba(248,81,73,.4); }
+
+    .dtc-item {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 9px 12px; margin-bottom: 7px;
+    }
+    .dtc-item.active-dtc { border-left-color: var(--err); }
+    .dtc-code { font-weight: 700; font-size: 13px; color: var(--accent); font-family: ui-monospace, monospace; }
+    .dtc-item.active-dtc .dtc-code { color: var(--err); }
+    .dtc-desc { font-size: 12px; color: var(--text); margin-top: 2px; }
+
+    .term {
+      background: #010409; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      height: 190px; overflow-y: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px; line-height: 1.45; white-space: pre-wrap; margin-bottom: 8px;
+    }
+    .tx { color: var(--blue); } .rx { color: var(--ok); } .sys { color: var(--muted); }
+    .back-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .screen-pill {
+      display: inline-block; font-size: 11px; padding: 5px 10px; border-radius: 99px;
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      margin: 0 5px 6px 0; cursor: pointer;
+    }
+    .screen-pill.active { background: rgba(88,166,255,.15); border-color: var(--blue); color: var(--text); }
+    .hidden { display: none; }
+    .count-pill {
+      display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 99px;
+      background: #21262d; color: var(--muted); margin-right: 4px; margin-top: 3px;
+    }
+    .ka-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--muted); margin-right:5px; vertical-align:middle; }
+    .ka-dot.on { background:var(--ok); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>PyClip Web</h1>
+      <div class="sub" id="hdrSub">98 моделей • 1178 блоків • Uces.xml</div>
+    </div>
+    <div id="statusBadge" class="badge">Не підключено</div>
+  </header>
+
+  <!-- VIEW 1: HOME -->
+  <section id="view-home">
+    <div class="card">
+      <div class="sub" style="margin-bottom:8px; text-transform:uppercase; letter-spacing:.04em;">1. Тип підключення</div>
+      <div class="grid3" style="margin-bottom:8px;">
+        <button id="connBle" class="conn-btn">🔵<span>BLE ELM327</span></button>
+        <button id="connDemo" class="conn-btn">🟠<span>Демо-режим</span></button>
+        <button id="connTerm" class="conn-btn">⌨️<span>Термінал</span></button>
+      </div>
+      <div class="grid4">
+        <div class="stat"><div class="lbl">АКБ</div><div class="val" id="b-volt">—</div></div>
+        <div class="stat"><div class="lbl">RPM</div><div class="val" id="b-rpm">—</div></div>
+        <div class="stat"><div class="lbl">ОЖ</div><div class="val" id="b-ect">—</div></div>
+        <div class="stat"><div class="lbl">Протокол</div><div class="val" id="b-proto" style="font-size:11px;">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sub" style="margin-bottom:6px; text-transform:uppercase; letter-spacing:.04em;">2. Оберіть модель авто (автоскан після вибору)</div>
+      <input id="vehSearch" type="search" placeholder="Пошук: Laguna, Megane, Scenic, Clio, Vesta, X74..." style="margin-bottom:8px;" />
+      <div id="vehStatus" class="sub" style="margin-bottom:6px;">Завантаження db/vehicles.json...</div>
+      <div id="vehList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: AUTO-SCAN -->
+  <section id="view-scan" class="hidden">
+    <div class="back-bar">
+      <button id="btnBackHome" style="padding:7px 12px;">← Моделі</button>
+      <div style="min-width:0; flex:1;">
+        <div id="scanVehName" style="font-weight:700; font-size:15px;">—</div>
+        <div id="scanMeta" class="sub">—</div>
+      </div>
+      <button id="btnRescan" class="primary" style="padding:7px 10px; font-size:12px;">Повторити</button>
+    </div>
+
+    <div class="card" id="scanProgressCard">
+      <div style="display:flex; justify-content:space-between; font-size:12px;">
+        <span id="scanProgressText">Сканування...</span>
+        <span id="scanProgressPct">0%</span>
+      </div>
+      <div class="progress-wrap"><div id="scanProgressBar" class="progress-bar"></div></div>
+      <div class="sub">Використовуємо точні адреси та протокол з Uces.xml.</div>
+    </div>
+
+    <div id="scanSummary" class="sub" style="margin-bottom:8px;"></div>
+    <div id="scanResults"></div>
+  </section>
+
+  <!-- VIEW 3: ECU DETAIL -->
+  <section id="view-ecu" class="hidden">
+    <div class="back-bar">
+      <button id="btnBackScan" style="padding:7px 12px;">← Блоки</button>
+      <div style="min-width:0; flex:1;">
+        <div id="ecuName" style="font-weight:700; font-size:15px;">—</div>
+        <div id="ecuMeta" class="sub"><span id="kaDot" class="ka-dot"></span><span id="ecuMetaTxt">—</span></div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:8px;">
+      <button id="btnPollOnce" class="primary" disabled>Опитати раз (21xx)</button>
+      <button id="btnPollAuto" class="ok" disabled>Авто-опитування</button>
+    </div>
+
+    <div class="subtabs">
+      <div class="subtab active" data-sub="df">DE/DF (Помилки)</div>
+      <div class="subtab" data-sub="id">ID</div>
+      <div class="subtab" data-sub="pr">PR (Параметри)</div>
+      <div class="subtab" data-sub="et">ET (Стани)</div>
+      <div class="subtab" data-sub="sc">Screens</div>
+      <div class="subtab" data-sub="cmd">Команди / Налаштування</div>
+    </div>
+
+    <input id="innerSearch" type="search" placeholder="Фільтр по коду, назві, HEX..." style="margin-bottom:6px;" />
+    <div id="pollStatus" class="sub" style="margin-bottom:6px;"></div>
+
+    <div id="sub-df"></div>
+    <div id="sub-id" class="hidden"></div>
+    <div id="sub-pr" class="hidden"></div>
+    <div id="sub-et" class="hidden"></div>
+    <div id="sub-sc" class="hidden"></div>
+    <div id="sub-cmd" class="hidden"></div>
+  </section>
+
+  <!-- VIEW 4: TERMINAL -->
+  <section id="view-term" class="hidden">
+    <div class="back-bar">
+      <button id="btnBackFromTerm" style="padding:7px 12px;">← Назад</button>
+      <div style="font-weight:700; font-size:15px;">Термінал ELM327</div>
+    </div>
+    <div class="grid3" style="margin-bottom:8px;">
+      <button class="macro-btn" data-cmd="ATZ">ATZ</button>
+      <button class="macro-btn" data-cmd="ATRV">ATRV</button>
+      <button class="macro-btn" data-cmd="ATDP">ATDP</button>
+      <button class="macro-btn" data-cmd="ATSP5">ATSP5</button>
+      <button class="macro-btn" data-cmd="ATSP6">ATSP6</button>
+      <button class="macro-btn" data-cmd="1003">1003</button>
+      <button class="macro-btn" data-cmd="3E00">3E00</button>
+      <button class="macro-btn" data-cmd="1800FF00">DTC 18</button>
+      <button class="macro-btn" id="btnClearTerm">Очист.</button>
+    </div>
+    <div id="termLog" class="term"></div>
+    <div style="display:flex; gap:6px;">
+      <input id="cmdInput" type="text" placeholder="ATZ / 1003 / 21A2 / 3080000A / 1800FF00" autocapitalize="characters" />
+      <button id="btnSend" disabled>OK</button>
+    </div>
+  </section>
+
+<script>
+  const BLE_PROFILES = [
+    { service: '0000fff0-0000-1000-8000-00805f9b34fb', rx: '0000fff1-0000-1000-8000-00805f9b34fb', tx: '0000fff2-0000-1000-8000-00805f9b34fb' },
+    { service: '0000ffe0-0000-1000-8000-00805f9b34fb', rx: '0000ffe1-0000-1000-8000-00805f9b34fb', tx: '0000ffe1-0000-1000-8000-00805f9b34fb' },
+    { service: '000018f0-0000-1000-8000-00805f9b34fb', rx: '00002af0-0000-1000-8000-00805f9b34fb', tx: '00002af1-0000-1000-8000-00805f9b34fb' },
+    { service: 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', rx: 'bef8d6c9-9c21-4c9e-b632-bd58c1009f9f', tx: 'bef8d6c9-9c21-4c9e-b632-bd58c1009f9f' },
+  ];
+
+  const FAM_NAMES = {
+    '1': 'Двигун', '2': 'ABS / ESP', '3': 'Панель приладів', '4': 'Airbag / SRS',
+    '5': 'АКПП', '8': 'Клімат', '9': 'ЦЕКБС (UCH)', '12': 'ЕУР',
+    '52': 'Парктронік', '55': 'Тиск в шинах', '56': 'Мультимедіа / ін.'
+  };
+  const CAN_MAP = {
+    '7A': { tx: '7E0', rx: '7E8' }, // Engine / Injection
+    '6E': { tx: '7E1', rx: '7E9' }, // Gearbox / AT
+    '01': { tx: '740', rx: '760' }, // ABS / ESP
+    '2C': { tx: '752', rx: '772' }, // Airbag / SRS
+    '51': { tx: '743', rx: '763' }, // Instrument Cluster / TDB
+    '29': { tx: '744', rx: '764' }, // Climate / AC
+    '26': { tx: '745', rx: '765' }, // UCH / BCM
+    '04': { tx: '742', rx: '762' }, // EPS / Power Steering
+    '55': { tx: '74E', rx: '76E' }, // Parking / TPMS
+    '13': { tx: '747', rx: '767' }, // Audio / Radio
+    '14': { tx: '74A', rx: '76A' }, // Navigation / Multimedia
+  };
+
+  function decodeDtcStatus(stByte) {
+    if (stByte === 0x00) return 'Неактивна / OK';
+    const parts = [];
+    // Low nibble / common Renault KWP2000 fault natures
+    const low = stByte & 0x0F;
+    if (low === 0x01) parts.push('CO / КЗ на +12V');
+    else if (low === 0x02) parts.push('CC.0 / КЗ на масу');
+    else if (low === 0x04) parts.push('CO.1 / Обрив кола');
+    else if (low === 0x08) parts.push('DEF / Поза межами');
+    // High nibble: stored vs present
+    if (stByte & 0x20 || stByte & 0x01) parts.push('АКТИВНА');
+    else if (stByte & 0x40 || stByte & 0x60) parts.push('ЗБЕРЕЖЕНА');
+    return parts.length ? parts.join(' • ') : `Статус 0x${stByte.toString(16).toUpperCase().padStart(2,'0')}`;
+  }
+
+  const FAM_ADDR = {
+    '1': '7A', '2': '01', '3': '51', '4': '2C', '5': '6E',
+    '8': '29', '9': '26', '12': '04', '52': '55', '55': '26'
+  };
+
+  let vehicles = [];
+  let currentVeh = null;
+  let scanList = [];
+  let currentEcu = null;
+  let liveId = {}, livePr = {}, liveEt = {}, liveDtc = [];
+  let cmdResults = {};
+  let activeScreenIdx = 0;
+  let txChar = null, rxChar = null, isDemo = false, connMode = 'off';
+  let rxBuffer = '', pendingResolve = null;
+  let autoTimer = null, kaTimer = null, scanning = false, lastViewBeforeTerm = 'home';
+  let currentProtoCmd = '';
+
+  const $ = id => document.getElementById(id);
+  const showView = name => {
+    ['home','scan','ecu','term'].forEach(v => $('view-' + v).classList.toggle('hidden', v !== name));
+  };
+  const log = (txt, cls='sys') => {
+    const d = document.createElement('div');
+    d.className = cls; d.textContent = txt;
+    $('termLog').appendChild(d);
+    $('termLog').scrollTop = $('termLog').scrollHeight;
+  };
+
+  function isCanStd(stdType) {
+    const s = (stdType || '').toUpperCase();
+    return s.includes('STD_B') || s.includes('UDS') || s.includes('CAN');
+  }
+
+  async function applyEcuProto(ecuMeta) {
+    const p = (ecuMeta && ecuMeta.proto) ? ecuMeta.proto : {};
+    const target = (p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
+    const tool = (p.toolAddr || 'F1').toUpperCase();
+    const useCan = isCanStd(p.stdType);
+    const spCmd = useCan ? 'ATSP6' : 'ATSP5';
+
+    if (spCmd !== currentProtoCmd) {
+      await sendCmd(spCmd, 900);
+      currentProtoCmd = spCmd;
+    }
+    if (useCan) {
+      const pair = CAN_MAP[target];
+      if (pair) {
+        await sendCmd(`ATSH${pair.tx}`, 700);
+        await sendCmd(`ATCRA${pair.rx}`, 700);
+      } else if (target) {
+        await sendCmd(`ATSH${target.padStart(3,'0')}`, 700);
+      }
+    } else {
+      await sendCmd('ATCRA', 500);
+      if (target) await sendCmd(`ATSH81${target}${tool}`, 700);
+    }
+    if (p.startSess) {
+      await sendCmd(p.startSess, 1000);
+    }
+  }
+
+  function startKeepAlive(ecuMeta) {
+    stopKeepAlive();
+    const p = (ecuMeta && ecuMeta.proto) ? ecuMeta.proto : {};
+    const ka = p.keepAlive || '3E00';
+    if (!ka || connMode === 'off') return;
+    $('kaDot').classList.add('on');
+    kaTimer = setInterval(() => {
+      if (!scanning && !autoTimer && currentEcu && (isDemo || txChar)) {
+        sendCmd(ka, 800);
+      }
+    }, 2500);
+  }
+
+  function stopKeepAlive() {
+    clearInterval(kaTimer);
+    kaTimer = null;
+    if ($('kaDot')) $('kaDot').classList.remove('on');
+  }
+
+  async function loadVehicles() {
+    try {
+      const res = await fetch('./db/vehicles.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      vehicles = await res.json();
+      $('vehStatus').textContent = `Доступно моделей: ${vehicles.length}. Натисніть на авто для автоскану.`;
+      renderVehicles();
+    } catch (e) {
+      $('vehStatus').innerHTML = `<span style="color:var(--warn);">Не знайдено <code>./db/vehicles.json</code>.</span> Перевірте папку <code>db/</code> поруч із <code>index.html</code>.`;
+    }
+  }
+
+  function renderVehicles() {
+    const q = ($('vehSearch').value || '').toLowerCase().trim();
+    const list = vehicles.filter(v =>
+      !q || (v.name||'').toLowerCase().includes(q) || (v.code||'').toLowerCase().includes(q) || (v.id||'').toLowerCase().includes(q)
+    );
+    $('vehList').innerHTML = list.map(v => `
+      <div class="row" onclick="selectVehicle('${v.id}')">
+        <div style="min-width:0;">
+          <div class="row-title">${v.name}</div>
+          <div class="row-meta">${v.code || v.id} • Блоків у базі: ${v.count}</div>
+        </div>
+        <span class="pill">Скан →</span>
+      </div>`).join('');
+  }
+  $('vehSearch').addEventListener('input', renderVehicles);
+
+  function setConnUI(mode) {
+    connMode = mode;
+    const b = $('statusBadge');
+    b.textContent = mode === 'ble' ? 'BLE підключено' : (mode === 'demo' ? 'Демо-режим' : 'Не підключено');
+    b.className = 'badge ' + (mode === 'ble' ? 'ok' : (mode === 'demo' ? 'demo' : ''));
+    $('connBle').classList.toggle('active', mode === 'ble');
+    $('connDemo').classList.toggle('active', mode === 'demo');
+    const en = mode !== 'off';
+    ['btnPollOnce','btnPollAuto','btnSend'].forEach(id => $(id).disabled = !en);
+  }
+
+  async function sendCmd(cmd, timeoutMs = 1800) {
+    log('> ' + cmd, 'tx');
+    if (isDemo) {
+      await new Promise(r => setTimeout(r, 25));
+      const resp = demoResp(cmd);
+      log('< ' + resp.replace(/\r/g, ' '), 'rx');
+      return resp;
+    }
+    if (!txChar) return '';
+    rxBuffer = '';
+    await txChar.writeValue(new TextEncoder().encode(cmd + '\r'));
+    return await new Promise(res => {
+      pendingResolve = res;
+      setTimeout(() => { if (pendingResolve) { pendingResolve(rxBuffer); pendingResolve = null; } }, timeoutMs);
+    });
+  }
+
+  function demoResp(cmd) {
+    cmd = cmd.toUpperCase().trim();
+    if (cmd === 'ATZ') return 'ELM327 v1.5\r>';
+    if (cmd === 'ATRV') return '13.9V\r>';
+    if (cmd === 'ATDP') return 'KWP2000\r>';
+    if (cmd === '010C') return '41 0C 0C 80\r>';
+    if (cmd === '0105') return '41 05 7A\r>';
+    if (cmd.startsWith('10')) return '50 ' + cmd.slice(2,4) + '\r>';
+    if (cmd === '3E00') return '7E 00\r>';
+    if (cmd === '1800FF00') {
+      const r = Math.random();
+      if (r < 0.45) return '58 00\r>';
+      if (r < 0.8) return '58 01 00 58 61\r>';
+      return '58 02 00 58 61 00 66 20\r>';
+    }
+    if (cmd === '14FF00') return '54 FF 00\r>';
+    if (cmd.startsWith('21')) {
+      const b = new Array(40).fill(0).map((_, i) => i === 0 ? 0x61 : (i === 1 ? parseInt(cmd.slice(2,4),16) : Math.floor(Math.random()*180)));
+      if (cmd === '21A2') b[17] = 190;
+      return b.map(x => x.toString(16).toUpperCase().padStart(2,'0')).join(' ') + '\r>';
+    }
+    if (cmd.startsWith('30') || cmd.startsWith('3B')) {
+      const sid = (parseInt(cmd.slice(0,2), 16) + 0x40).toString(16).toUpperCase().padStart(2,'0');
+      return `${sid} ${cmd.slice(2,4) || '00'} 00\r>`;
+    }
+    return 'OK\r>';
+  }
+
+  async function initBasicOBD() {
+    currentProtoCmd = '';
+    for (const c of ['ATZ','ATE0','ATL0','ATS0','ATH0','ATSP0']) await sendCmd(c, c === 'ATZ' ? 2200 : 1000);
+    const v = await sendCmd('ATRV'); const vm = v.match(/(\d+\.\d+)/); if (vm) $('b-volt').textContent = vm[1] + ' В';
+    const pr = await sendCmd('ATDP'); $('b-proto').textContent = pr.replace(/[\r>]/g,'').trim().slice(0,12) || 'AUTO';
+    const rpmB = hexToBytes(await sendCmd('010C'));
+    if (rpmB.length >= 4 && rpmB[0] === 0x41) $('b-rpm').textContent = Math.round(((rpmB[2]*256)+rpmB[3])/4);
+    const ectB = hexToBytes(await sendCmd('0105'));
+    if (ectB.length >= 3 && ectB[0] === 0x41) $('b-ect').textContent = (ectB[2]-40) + '°C';
+  }
+
+  $('connDemo').addEventListener('click', async () => {
+    stopAuto(); stopKeepAlive(); isDemo = true; setConnUI('demo'); await initBasicOBD();
+  });
+
+  $('connBle').addEventListener('click', async () => {
+    if (!navigator.bluetooth) { alert('Web Bluetooth не знайдено! Відкрийте сторінку в Safari з beacio або у Bluefy.'); return; }
+    try {
+      stopAuto(); stopKeepAlive(); isDemo = false;
+      const dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BLE_PROFILES.map(p => p.service) });
+      const srv = await dev.gatt.connect();
+      let found = false;
+      for (const p of BLE_PROFILES) {
+        try {
+          const svc = await srv.getPrimaryService(p.service);
+          rxChar = await svc.getCharacteristic(p.rx); txChar = await svc.getCharacteristic(p.tx);
+          found = true; break;
+        } catch (e) {}
+      }
+      if (!found) throw new Error('Не знайдено UART-сервіс BLE.');
+      await rxChar.startNotifications();
+      rxChar.addEventListener('characteristicvaluechanged', e => {
+        rxBuffer += new TextDecoder().decode(e.target.value);
+        if (rxBuffer.includes('>') && pendingResolve) { log('< ' + rxBuffer.replace(/\r/g, ' '), 'rx'); pendingResolve(rxBuffer); pendingResolve = null; }
+      });
+      setConnUI('ble'); await initBasicOBD();
+    } catch (e) { log('Помилка: ' + e.message, 'sys'); setConnUI('off'); }
+  });
+
+  $('connTerm').addEventListener('click', () => { lastViewBeforeTerm = 'home'; showView('term'); });
+  $('btnBackFromTerm').addEventListener('click', () => showView(lastViewBeforeTerm));
+  $('btnBackHome').addEventListener('click', () => { scanning = false; stopAuto(); stopKeepAlive(); showView('home'); });
+  $('btnBackScan').addEventListener('click', async () => {
+    stopAuto();
+    if (currentEcu && currentEcu.proto && currentEcu.proto.stopSess && (isDemo || txChar)) {
+      await sendCmd(currentEcu.proto.stopSess, 700);
+    }
+    stopKeepAlive();
+    showView('scan');
+  });
+
+  window.selectVehicle = async (vehId) => {
+    if (connMode === 'off') { isDemo = true; setConnUI('demo'); await initBasicOBD(); }
+    currentVeh = vehicles.find(v => v.id === vehId);
+    if (!currentVeh) return;
+    $('scanVehName').textContent = currentVeh.name;
+    $('scanMeta').textContent = `${currentVeh.code || currentVeh.id} • Всього блоків: ${currentVeh.count}`;
+    showView('scan');
+    await runAutoScan();
+  };
+
+  $('btnRescan').addEventListener('click', runAutoScan);
+
+  async function runAutoScan() {
+    if (!currentVeh) return;
+    stopKeepAlive();
+    scanning = true;
+    scanList = [];
+    $('scanResults').innerHTML = '';
+    $('scanProgressCard').classList.remove('hidden');
+    const ecus = currentVeh.ecus || [];
+    let answered = 0, totalErrs = 0;
+
+    for (let i = 0; i < ecus.length && scanning; i++) {
+      const e = ecus[i];
+      const pct = Math.round(((i + 1) / ecus.length) * 100);
+      $('scanProgressBar').style.width = pct + '%';
+      $('scanProgressPct').textContent = pct + '%';
+      $('scanProgressText').textContent = `Перевірка ${i+1}/${ecus.length}: ${e.name || e.id}`;
+
+      await applyEcuProto(e);
+      const dtcResp = await sendCmd('1800FF00', 1000);
+      const b = hexToBytes(dtcResp);
+
+      let ok = false, dtcCount = 0;
+      if (b.length >= 2 && b[0] === 0x58) { ok = true; dtcCount = b[1]; }
+      else if (isDemo) { ok = true; dtcCount = 0; }
+
+      if (ok) {
+        answered++;
+        totalErrs += dtcCount;
+        scanList.push({ ...e, dtcCount });
+        renderScanResults();
+      }
+    }
+    scanning = false;
+    $('scanProgressCard').classList.add('hidden');
+    $('scanSummary').textContent = `Відповіло блоків: ${answered} / ${ecus.length} • Всього помилок: ${totalErrs}`;
+  }
+
+  function renderScanResults() {
+    $('scanResults').innerHTML = scanList.map(e => {
+      const fam = FAM_NAMES[e.fam] || ('Fam ' + e.fam);
+      const c = e.counts || {};
+      const p = e.proto || {};
+      const errCls = e.dtcCount > 0 ? 'err' : 'ok';
+      const errTxt = e.dtcCount > 0 ? `${e.dtcCount} пом.` : 'OK (0)';
+      return `<div class="row" onclick="openEcu('${e.id}','${e.file}')">
+        <div style="min-width:0;">
+          <div class="row-title">${e.name || e.doc || e.id}</div>
+          <div class="row-meta">${fam} • ${p.stdType || 'KWP'} ${p.targetAddr ? '• 0x'+p.targetAddr : ''}</div>
+          <div>
+            <span class="count-pill">DF:${c.df||0}</span>
+            <span class="count-pill">PR:${c.pr||0}</span>
+            <span class="count-pill">ET:${c.et||0}</span>
+            <span class="count-pill">CMD:${c.cmd||0}</span>
+          </div>
+        </div>
+        <span class="pill ${errCls}">${errTxt}</span>
+      </div>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.subtab').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.subtab').forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      ['df','id','pr','et','sc','cmd'].forEach(id => $('sub-' + id).classList.toggle('hidden', id !== t.dataset.sub));
+    });
+  });
+
+  window.openEcu = async (id, file) => {
+    stopAuto(); stopKeepAlive();
+    showView('ecu');
+    $('ecuName').textContent = 'Завантаження...';
+    $('ecuMetaTxt').textContent = `ID: ${id}`;
+    $('innerSearch').value = '';
+    liveId = {}; livePr = {}; liveEt = {}; liveDtc = []; cmdResults = {}; activeScreenIdx = 0;
+    try {
+      const res = await fetch('./' + file);
+      currentEcu = await res.json();
+      const p = currentEcu.proto || {};
+      $('ecuName').textContent = currentEcu.name || currentEcu.doc || currentEcu.id;
+      $('ecuMetaTxt').textContent = `ID:${currentEcu.id} • ${p.stdType||'KWP'} • Addr:${p.targetAddr||FAM_ADDR[currentEcu.fam]||'?'} • Sess:${p.startSess||'—'}`;
+      if (isDemo || txChar) {
+        await applyEcuProto(currentEcu);
+        startKeepAlive(currentEcu);
+      }
+      await readDtc18();
+    } catch (e) {
+      $('ecuName').textContent = 'Помилка завантаження';
+      $('ecuMetaTxt').textContent = e.message;
+    }
+  };
+
+  function buildCmdHex(baseHex, params, code) {
+    let bytes = [];
+    const clean = (baseHex || '').replace(/[^0-9A-Fa-f]/g, '');
+    for (let i = 0; i + 1 < clean.length; i += 2) bytes.push(clean.slice(i, i + 2).toUpperCase());
+    if (params && params.length) {
+      params.forEach((p, idx) => {
+        const inp = document.getElementById(`cmdp_${code}_${idx}`);
+        let rawVal = inp ? inp.value.trim() : '00';
+        let byteHex = '00';
+        if (/^[0-9A-Fa-f]{1,2}$/.test(rawVal) && rawVal.startsWith('0x') === false && /[A-Fa-f]/.test(rawVal)) {
+          byteHex = rawVal.toUpperCase().padStart(2, '0');
+        } else if (rawVal.toLowerCase().startsWith('0x')) {
+          byteHex = rawVal.slice(2).toUpperCase().padStart(2, '0').slice(-2);
+        } else if (/^\d+$/.test(rawVal)) {
+          const n = Math.max(0, Math.min(255, parseInt(rawVal, 10)));
+          byteHex = n.toString(16).toUpperCase().padStart(2, '0');
+        }
+        const posIdx = (p.pos || (bytes.length + 1)) - 1;
+        while (bytes.length <= posIdx) bytes.push('00');
+        bytes[posIdx] = byteHex;
+      });
+    }
+    return bytes.join('');
+  }
+
+  function renderEcu() {
+    if (!currentEcu) return;
+    const q = ($('innerSearch').value || '').toLowerCase().trim();
+    const match = x => !q || (x.code||'').toLowerCase().includes(q) || (x.name||'').toLowerCase().includes(q) || (x.formula||'').toLowerCase().includes(q);
+
+    // DF
+    const dtcBtns = `<div class="grid2" style="margin-bottom:8px;">
+      <button class="primary" onclick="readDtc18()">Читати DTC (1800FF00)</button>
+      <button class="danger" onclick="clearDtc14()">Скинути (14FF00)</button>
+    </div>`;
+    let actHtml = '';
+    if (liveDtc.length) {
+      actHtml = `<div class="sub" style="margin:4px 0 6px;color:var(--err);">Активні / збережені (${liveDtc.length}):</div>` +
+        liveDtc.map(d => `<div class="dtc-item active-dtc"><div class="dtc-code">${d.code}</div><div class="dtc-desc">${d.name}</div></div>`).join('');
+    }
+    const dfList = (currentEcu.defaults || []).filter(match);
+    $('sub-df').innerHTML = dtcBtns + actHtml + `<div class="sub" style="margin:6px 0;">Довідник помилок блоку (${dfList.length}):</div>` +
+      dfList.map(x => `<div class="dtc-item"><div class="dtc-code">${x.code}</div><div class="dtc-desc">${x.name}</div></div>`).join('');
+
+    // ID
+    const idList = (currentEcu.ident || []).filter(match);
+    $('sub-id').innerHTML = idList.length ? idList.map(x => `
+      <div class="param-row"><span class="param-code">${x.code}</span><div class="param-name"><div>${x.name}</div><div class="param-formula">${x.formula||''}</div></div><span class="param-val">${liveId[x.code]!==undefined?liveId[x.code]:'—'}</span></div>`).join('') : '<div class="sub">Порожньо.</div>';
+
+    // PR
+    const prList = (currentEcu.params || []).filter(match);
+    $('sub-pr').innerHTML = prList.length ? prList.map(p => `
+      <div class="param-row"><span class="param-code">${p.code}</span><div class="param-name"><div>${p.name}</div><div class="param-formula">${p.formula||''}</div></div><span class="param-val">${livePr[p.code]!==undefined?livePr[p.code]:'—'} ${p.unit?'<span style="color:var(--muted);font-weight:400;">'+p.unit+'</span>':''}</span></div>`).join('') : '<div class="sub">Немає параметрів.</div>';
+
+    // ET
+    const etList = (currentEcu.states || []).filter(match);
+    $('sub-et').innerHTML = etList.length ? etList.map(s => {
+      const val = liveEt[s.code];
+      const cls = val && (val.toUpperCase().includes('ACTIF') || val === '1' || val.toUpperCase().includes('OUI')) ? 'et-on' : 'et-off';
+      return `<div class="param-row"><span class="param-code">${s.code}</span><div class="param-name"><div>${s.name}</div><div class="param-formula">${s.formula||''}</div></div><span class="param-val ${cls}">${val!==undefined?val:'—'}</span></div>`;
+    }).join('') : '<div class="sub">Немає станів.</div>';
+
+    // Screens
+    const scs = currentEcu.screens || [];
+    if (!scs.length) {
+      $('sub-sc').innerHTML = '<div class="sub">Немає заводських екранів.</div>';
+    } else {
+      const pills = scs.map((sc, i) => `<span class="screen-pill ${i===activeScreenIdx?'active':''}" onclick="selectScreen(${i})">${sc.title||sc.name||('Screen '+(i+1))}</span>`).join('');
+      const curSc = scs[activeScreenIdx] || scs[0];
+      const allMap = {};
+      (currentEcu.ident||[]).forEach(x => allMap[x.id] = {...x, kind:'id'});
+      (currentEcu.params||[]).forEach(x => allMap[x.id] = {...x, kind:'pr'});
+      (currentEcu.states||[]).forEach(x => allMap[x.id] = {...x, kind:'et'});
+      const itemsHtml = (curSc.items||[]).map(itId => {
+        const it = allMap[itId]; if (!it) return '';
+        let v = '—';
+        if (it.kind === 'id' && liveId[it.code]!==undefined) v = liveId[it.code];
+        if (it.kind === 'pr' && livePr[it.code]!==undefined) v = livePr[it.code] + (it.unit?' '+it.unit:'');
+        if (it.kind === 'et' && liveEt[it.code]!==undefined) v = liveEt[it.code];
+        return `<div class="param-row"><span class="param-code">${it.code}</span><span class="param-name">${it.name}</span><span class="param-val">${v}</span></div>`;
+      }).join('');
+      $('sub-sc').innerHTML = `<div style="margin-bottom:8px;">${pills}</div>${itemsHtml || '<div class="sub">Порожній екран.</div>'}`;
+    }
+
+    // CMD (with dynamic params + OK/NRC feedback)
+    const cmds = (currentEcu.commands || []).filter(c => !q || (c.code||'').toLowerCase().includes(q) || (c.name||'').toLowerCase().includes(q) || (c.reqs||[]).join(' ').toLowerCase().includes(q));
+    $('sub-cmd').innerHTML = cmds.length ? cmds.map(c => {
+      const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
+      const hasParams = Array.isArray(c.params) && c.params.length > 0;
+      const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) =>
+        `<div class="cmd-param-box">
+          <label>Байт pos:${p.pos} (rank:${p.rank}, dec/0xHEX)</label>
+          <input id="cmdp_${c.code}_${idx}" type="text" value="00" placeholder="00 або 0xFF" />
+        </div>`
+      ).join('') + `</div>` : '';
+      const res = cmdResults[c.code];
+      const resHtml = res ? `<div class="cmd-res ${res.ok?'ok':'err'}">${res.ok?'OK':'NRC / ПОМИЛКА'} • TX: ${res.tx} → RX: ${res.rx}</div>` : '';
+      return `<div class="cmd-card">
+        <div class="cmd-top">
+          <span class="param-code">${c.code} [${c.type||'CMD'}] ${hex?'• '+hex:''}${hasParams?' • +arg':''}</span>
+          ${hex ? `<button class="danger" style="padding:5px 10px; font-size:11px;" onclick="execCmd('${c.code}','${hex}','${(c.pre||'').replace(/'/g,'')}')">Виконати</button>` : '<span class="sub">немає HEX</span>'}
+        </div>
+        <div class="cmd-title">${c.name}</div>
+        ${c.pre ? `<div class="cmd-sub">Умова: ${c.pre}</div>` : ''}
+        ${pHtml}
+        ${resHtml}
+      </div>`;
+    }).join('') : '<div class="sub">Немає команд.</div>';
+  }
+  $('innerSearch').addEventListener('input', renderEcu);
+  window.selectScreen = i => { activeScreenIdx = i; renderEcu(); };
+
+  window.execCmd = async (code, baseHex, pre) => {
+    const cObj = (currentEcu.commands || []).find(x => x.code === code);
+    const fullHex = buildCmdHex(baseHex, cObj && cObj.params, code);
+    if (!confirm(`Виконати ${code}?\nЗапит: ${fullHex}\nУмова: ${pre || 'немає'}`)) return;
+    const raw = await sendCmd(fullHex, 2200);
+    const clean = raw.replace(/\r/g, ' ').replace(/>/g, '').trim();
+    const b = hexToBytes(raw);
+    const reqSid = parseInt(fullHex.slice(0, 2), 16);
+    const ok = b.length > 0 && b[0] === (reqSid + 0x40);
+    cmdResults[code] = { ok, tx: fullHex, rx: clean || 'NO DATA' };
+    renderEcu();
+  };
+
+  window.readDtc18 = async () => {
+    const resp = await sendCmd('1800FF00', 2200);
+    const b = hexToBytes(resp);
+    liveDtc = [];
+    if (b.length >= 2 && b[0] === 0x58) {
+      const cnt = b[1];
+      for (let i = 0; i < cnt && (2 + i*3 + 2) < b.length; i++) {
+        const rawHex = ((b[2+i*3] << 8) | b[3+i*3]).toString(16).toUpperCase().padStart(4,'0');
+        const stByte = b[4+i*3];
+        const st = stByte.toString(16).toUpperCase().padStart(2,'0');
+        const stDesc = decodeDtcStatus(stByte);
+        const dfCode = 'DF' + rawHex.slice(-3);
+        const found = (currentEcu.defaults||[]).find(x => x.code === dfCode);
+        liveDtc.push({ code: `${dfCode} (0x${rawHex}, ${st}) — ${stDesc}`, name: found ? found.name : 'Заводська помилка Renault' });
+      }
+    }
+    renderEcu();
+  };
+
+  window.clearDtc14 = async () => {
+    if (!confirm('Скинути всі помилки цього блоку (14FF00)?')) return;
+    await sendCmd('14FF00', 2200);
+    liveDtc = [];
+    renderEcu();
+  };
+
+  function hexToBytes(resp) {
+    const clean = (resp || '').replace(/[^0-9A-Fa-f]/g, '');
+    const out = [];
+    for (let i = 0; i + 1 < clean.length; i += 2) out.push(parseInt(clean.slice(i, i + 2), 16));
+    return out;
+  }
+  function readMnemoVal(bytes, m) {
+    if (!bytes || !m.byte) return null;
+    const idx = m.byte - 1;
+    if (idx < 0 || idx >= bytes.length) return null;
+    if (m.bits === 1) return (bytes[idx] >> (m.bit || 0)) & 1;
+    if (m.bits === 8) { let v = bytes[idx]; if (m.type && m.type.startsWith('SNUM') && v > 127) v -= 256; return v; }
+    if (m.bits === 16 && idx + 1 < bytes.length) {
+      let v = m.le ? (bytes[idx] | (bytes[idx+1] << 8)) : ((bytes[idx] << 8) | bytes[idx+1]);
+      if (m.type && m.type.startsWith('SNUM') && v > 32767) v -= 65536;
+      return v;
+    }
+    return bytes[idx];
+  }
+  function evalFormula(formula, vars) {
+    try {
+      let expr = formula;
+      Object.keys(vars).sort((a,b) => b.length - a.length).forEach(k => { expr = expr.split(k).join(String(vars[k])); });
+      if (!/^[0-9eE\.\+\-\*\/\(\)\s]+$/.test(expr)) return null;
+      const val = Function('"use strict";return (' + expr + ')')();
+      return Number.isFinite(val) ? Number(val.toFixed(2)) : null;
+    } catch (e) { return null; }
+  }
+
+  async function pollOnce() {
+    if (!currentEcu) return;
+    const allItems = [...(currentEcu.ident||[]), ...(currentEcu.params||[]), ...(currentEcu.states||[])];
+    const reqs = [...new Set(allItems.flatMap(p => Object.values(p.mnemos||{}).map(m => m.req)).filter(Boolean))];
+    const cache = {};
+    for (const req of reqs) {
+      const b = hexToBytes(await sendCmd(req, 1600));
+      if (b.length >= 2) cache[req] = b;
+    }
+    const calc = it => {
+      if (!it.formula || !it.mnemos) return null;
+      const vars = {};
+      for (const [mn, meta] of Object.entries(it.mnemos)) {
+        const v = readMnemoVal(cache[meta.req], meta);
+        if (v === null) return null;
+        vars[mn] = v;
+      }
+      return evalFormula(it.formula, vars);
+    };
+    let uId = 0, uPr = 0, uEt = 0;
+    (currentEcu.ident||[]).forEach(x => { const r = calc(x); if (r!==null) { liveId[x.code] = r; uId++; } });
+    (currentEcu.params||[]).forEach(x => { const r = calc(x); if (r!==null) { livePr[x.code] = r; uPr++; } });
+    (currentEcu.states||[]).forEach(x => {
+      const r = calc(x);
+      if (r!==null) { const k = String(Math.round(r)); liveEt[x.code] = (x.vals && x.vals[k]) ? x.vals[k] : k; uEt++; }
+    });
+    $('pollStatus').textContent = `Оновлено: ID:${uId} • PR:${uPr} • ET:${uEt} (${reqs.length} запитів).`;
+    renderEcu();
+  }
+
+  function stopAuto() { clearInterval(autoTimer); autoTimer = null; $('btnPollAuto').textContent = 'Авто-опитування'; }
+  $('btnPollOnce').addEventListener('click', pollOnce);
+  $('btnPollAuto').addEventListener('click', () => {
+    if (autoTimer) { stopAuto(); return; }
+    pollOnce(); $('btnPollAuto').textContent = 'Стоп авто';
+    autoTimer = setInterval(pollOnce, 2500);
+  });
+
+  document.querySelectorAll('.macro-btn[data-cmd]').forEach(btn => btn.addEventListener('click', () => { if (isDemo || txChar) sendCmd(btn.dataset.cmd); }));
+  $('btnClearTerm').addEventListener('click', () => { $('termLog').innerHTML = ''; });
+  $('btnSend').addEventListener('click', async () => { const c = $('cmdInput').value.trim(); if (!c) return; await sendCmd(c); $('cmdInput').value = ''; });
+
+  loadVehicles();
+</script>
+</body>
+</html>

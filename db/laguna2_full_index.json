@@ -1,0 +1,512 @@
+[
+  {
+    "id": "10109",
+    "fam": "3",
+    "name": "Tableau de bord",
+    "doc": "TDB_74PHA2_004A_11_A",
+    "file": "db/laguna2_full/10109.json",
+    "counts": {
+      "id": 8,
+      "et": 46,
+      "pr": 12,
+      "df": 7,
+      "cmd": 39,
+      "sc": 10
+    }
+  },
+  {
+    "id": "10183",
+    "fam": "1",
+    "name": "INJECTION S2000 TURBO",
+    "doc": "INJ_STURBO_A560_02_A",
+    "file": "db/laguna2_full/10183.json",
+    "counts": {
+      "id": 8,
+      "et": 142,
+      "pr": 64,
+      "df": 61,
+      "cmd": 37,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10192",
+    "fam": "1",
+    "name": "INJECTION EDC15",
+    "doc": "INJ_EDC15C_00C3_0C_A",
+    "file": "db/laguna2_full/10192.json",
+    "counts": {
+      "id": 18,
+      "et": 39,
+      "pr": 83,
+      "df": 45,
+      "cmd": 20,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10194",
+    "fam": "1",
+    "name": "INJECTION EDC15",
+    "doc": "INJ_EDC15C_74Ph1_9BC1_10_A",
+    "file": "db/laguna2_full/10194.json",
+    "counts": {
+      "id": 22,
+      "et": 41,
+      "pr": 85,
+      "df": 46,
+      "cmd": 25,
+      "sc": 11
+    }
+  },
+  {
+    "id": "10199",
+    "fam": "1",
+    "name": "INJECTION SIRIUS 35",
+    "doc": "INJ_SIRI35_0E06_04_A",
+    "file": "db/laguna2_full/10199.json",
+    "counts": {
+      "id": 8,
+      "et": 60,
+      "pr": 72,
+      "df": 60,
+      "cmd": 28,
+      "sc": 8
+    }
+  },
+  {
+    "id": "10202",
+    "fam": "1",
+    "name": "INJECTION S2000",
+    "doc": "INJ_S2000__00A3_08_A",
+    "file": "db/laguna2_full/10202.json",
+    "counts": {
+      "id": 8,
+      "et": 100,
+      "pr": 56,
+      "df": 59,
+      "cmd": 31,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10203",
+    "fam": "1",
+    "name": "INJECTION S2000",
+    "doc": "INJ_S2000__00A3_0C_A",
+    "file": "db/laguna2_full/10203.json",
+    "counts": {
+      "id": 8,
+      "et": 88,
+      "pr": 56,
+      "df": 52,
+      "cmd": 32,
+      "sc": 8
+    }
+  },
+  {
+    "id": "10204",
+    "fam": "1",
+    "name": "INJECTION ME 7.4.6",
+    "doc": "INJ_ME746__0012_04_A",
+    "file": "db/laguna2_full/10204.json",
+    "counts": {
+      "id": 8,
+      "et": 40,
+      "pr": 58,
+      "df": 57,
+      "cmd": 30,
+      "sc": 7
+    }
+  },
+  {
+    "id": "10303",
+    "fam": "1",
+    "name": "INJECTION EDC15",
+    "doc": "EDC 15C  - Vdiag 14 VA2 - IMA B2",
+    "file": "db/laguna2_full/10303.json",
+    "counts": {
+      "id": 30,
+      "et": 43,
+      "pr": 90,
+      "df": 48,
+      "cmd": 28,
+      "sc": 11
+    }
+  },
+  {
+    "id": "10304",
+    "fam": "1",
+    "name": "INJECTION EDC15",
+    "doc": "INJ_EDC15_CBB0_18_A",
+    "file": "db/laguna2_full/10304.json",
+    "counts": {
+      "id": 26,
+      "et": 44,
+      "pr": 90,
+      "df": 48,
+      "cmd": 28,
+      "sc": 11
+    }
+  },
+  {
+    "id": "10305",
+    "fam": "1",
+    "name": "INJECTION EDC15",
+    "doc": "INJ_EDC15__CBB2_18_A",
+    "file": "db/laguna2_full/10305.json",
+    "counts": {
+      "id": 26,
+      "et": 44,
+      "pr": 90,
+      "df": 48,
+      "cmd": 28,
+      "sc": 11
+    }
+  },
+  {
+    "id": "10175",
+    "fam": "2",
+    "name": "ABS",
+    "doc": "ABS_BMKX74_0000_0C_A",
+    "file": "db/laguna2_full/10175.json",
+    "counts": {
+      "id": 11,
+      "et": 11,
+      "pr": 15,
+      "df": 63,
+      "cmd": 28,
+      "sc": 10
+    }
+  },
+  {
+    "id": "10177",
+    "fam": "2",
+    "name": "ESP",
+    "doc": "ABS_BMKX74_0F08_08_A",
+    "file": "db/laguna2_full/10177.json",
+    "counts": {
+      "id": 11,
+      "et": 19,
+      "pr": 20,
+      "df": 63,
+      "cmd": 33,
+      "sc": 10
+    }
+  },
+  {
+    "id": "10119",
+    "fam": "3",
+    "name": "Tableau de bord",
+    "doc": "TDB_BNEW74_0007_04_A",
+    "file": "db/laguna2_full/10119.json",
+    "counts": {
+      "id": 8,
+      "et": 23,
+      "pr": 0,
+      "df": 3,
+      "cmd": 17,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10120",
+    "fam": "3",
+    "name": "Tableau de bord",
+    "doc": "TDB_BNEW74_0008_16_A",
+    "file": "db/laguna2_full/10120.json",
+    "counts": {
+      "id": 8,
+      "et": 24,
+      "pr": 0,
+      "df": 3,
+      "cmd": 17,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10121",
+    "fam": "3",
+    "name": "Tableau de bord",
+    "doc": "TDB_BTBD74_0001_04_A",
+    "file": "db/laguna2_full/10121.json",
+    "counts": {
+      "id": 8,
+      "et": 23,
+      "pr": 0,
+      "df": 3,
+      "cmd": 8,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10247",
+    "fam": "4",
+    "name": "UCH",
+    "doc": "UCH_BUCH74_0090_04_A",
+    "file": "db/laguna2_full/10247.json",
+    "counts": {
+      "id": 18,
+      "et": 125,
+      "pr": 46,
+      "df": 48,
+      "cmd": 78,
+      "sc": 12
+    }
+  },
+  {
+    "id": "10248",
+    "fam": "4",
+    "name": "UCH",
+    "doc": "UCH_BUCH74_0090_0C_A",
+    "file": "db/laguna2_full/10248.json",
+    "counts": {
+      "id": 18,
+      "et": 125,
+      "pr": 46,
+      "df": 48,
+      "cmd": 78,
+      "sc": 12
+    }
+  },
+  {
+    "id": "10152",
+    "fam": "5",
+    "name": "AIRBAG",
+    "doc": "ABG_BX7374_000F_24_A",
+    "file": "db/laguna2_full/10152.json",
+    "counts": {
+      "id": 12,
+      "et": 32,
+      "pr": 28,
+      "df": 86,
+      "cmd": 18,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10166",
+    "fam": "5",
+    "name": "AIRBAG",
+    "doc": "ABG_BX7473_000F_14_A",
+    "file": "db/laguna2_full/10166.json",
+    "counts": {
+      "id": 12,
+      "et": 31,
+      "pr": 28,
+      "df": 89,
+      "cmd": 17,
+      "sc": 8
+    }
+  },
+  {
+    "id": "10167",
+    "fam": "5",
+    "name": "AIRBAG",
+    "doc": "ABG_BACU74_000F_0C_A",
+    "file": "db/laguna2_full/10167.json",
+    "counts": {
+      "id": 12,
+      "et": 27,
+      "pr": 26,
+      "df": 88,
+      "cmd": 20,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10251",
+    "fam": "5",
+    "name": "AIRBAG",
+    "doc": "ABG_BX7374_000F_2C_A",
+    "file": "db/laguna2_full/10251.json",
+    "counts": {
+      "id": 12,
+      "et": 35,
+      "pr": 28,
+      "df": 89,
+      "cmd": 18,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10136",
+    "fam": "8",
+    "name": "CLIMATISATION MANUELLE",
+    "doc": "CLI_BBAC74_0001_05_A",
+    "file": "db/laguna2_full/10136.json",
+    "counts": {
+      "id": 7,
+      "et": 24,
+      "pr": 10,
+      "df": 14,
+      "cmd": 15,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10165",
+    "fam": "8",
+    "name": "CLIM. REGULEE",
+    "doc": "CLI_BREG74_0001_04_A",
+    "file": "db/laguna2_full/10165.json",
+    "counts": {
+      "id": 7,
+      "et": 27,
+      "pr": 25,
+      "df": 26,
+      "cmd": 21,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10186",
+    "fam": "8",
+    "name": "CLIM. REGULEE",
+    "doc": "CLI_BNEW74_0001_09_A",
+    "file": "db/laguna2_full/10186.json",
+    "counts": {
+      "id": 7,
+      "et": 29,
+      "pr": 22,
+      "df": 21,
+      "cmd": 23,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10188",
+    "fam": "8",
+    "name": "CLIMATISATION MANUELLE",
+    "doc": "CLI_74MAN2_0002_08_A",
+    "file": "db/laguna2_full/10188.json",
+    "counts": {
+      "id": 7,
+      "et": 22,
+      "pr": 10,
+      "df": 12,
+      "cmd": 12,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10111",
+    "fam": "9",
+    "name": "BVA SU1",
+    "doc": "BVA_BSU1AP_0450_04_A",
+    "file": "db/laguna2_full/10111.json",
+    "counts": {
+      "id": 9,
+      "et": 45,
+      "pr": 35,
+      "df": 32,
+      "cmd": 17,
+      "sc": 7
+    }
+  },
+  {
+    "id": "10125",
+    "fam": "9",
+    "name": "BVA SU1",
+    "doc": "BVA_BSU001_0450_08_A",
+    "file": "db/laguna2_full/10125.json",
+    "counts": {
+      "id": 9,
+      "et": 45,
+      "pr": 35,
+      "df": 30,
+      "cmd": 16,
+      "sc": 8
+    }
+  },
+  {
+    "id": "10168",
+    "fam": "9",
+    "name": "BVA DP0 Ta2000",
+    "doc": "BVA_BDP0TA_0001_00_A",
+    "file": "db/laguna2_full/10168.json",
+    "counts": {
+      "id": 12,
+      "et": 39,
+      "pr": 19,
+      "df": 46,
+      "cmd": 27,
+      "sc": 9
+    }
+  },
+  {
+    "id": "10184",
+    "fam": "12",
+    "name": "INJECTION GPL",
+    "doc": "NJG_BGPL2K_A850_04_A",
+    "file": "db/laguna2_full/10184.json",
+    "counts": {
+      "id": 7,
+      "et": 21,
+      "pr": 10,
+      "df": 22,
+      "cmd": 7,
+      "sc": 7
+    }
+  },
+  {
+    "id": "10038",
+    "fam": "52",
+    "name": "LAD",
+    "doc": "LAD_J84APV_0101_05_A",
+    "file": "db/laguna2_full/10038.json",
+    "counts": {
+      "id": 8,
+      "et": 3,
+      "pr": 6,
+      "df": 5,
+      "cmd": 8,
+      "sc": 10
+    }
+  },
+  {
+    "id": "10113",
+    "fam": "52",
+    "name": "LAMPE A DECHARGE",
+    "doc": "LAD_BORN74_0000_00_A",
+    "file": "db/laguna2_full/10113.json",
+    "counts": {
+      "id": 6,
+      "et": 4,
+      "pr": 7,
+      "df": 10,
+      "cmd": 11,
+      "sc": 10
+    }
+  },
+  {
+    "id": "10170",
+    "fam": "55",
+    "name": "AIDE AU STATIONNEMENT",
+    "doc": "AAP_BP7381_0001_04_A",
+    "file": "db/laguna2_full/10170.json",
+    "counts": {
+      "id": 7,
+      "et": 7,
+      "pr": 7,
+      "df": 10,
+      "cmd": 6,
+      "sc": 7
+    }
+  },
+  {
+    "id": "10190",
+    "fam": "56",
+    "name": "CHAUDIERE",
+    "doc": "CHA_BHEA02_0001_04_A",
+    "file": "db/laguna2_full/10190.json",
+    "counts": {
+      "id": 6,
+      "et": 6,
+      "pr": 7,
+      "df": 19,
+      "cmd": 6,
+      "sc": 6
+    }
+  }
+]
