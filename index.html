@@ -862,17 +862,21 @@
       }
 
       // Open diagnostic session via 10C0 first (reliable KWP2000 Fast Init on Laguna II / S2000)
-      const sessResp = await sendCmd('10C0', 2500);
+      const sessResp = await sendCmd('10C0', 1600);
       const bs = hexToBytes(sessResp);
+      const noReply = !sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp);
       let ok = false, dtcCount = 0;
       if (bs.length >= 1 && bs[0] === 0x50) { ok = true; }
 
-      const dtcResp = await sendCmd('1800FF00', 1800);
-      const b = hexToBytes(dtcResp);
-      if (b.length >= 2 && b[0] === 0x58) { ok = true; dtcCount = b[1]; }
-      else if (b.length >= 2 && b[0] === 0x57) { ok = true; dtcCount = b[1]; }
-      else if (b.length >= 1 && (b[0] === 0x7F || b[0] === 0x50)) { ok = true; }
-      else if (isDemo) { ok = true; dtcCount = 0; }
+      // Skip slow 1800FF00 if block didn't answer 10C0 (prevents hanging on 0x51 / 0x01)
+      if (!noReply || isDemo) {
+        const dtcResp = await sendCmd('1800FF00', 1500);
+        const b = hexToBytes(dtcResp);
+        if (b.length >= 2 && b[0] === 0x58) { ok = true; dtcCount = b[1]; }
+        else if (b.length >= 2 && b[0] === 0x57) { ok = true; dtcCount = b[1]; }
+        else if (b.length >= 1 && (b[0] === 0x7F || b[0] === 0x50)) { ok = true; }
+        else if (isDemo) { ok = true; dtcCount = 0; }
+      }
 
       if (ok) {
         answered++;
