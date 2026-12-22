@@ -806,13 +806,26 @@
     const ecus = currentVeh.ecus || [];
 
     // Deduplicate by (protocol + targetAddr) so each physical address is probed ONCE
+    // For 0x7A (engine), prioritize standard INJECTION S2000 (10202/10203) over TURBO (10183)
     const uniqueTargets = new Map();
     for (const e of ecus) {
       const p = e.proto || {};
       const addr = (p.targetAddr || FAM_ADDR[e.fam] || '').toUpperCase();
       const useCan = isCanStd(p.stdType);
       const key = `${useCan ? 'CAN' : 'KLINE'}_${addr || e.fam}`;
-      if (!uniqueTargets.has(key)) uniqueTargets.set(key, { ecu: e, addr, useCan, key });
+      if (!uniqueTargets.has(key)) {
+        uniqueTargets.set(key, { ecu: e, addr, useCan, key });
+      } else if (addr === '7A') {
+        const cur = uniqueTargets.get(key).ecu;
+        const eId = String(e.id || '');
+        const eName = (e.name || '').toUpperCase();
+        const curName = (cur.name || '').toUpperCase();
+        const isPref = eId === '10202' || (eId === '10203' && String(cur.id || '') !== '10202');
+        const isNonTurboS2000 = eName.includes('S2000') && !eName.includes('TURBO') && curName.includes('TURBO');
+        if (isPref || isNonTurboS2000) {
+          uniqueTargets.set(key, { ecu: e, addr, useCan, key });
+        }
+      }
     }
 
     const targets = [...uniqueTargets.values()].sort((a, b) => {
