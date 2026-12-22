@@ -232,7 +232,10 @@
         <div id="scanVehName" style="font-weight:700; font-size:15px;">—</div>
         <div id="scanMeta" class="sub">—</div>
       </div>
-      <button id="btnRescan" class="primary" style="padding:7px 10px; font-size:12px;">Повторити</button>
+      <div style="display:flex;gap:4px;">
+        <button id="btnStopScan" class="danger hidden" style="padding:7px 10px; font-size:12px;">Стоп</button>
+        <button id="btnRescan" class="primary" style="padding:7px 10px; font-size:12px;">Повторити</button>
+      </div>
     </div>
 
     <div class="card" id="scanProgressCard">
@@ -773,6 +776,10 @@
 
   $('btnRescan').addEventListener('click', runAutoScan);
 
+  if ($('btnStopScan')) {
+    $('btnStopScan').addEventListener('click', () => { scanning = false; });
+  }
+
   async function runAutoScan() {
     if (!currentVeh) return;
     stopKeepAlive();
@@ -780,18 +787,50 @@
     scanList = [];
     $('scanResults').innerHTML = '';
     $('scanProgressCard').classList.remove('hidden');
+    if ($('btnStopScan')) $('btnStopScan').classList.remove('hidden');
     const ecus = currentVeh.ecus || [];
+
+    // Deduplicate by (protocol + targetAddr) so each physical address is probed ONCE
+    const uniqueTargets = new Map();
+    for (const e of ecus) {
+      const p = e.proto || {};
+      const addr = (p.targetAddr || FAM_ADDR[e.fam] || '').toUpperCase();
+      const useCan = isCanStd(p.stdType);
+      const key = `${useCan ? 'CAN' : 'KLINE'}_${addr || e.fam}`;
+      if (!uniqueTargets.has(key)) uniqueTargets.set(key, { ecu: e, addr, useCan, key });
+    }
+
+    const targets = [...uniqueTargets.values()];
     let answered = 0, totalErrs = 0;
 
-    for (let i = 0; i < ecus.length && scanning; i++) {
-      const e = ecus[i];
-      const pct = Math.round(((i + 1) / ecus.length) * 100);
+    for (let i = 0; i < targets.length && scanning; i++) {
+      const t = targets[i];
+      const e = t.ecu;
+      const pct = Math.round(((i + 1) / targets.length) * 100);
       $('scanProgressBar').style.width = pct + '%';
       $('scanProgressPct').textContent = pct + '%';
-      $('scanProgressText').textContent = `Перевірка ${i+1}/${ecus.length}: ${e.name || e.id}`;
+      $('scanProgressText').textContent = `Адреса 0x${t.addr || '?'} (${i+1}/${targets.length}): ${e.name || e.id}`;
 
-      await applyEcuProto(e);
-      const dtcResp = await sendCmd('1800FF00', 2500);
+      const spCmd = t.useCan ? 'ATSP6' : 'ATSP5';
+      if (spCmd !== currentProtoCmd) {
+        await sendCmd(spCmd, 900);
+        currentProtoCmd = spCmd;
+      }
+      if (t.useCan) {
+        const pair = CAN_MAP[t.addr];
+        if (pair) {
+          await sendCmd(`ATSH${pair.tx}`, 700);
+          await sendCmd(`ATCRA${pair.rx}`, 700);
+        } else if (t.addr) {
+          await sendCmd(`ATSH${t.addr.padStart(3,'0')}`, 700);
+        }
+      } else {
+        const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
+        if (t.addr) await sendCmd(`ATSH81${t.addr}${tool}`, 700);
+      }
+
+      // Fast direct probe without slow 3.5s startSess (1800FF00 triggers BUS INIT once per address)
+      const dtcResp = await sendCmd('1800FF00', 1800);
       const b = hexToBytes(dtcResp);
 
       let ok = false, dtcCount = 0;
@@ -807,9 +846,11 @@
         renderScanResults();
       }
     }
+    const stopped = !scanning;
     scanning = false;
     $('scanProgressCard').classList.add('hidden');
-    $('scanSummary').textContent = `Відповіло блоків: ${answered} / ${ecus.length} • Всього помилок: ${totalErrs}`;
+    if ($('btnStopScan')) $('btnStopScan').classList.add('hidden');
+    $('scanSummary').textContent = `${stopped ? 'Зупинено • ' : ''}Перевірено унікальних адрес: ${targets.length} (з ${ecus.length} записів) • Відповіло: ${answered} • Помилок: ${totalErrs}`;
   }
 
   function renderScanResults() {
