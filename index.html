@@ -440,7 +440,7 @@
   let activeScreenIdx = 0;
   let txChar = null, rxChar = null, wsSock = null, isDemo = false, connMode = 'off', curLang = 'uk', ruDict = null;
   let rxBuffer = '', pendingResolve = null;
-  let autoTimer = null, kaTimer = null, scanning = false, lastViewBeforeTerm = 'home';
+  let autoTimer = null, kaTimer = null, homeTimer = null, homeBusy = false, scanning = false, lastViewBeforeTerm = 'home';
   let currentProtoCmd = '';
 
   const $ = id => document.getElementById(id);
@@ -649,6 +649,7 @@
         scanning = false;
         stopAuto();
         stopKeepAlive();
+        stopHomePoll();
         txChar = null; rxChar = null;
         setConnUI('off');
       }
@@ -713,6 +714,46 @@
     if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
       $('b-ect').textContent = (eb[2] - 40) + ' °C';
     }
+    startHomePoll();
+  }
+
+  function stopHomePoll() {
+    clearInterval(homeTimer);
+    homeTimer = null;
+    homeBusy = false;
+  }
+
+  function startHomePoll() {
+    stopHomePoll();
+    let homeTick = 0;
+    homeTimer = setInterval(async () => {
+      const onHome = !$('view-home').classList.contains('hidden');
+      if (!onHome || scanning || autoTimer || homeBusy || connMode === 'off') return;
+      homeBusy = true;
+      try {
+        const rpmResp = await sendCmd('010C', 350);
+        const rb = hexToBytes(rpmResp);
+        if (rb.length >= 4 && rb[0] === 0x41 && rb[1] === 0x0C) {
+          $('b-rpm').textContent = Math.round(((rb[2] * 256) + rb[3]) / 4) + ' об/хв';
+        }
+
+        if (homeTick % 4 === 0) {
+          const v = await sendCmd('ATRV', 350);
+          const vm = v.match(/(\d+\.\d+)/);
+          if (vm) $('b-volt').textContent = vm[1] + ' В';
+        }
+
+        if (homeTick % 8 === 0) {
+          const ectResp = await sendCmd('0105', 350);
+          const eb = hexToBytes(ectResp);
+          if (eb.length >= 3 && eb[0] === 0x41 && eb[1] === 0x05) {
+            $('b-ect').textContent = (eb[2] - 40) + ' °C';
+          }
+        }
+        homeTick++;
+      } catch (e) {}
+      homeBusy = false;
+    }, 400);
   }
 
   $('connDemo').addEventListener('click', async () => {
