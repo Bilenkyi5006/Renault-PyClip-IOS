@@ -462,10 +462,8 @@
         <button id="btnAutoVin" class="primary" style="padding:8px 10px; font-size:12px; white-space:nowrap;">Auto-VIN</button>
       </div>
       <div id="homeVinBox" class="sub hidden" style="margin-bottom:6px; font-family:ui-monospace,monospace; color:var(--ok);"></div>
-      <div id="vehStatus" class="sub" style="margin-bottom:6px;">Завантаження db/vehicles.json...</div>
-      <div id="vehList"></div>
-    </div>
-  </section>
+      <div id="quickEcuBar" class="grid3" style="margin-bottom:8px;"><button class="primary" style="padding:7px 4px;font-size:11px;" onclick="quickOpenLaguna('10202')">⚡ S2000</button><button style="padding:7px 4px;font-size:11px;" onclick="quickOpenLaguna('10177')">⚡ ABS</button><button style="padding:7px 4px;font-size:11px;" onclick="quickOpenLaguna('10248')">⚡ UCH</button></div><div id="vehStatus" class="sub" style="margin-bottom:6px;">Завантаження db/vehicles.json...</div>
+      <div id=\"vehList\"></div></div><div class="card"><div class="sub" style="margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;">3. Швидкий довідник помилок (DFxxx / Pxxxx)</div><div style="display:flex;gap:6px;"><input id="dfLookupInp" type="search" placeholder="Напр.: DF060, P2177, 5016, 9050" style="flex:1;" autocapitalize="characters" /><button id="btnDfLookup" class="primary" style="padding:8px 12px;font-size:12px;white-space:nowrap;">Знайти</button></div><div id="dfLookupRes" class="sub" style="margin-top:8px;"></div></div></section>
 
   <!-- VIEW 2: AUTO-SCAN -->
   <section id="view-scan" class="hidden">
@@ -493,7 +491,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
       <div id="scanSummary" class="sub" style="flex:1;"></div>
       <div style="display:flex; gap:4px;">
-        <button id="btnCompareScan" style="padding:5px 8px; font-size:11px; white-space:nowrap;">Порівняти</button>
+        <button id=\"btnFilterErrs\" style=\"padding:5px 8px;font-size:11px;white-space:nowrap;\">Лише з пом.</button><button id="btnCompareScan" style="padding:5px 8px; font-size:11px; white-space:nowrap;">Порівняти</button>
         <button id="btnExportScan" class="ok" style="padding:5px 10px; font-size:11px; white-space:nowrap;">Звіт (.txt)</button>
       </div>
     </div>
@@ -524,7 +522,7 @@
       </div>
     </div>
 
-    <div id="ecuMenuGrid" class="ecu-menu-list">
+    <div id="ecuMiniBar" class="card" style="padding:6px 10px;margin-bottom:8px;display:flex;justify-content:space-around;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;"><span>АКБ: <span id="em-volt" style="color:var(--ok);">—</span></span><span>ОЖ: <span id="em-ect" style="color:var(--accent);">—</span></span><span>RPM: <span id="em-rpm" style="color:#60a5fa;">—</span></span></div><div id="ecuMenuGrid" class="ecu-menu-list">
       <button class="ecu-menu-btn" onclick="openEcuSub('df')"><span class="ecu-menu-code">DE</span><span>Помилки блоку (Device errors)</span></button>
       <button class="ecu-menu-btn" onclick="openEcuSub('id')"><span class="ecu-menu-code">ID</span><span>Ідентифікація (Identifications)</span></button>
       <button class="ecu-menu-btn" onclick="openEcuSub('sy')"><span class="ecu-menu-code">SY</span><span>Стан системи (System state)</span></button>
@@ -851,7 +849,7 @@
         <button class="mod-btn" data-ddt="ABS" onclick="selectDdtPreset('ABS')">ABS 0x01</button>
         <button class="mod-btn" data-ddt="AIRBAG" onclick="selectDdtPreset('AIRBAG')">SRS 0x2C</button>
         <button class="mod-btn" data-ddt="CLIM" onclick="selectDdtPreset('CLIM')">Clim 0x29</button>
-        <button class="mod-btn" data-ddt="TDB" onclick="selectDdtPreset('TDB')">TDB 0x51</button>
+        <button class="mod-btn" data-ddt="TDB" onclick="selectDdtPreset('TDB')">TDB 0x51</button><button class="chip" data-ddt="XENON" onclick="selectDdtPreset('XENON')">💡 XENON</button><button class="chip" data-ddt="SSPP_BPF" onclick="selectDdtPreset('SSPP_BPF')">🛞 SSPP_BPF</button><button class="chip" data-ddt="SSPP_UCE" onclick="selectDdtPreset('SSPP_UCE')">🛞 SSPP_UCE</button><button class="chip" data-ddt="PARK" onclick="selectDdtPreset('PARK')">📡 PARK</button>
       </div>
       <div id="ddtEcuInfo" class="sub">Активний блок: <b>Sagem S2000 (0x7A)</b> • KWP2000 (ATSP5) • ATSH817AF1</div>
     </div>
@@ -1110,6 +1108,8 @@
   function startKeepAlive(ecuMeta) {
     stopKeepAlive();
     const p = (ecuMeta && ecuMeta.proto) ? ecuMeta.proto : {};
+    const tgt = (p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
+    if (['01','26','2C','29'].includes(tgt) && !p.startSess) return;
     const ka = p.keepAlive || '3E00';
     if (!ka || connMode === 'off') return;
     $('kaDot').classList.add('on');
@@ -1168,7 +1168,7 @@
     ['btnPollOnce','btnPollAuto','btnSend'].forEach(id => $(id).disabled = !en);
   }
 
-  async function sendCmd(cmd, timeoutMs = 1800) {
+  let _bleQueue=Promise.resolve();function sendCmd(cmd,timeoutMs=1800){const run=()=>_sendCmdRaw(cmd,timeoutMs);_bleQueue=_bleQueue.then(run,run);return _bleQueue;}async function _sendCmdRaw(cmd,timeoutMs=1800){
     log('> ' + cmd, 'tx');
     if (isDemo) {
       await new Promise(r => setTimeout(r, 25));
@@ -1317,7 +1317,7 @@
       const vm = v.match(/(\d+\.\d+)/);
       if (vm) $('b-volt').textContent = vm[1] + ' В';
 
-      if (!homeSessReady) {
+      if (!homeSessReady && localStorage.getItem("pyclip_last_proto") !== "ATSP6") {
         if (currentProtoCmd !== 'ATSP5') {
           await sendCmd('ATSP5', 900);
           currentProtoCmd = 'ATSP5';
@@ -1333,7 +1333,7 @@
         // Sagem S2000 live frame 21A2 (confirmed in PyClip ecu_log.txt)
         const a2 = await sendCmd('21A2', 1100);
         const b = hexToBytes(a2);
-        if (b.length >= 18 && b[0] === 0x61 && b[1] === 0xA2) {
+        if (b.length >= 18 && b[0] === 0x61 && b[1] === 0xA2) { try{localStorage.setItem("pyclip_last_proto","ATSP5");}catch(e){}
           // 10202.json: PR145 (byte 10, UNUM16) = RPM; PR064 (byte 16, UNUM8) = 0.625 * b - 40
           const rawRpm = (b[9] << 8) | b[10];
           if (rawRpm > 0 && rawRpm < 9000) $('b-rpm').textContent = rawRpm + ' об/хв';
@@ -1347,7 +1347,7 @@
       // Fallback to universal OBD-II (010C / 0105) for CAN / newer Renaults
       if ($('b-rpm').textContent === '—' || $('b-ect').textContent === '—') {
         const bRpm = hexToBytes(await sendCmd('010C', 900));
-        if (bRpm.length >= 4 && bRpm[0] === 0x41) {
+        if (bRpm.length >= 4 && bRpm[0] === 0x41) { try{localStorage.setItem("pyclip_last_proto",currentProtoCmd||"ATSP6");}catch(e){}
           $('b-rpm').textContent = Math.round(((bRpm[2] * 256) + bRpm[3]) / 4) + ' об/хв';
         }
         const bEct = hexToBytes(await sendCmd('0105', 900));
@@ -1579,8 +1579,8 @@
     }
   }
 
-  function renderScanResults() {
-    $('scanResults').innerHTML = scanList.map(e => {
+  const LAGUNA2_NAMES={"10202":"Двигун S2000 (F4R)","10177":"ABS / ESP (MK60)","10166":"Airbag / SRS (ACU3)","10248":"ЦЕКБС / UCH (M2S)","10165":"Клімат-контроль","10109":"Панель приладів (TDB)","10113":"Коректор фар (Xenon)","10170":"Парктронік (iDVU)"}; let scanOnlyErrs=false;const LAGUNA2_ADDR_NAMES={"7A":"Двигун S2000 (F4R)","01":"ABS / ESP","2C":"Airbag / SRS","26":"ЦЕКБС / UCH","29":"Клімат-контроль","51":"Панель приладів (TDB)","07":"Коректор фар (Xenon)","0E":"Парктронік (iDVU)"};if($("btnFilterErrs"))$("btnFilterErrs").addEventListener("click",()=>{scanOnlyErrs=!scanOnlyErrs;$("btnFilterErrs").classList.toggle("danger",scanOnlyErrs);renderScanResults();});function renderScanResults() {
+    const _list=scanOnlyErrs?scanList.filter(x=>(x.dtcCount||0)>0):scanList; $('scanResults').innerHTML = _list.map(e => {
       const fam = FAM_NAMES[e.fam] || ('Fam ' + e.fam);
       const c = e.counts || {};
       const p = e.proto || {};
@@ -1588,7 +1588,7 @@
       const errTxt = e.dtcCount > 0 ? `${e.dtcCount} пом.` : 'OK (0)';
       return `<div class="row" onclick="openEcu('${e.id}','${e.file}')">
         <div style="min-width:0;">
-          <div class="row-title">${e.name || e.doc || e.id}</div>
+          <div class="row-title">${LAGUNA2_NAMES[String(e.id)] || LAGUNA2_ADDR_NAMES[((e.proto&&e.proto.targetAddr)||FAM_ADDR[e.fam]||"").toUpperCase()] || e.name || e.doc || e.id}</div>
           <div class="row-meta">${fam} • ${p.stdType || 'KWP'} ${p.targetAddr ? '• 0x'+p.targetAddr : ''}</div>
           <div>
             <span class="count-pill">DF:${c.df||0}</span>
@@ -1615,7 +1615,7 @@
     $('ecuMenuGrid').classList.remove('hidden');
   };
 
-  window.openEcu = async (id, file) => {
+  window.quickOpenLaguna=async(ecuId)=>{if(connMode==="off"){isDemo=true;setConnUI("demo");await initBasicOBD();}for(const v of vehicles){const hit=(v.ecus||[]).find(e=>String(e.id)===String(ecuId));if(hit){currentVeh=v;await openEcu(hit.id,hit.file);return;}}alert("Блок "+ecuId+" не знайдено у db/vehicles.json");};window.openEcu = async (id, file) => {
     stopAuto(); stopKeepAlive();
     showView('ecu');
     $('ecuName').textContent = 'Завантаження...';
@@ -1690,7 +1690,7 @@
         <div class="card" style="padding:8px 10px;margin-top:8px;">
           <div class="sub" style="margin-bottom:4px;">Особиста нотатка для ${d.dfCode || d.code}</div>
           <div style="display:flex;gap:6px;">
-            <input id="dfNoteInp" type="text" value="${(getDfNote(d.dfCode || d.code) || '').replace(/"/g,'&quot;')}" placeholder="Замір опору, причина, дата ремонту..." style="padding:6px 8px;font-size:12px;" />
+            <input id="dfNoteInp" type="text" value="${(getDfNote(d.dfCode || d.code) || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}" placeholder="Замір опору, причина, дата ремонту..." style="padding:6px 8px;font-size:12px;" />
             <button class="primary" style="padding:6px 10px;font-size:11px;white-space:nowrap;" onclick="saveDfNote('${(d.dfCode || d.code).replace(/'/g,'')}')">Зберегти</button>
           </div>
         </div>
@@ -2032,10 +2032,10 @@
     const bit = m => (b[10] & m) !== 0;
     const run = m => bit(m) ? 'МАРШ' : 'СТОП';
     return [
-      ['PR002 - ШВИДКІСТЬ ПЕРЕДН. ЛІВ. КОЛЕСА', `${b[3]} км/год`],
-      ['PR001 - ШВИДКІСТЬ ПЕРЕДН. ПРАВ. КОЛЕСА', `${b[4]} км/год`],
-      ['PR004 - ШВИДКІСТЬ ЗАДН. ЛІВ. КОЛЕСА', `${b[5]} км/год`],
-      ['PR003 - ШВИДКІСТЬ ЗАДН. ПРАВ. КОЛЕСА', `${b[6]} км/год`],
+      ['PR002 - ШВИДКІСТЬ ПЕРЕДН. ЛІВ. КОЛЕСА', Math.abs(b[3]-((b[3]+b[4]+b[5]+b[6])/4))>5?`<span style="color:#fecaca;font-weight:900;">${b[3]} км/год ⚠</span>`:`${b[3]} км/год`],
+      ['PR001 - ШВИДКІСТЬ ПЕРЕДН. ПРАВ. КОЛЕСА', Math.abs(b[4]-((b[3]+b[4]+b[5]+b[6])/4))>5?`<span style="color:#fecaca;font-weight:900;">${b[4]} км/год ⚠</span>`:`${b[4]} км/год`],
+      ['PR004 - ШВИДКІСТЬ ЗАДН. ЛІВ. КОЛЕСА', Math.abs(b[5]-((b[3]+b[4]+b[5]+b[6])/4))>5?`<span style="color:#fecaca;font-weight:900;">${b[5]} км/год ⚠</span>`:`${b[5]} км/год`],
+      ['PR003 - ШВИДКІСТЬ ЗАДН. ПРАВ. КОЛЕСА', Math.abs(b[6]-((b[3]+b[4]+b[5]+b[6])/4))>5?`<span style="color:#fecaca;font-weight:900;">${b[6]} км/год ⚠</span>`:`${b[6]} км/год`],
       ['PR033 - КУТ ПОВОРОТУ КЕРМА', `${((b[7] > 127 ? b[7] - 256 : b[7]) * 2.8).toFixed(2)}°`],
       ['PR005 - НАПРУГА ЖИВЛЕННЯ ЕБУ', `${(b[8] * 0.071).toFixed(2)} V`],
       ['PR039 - ХІД ПЕДАЛІ ГАЛЬМА', `${(b[9] * 0.16).toFixed(2)} mm`],
@@ -3317,13 +3317,17 @@ TX: ${full}`)) return;
   let ddtLastDump = {};
 
   const DDT_PRESETS = {
-    S2000:  { name: 'Sagem S2000 (0x7A)', proto: 'ATSP5', hdr: 'ATSH817AF1', sess: '10C0' },
-    UCH:    { name: 'UCH / ЦЕКБС (0x26)', proto: 'ATSP5', hdr: 'ATSH8126F1', sess: '' },
-    ABS:    { name: 'ABS / ESP (0x01)',   proto: 'ATSP5', hdr: 'ATSH8101F1', sess: '' },
-    AIRBAG: { name: 'Airbag / SRS (0x2C)',proto: 'ATSP5', hdr: 'ATSH812CF1', sess: '' },
-    CLIM:   { name: 'Climate / AC (0x29)',proto: 'ATSP5', hdr: 'ATSH8129F1', sess: '' },
-    TDB:    { name: 'Panel / TDB (0x51)', proto: 'ATSP5', hdr: 'ATSH8151F1', sess: '' },
-  };
+  S2000: { name: "Двигун S2000 (0x7A)", file: "S2000_Atmo___SoftA3.xml", proto: "ATSP5", hdr: "ATSH817AF1", sess: "10C0" },
+  UCH: { name: "ЦЕКБС / UCH (0x26)", file: "UCH___M2S_X74_et_X73.xml", proto: "ATSP5", hdr: "ATSH8126F1", sess: "" },
+  ABS: { name: "ABS / ESP (0x01)", file: "ABS_ESP_MK60_v18.xml", proto: "ATSP5", hdr: "ATSH8101F1", sess: "" },
+  AIRBAG: { name: "Airbag / SRS (0x2C)", file: "ACU3_MK2_X74___X73.xml", proto: "ATSP5", hdr: "ATSH812CF1", sess: "" },
+  CLIM: { name: "Клімат (0x29)", file: "Clim_X74_X73_Version_K.xml", proto: "ATSP5", hdr: "ATSH8129F1", sess: "" },
+  TDB: { name: "Панель приладів (0x51)", file: "tdbX74_X73.xml", proto: "ATSP5", hdr: "ATSH8151F1", sess: "" },
+  XENON: { name: "Коректор фар (0x07)", file: "Coslad_M2S.xml", proto: "ATSP5", hdr: "ATSH8107F1", sess: "" },
+  SSPP_BPF: { name: "SSPP / TPMS (0x55)", file: "SSPP_BPF_V2.1.xml", proto: "ATSP5", hdr: "ATSH8155F1", sess: "" },
+  SSPP_UCE: { name: "SSPP через UCH (0x26)", file: "UCE_SSPP.xml", proto: "ATSP5", hdr: "ATSH8126F1", sess: "" },
+  PARK: { name: "Парктронік (0x0E)", file: "Aide_Au_Parking___iDVU___X83___X61___X62__v11.xml", proto: "ATSP5", hdr: "ATSH810EF1", sess: "" }
+};
 
   $('btnDdtExpert').addEventListener('click', () => {
     if (!ddtExpert) {
@@ -3341,17 +3345,7 @@ TX: ${full}`)) return;
     renderDdtRequests();
   });
 
-  window.selectDdtPreset = async (key) => {
-    ddtCurPreset = key;
-    document.querySelectorAll('[data-ddt]').forEach(b => b.classList.toggle('active', b.dataset.ddt === key));
-    const p = DDT_PRESETS[key];
-    $('ddtEcuInfo').innerHTML = `Активний блок: <b>${p.name}</b> • ${p.proto} • ${p.hdr}${p.sess ? ' • ' + p.sess : ''}`;
-    if (connMode !== 'off') {
-      await sendCmd(p.proto, 700);
-      await sendCmd(p.hdr, 600);
-      if (p.sess) await sendCmd(p.sess, 1200);
-    }
-  };
+  const _ddtXmlCache = new Map(); window.selectDdtPreset = async (key) => { ddtCurPreset = key; document.querySelectorAll("[data-ddt]").forEach(b => b.classList.toggle("active", b.dataset.ddt === key)); const p = DDT_PRESETS[key]; if (!p) return; $("ddtEcuInfo").innerHTML = `Активний блок: <b>${p.name}</b> • ${p.proto} • ${p.hdr}${p.sess ? " • " + p.sess : ""}`; if (connMode !== "off") { await sendCmd(p.proto, 700); await sendCmd(p.hdr, 600); if (p.sess) await sendCmd(p.sess, 1200); } if (p.file) { try { if (_ddtXmlCache.has(p.file)) { parseDdtXmlText(_ddtXmlCache.get(p.file), p.file); return; } $("ddtXmlStatus").textContent = `Завантаження ${p.file}...`; const res = await fetch("./db/ddt/" + p.file); if (res.ok) { const t = await res.text(); _ddtXmlCache.set(p.file, t); parseDdtXmlText(t, p.file); } else { $("ddtXmlStatus").textContent = `Файл ${p.file} не знайдено.`; } } catch (e) { $("ddtXmlStatus").textContent = `Помилка: ${e.message}`; } } };
 
   $('ddtXmlInp').addEventListener('change', (ev) => {
     const file = ev.target.files && ev.target.files[0];
@@ -3360,22 +3354,7 @@ TX: ${full}`)) return;
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const xml = new DOMParser().parseFromString(String(reader.result || ''), 'text/xml');
-        const reqNodes = [...xml.getElementsByTagName('Request')];
-        ddtRequests = [];
-        for (const rn of reqNodes) {
-          const name = rn.getAttribute('Name') || rn.getAttribute('name') || 'Request';
-          const sentEl = rn.getElementsByTagName('SentBytes')[0] || rn.getElementsByTagName('Sent')[0];
-          const send = sentEl ? (sentEl.textContent || '').trim().toUpperCase().replace(/[^0-9A-F]/g, '') : '';
-          if (!send) continue;
-          const sid = send.slice(0, 2);
-          const isWrite = ['3B','2E','30','2F','31','14','27','11'].includes(sid);
-          ddtRequests.push({ name, send, isWrite, rawResp: '' });
-        }
-        $('ddtXmlStatus').textContent = `Завантажено: ${file.name} • Команд: ${ddtRequests.length}`;
-        $('ddtReqCount').textContent = String(ddtRequests.length);
-        $('ddtParsedCard').classList.remove('hidden');
-        renderDdtRequests();
+        parseDdtXmlText(reader.result, file.name);
       } catch (e) {
         $('ddtXmlStatus').textContent = 'Помилка розбору XML: ' + e.message;
       }
@@ -3383,24 +3362,12 @@ TX: ${full}`)) return;
     reader.readAsText(file, 'utf-8');
   });
 
-  function renderDdtRequests() {
-    const q = ($('ddtReqFilter').value || '').toLowerCase().trim();
-    const list = ddtRequests.filter(r => !q || r.name.toLowerCase().includes(q) || r.send.toLowerCase().includes(q));
-    $('ddtReqList').innerHTML = list.slice(0, 80).map((r) => {
-      const idx = ddtRequests.indexOf(r);
-      const dis = r.isWrite && !ddtExpert ? 'disabled' : '';
-      const cls = r.isWrite ? 'danger' : 'primary';
-      const lbl = r.isWrite ? 'Write' : 'Read';
-      return `<div class="cmd-card" style="padding:8px 10px; margin-bottom:6px;">
-        <div class="cmd-top">
-          <span class="param-code">${r.send}</span>
-          <button class="${cls}" ${dis} style="padding:4px 9px; font-size:11px;" onclick="execDdtReq(${idx})">${lbl}</button>
-        </div>
-        <div class="cmd-title" style="font-size:12px;">${r.name}</div>
-        ${r.rawResp ? `<div class="cmd-res ok" style="margin-top:5px;">RX: ${r.rawResp}</div>` : ''}
-      </div>`;
-    }).join('') || '<div class="sub">Немає команд за фільтром.</div>';
-  }
+  let ddtScreens=[],ddtCurScr=0,ddtReqMap={},ddtDataMap={};function parseDdtXmlText(t,l){const x=new DOMParser().parseFromString(String(t||""),"text/xml");ddtReqMap={};ddtRequests=[];for(const rn of [...x.getElementsByTagName("Request")]){const nm=rn.getAttribute("Name")||rn.getAttribute("name")||"Request";const se=rn.getElementsByTagName("SentBytes")[0]||rn.getElementsByTagName("Sent")[0];const sd=se?(se.textContent||"").trim().toUpperCase().replace(/[^0-9A-F]/g,""):"";if(!sd)continue;const isW=["3B","2E","30","2F","31","14","27","11"].includes(sd.slice(0,2));const recv={};for(const di of [...rn.getElementsByTagName("DataItem")]){const dnm=di.getAttribute("Name")||"";if(!dnm)continue;recv[dnm]={fb:parseInt(di.getAttribute("FirstByte")||"1",10),bo:parseInt(di.getAttribute("BitOffset")||"0",10)};}const o={name:nm,send:sd,isWrite:isW,rawResp:"",recv,bytes:null};ddtReqMap[nm]=o;ddtRequests.push(o);}ddtDataMap={};for(const dn of [...x.getElementsByTagName("Data")]){const nm=dn.getAttribute("Name")||"";if(!nm)continue;const bEl=dn.getElementsByTagName("Bits")[0];const cnt=bEl?parseInt(bEl.getAttribute("count")||"8",10):8;const scEl=bEl?bEl.getElementsByTagName("Scaled")[0]:null;const items=[...(bEl?bEl.getElementsByTagName("Item"):[])].map(i=>({v:parseInt(i.getAttribute("Value")||"0",10),t:i.getAttribute("Text")||""})).filter(i=>i.t);ddtDataMap[nm]={name:nm,bits:cnt,signed:bEl?bEl.getAttribute("signed")==="1":false,le:bEl?(bEl.getAttribute("endian")||"").toLowerCase()==="little":false,ascii:bEl?(bEl.getAttribute("bytesascii")==="1"||(bEl.getAttribute("binary")==="0"&&cnt>32)):false,unit:scEl?(scEl.getAttribute("Unit")||""):"",step:scEl?parseFloat(scEl.getAttribute("Step")||"1"):1,offset:scEl?parseFloat(scEl.getAttribute("Offset")||"0"):0,div:scEl?parseFloat(scEl.getAttribute("DivideBy")||"1"):1,items};}ddtScreens=[];for(const sn of [...x.getElementsByTagName("Screen")]){const nm=sn.getAttribute("Name")||"Screen";const dItems=[];for(const di of [...sn.getElementsByTagName("Display")]){const txt=di.getAttribute("DataName")||di.getAttribute("Text")||"";const rq=di.getAttribute("RequestName")||"";if(txt)dItems.push({label:txt,req:rq,isWrite:false});}for(const ii of [...sn.getElementsByTagName("Input")]){const txt=ii.getAttribute("DataName")||ii.getAttribute("Text")||"";const rq=ii.getAttribute("RequestName")||"";if(txt)dItems.push({label:txt,req:rq,isWrite:true});}if(dItems.length)ddtScreens.push({name:nm,items:dItems});}ddtCurScr=0;$("ddtXmlStatus").textContent=`Завантажено: ${l} • Екранів: ${ddtScreens.length} • Команд: ${ddtRequests.length}`;$("ddtReqCount").textContent=String(ddtRequests.length);$("ddtParsedCard").classList.remove("hidden");renderDdtRequests();return ddtRequests;}function ddtDecodeVal(rq,dname){const dm=ddtDataMap[dname];const pos=rq&&rq.recv?rq.recv[dname]:null;if(!rq||!rq.bytes||!dm||!pos)return null;const idx=pos.fb-1;if(idx<0||idx>=rq.bytes.length)return null;if(dm.ascii){const n=Math.max(1,Math.floor(dm.bits/8));return rq.bytes.slice(idx,idx+n).map(c=>c>=32&&c<127?String.fromCharCode(c):".").join("").trim();}let raw=rq.bytes[idx];if(dm.bits>=1&&dm.bits<8){raw=(raw>>pos.bo)&((1<<dm.bits)-1);}else if(dm.bits===16&&idx+1<rq.bytes.length){raw=dm.le?(rq.bytes[idx]|(rq.bytes[idx+1]<<8)):((rq.bytes[idx]<<8)|rq.bytes[idx+1]);}else if(dm.bits===32&&idx+3<rq.bytes.length){raw=dm.le?(rq.bytes[idx]|(rq.bytes[idx+1]<<8)|(rq.bytes[idx+2]<<16)|(rq.bytes[idx+3]<<24)):((rq.bytes[idx]<<24)|(rq.bytes[idx+1]<<16)|(rq.bytes[idx+2]<<8)|rq.bytes[idx+3]);}if(dm.signed){const bits=Math.min(32,dm.bits);const signBit=1<<(bits-1);if(raw&signBit)raw=raw-(1<<bits);}const hit=dm.items.find(i=>i.v===raw);if(hit)return hit.t;const val=(raw*(dm.step||1))/(dm.div||1)+(dm.offset||0);return (Number.isFinite(val)?Number(val.toFixed(2)):raw)+(dm.unit?" "+dm.unit:"");}function setDdtScr(i){ddtCurScr=i;renderDdtRequests();}window.ddtExportScreen=()=>{if(ddtCurScr<0||!ddtScreens[ddtCurScr]){alert("Спочатку оберіть екран.");return;}const sc=ddtScreens[ddtCurScr];const lines=[`=== DDT4ALL: ${ddtCurPreset} / ${sc.name} ===`,`Дата: ${new Date().toLocaleString()}`,` `];sc.items.forEach(it=>{const rq=ddtReqMap[it.req];const dec=rq?ddtDecodeVal(rq,it.label):null;lines.push(`${it.label}: ${dec!==null?dec:(rq&&rq.rawResp?rq.rawResp:"—")}`);});const blob=new Blob([lines.join("
+")],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`ddt_${ddtCurPreset}_${sc.name.replace(/[^a-zA-Z0-9_-]/g,"_")}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};async function ddtReadScreen(){if(ddtCurScr<0||!ddtScreens[ddtCurScr])return;if(connMode==="off"){isDemo=true;setConnUI("demo");}const sc=ddtScreens[ddtCurScr];const uniq=[...new Set(sc.items.filter(it=>!it.isWrite&&it.req&&ddtReqMap[it.req]).map(it=>it.req))];for(const rnm of uniq){const rq=ddtReqMap[rnm];const raw=await sendCmd(rq.send,1300);rq.rawResp=raw.replace(/[
+>]/g," ").trim()||"NO DATA";rq.bytes=hexToBytes(raw);ddtLastDump[rq.send]=rq.rawResp;}renderDdtRequests();}async function ddtWriteSel(selId,rqIdx,dname){const r=ddtRequests[rqIdx];if(!r)return;if(!ddtExpert){alert("Увімкніть Expert Mode для команд запису.");return;}const inp=document.getElementById(selId);const pos=r.recv&&r.recv[dname];const dm=ddtDataMap[dname];let base=r.send;let rmwNote="";if(r.send.startsWith("3B")||r.send.startsWith("2E")){const lid=r.send.slice(2,4);const rcmd=(r.send.startsWith("3B")?"21":"22")+lid;const rd=await sendCmd(rcmd,900);const rb=hexToBytes(rd);if(rb.length>=3&&((rb[0]===0x61&&rb[1]===parseInt(lid,16))||(rb[0]===0x62&&rb[1]===parseInt(lid,16)))){const payload=rb.slice(2).map(x=>x.toString(16).toUpperCase().padStart(2,"0")).join("");if(payload.length>=r.send.length-4){base=r.send.slice(0,4)+payload.slice(0,r.send.length-4);rmwNote=" (RMW з "+rcmd+")";}}}let tx=base;if(inp&&pos&&dm){let v=parseFloat(inp.value);if(isNaN(v))v=0;if(inp.tagName==="INPUT"&&dm.items.length===0){v=Math.round(((v-(dm.offset||0))*(dm.div||1))/(dm.step||1));}else{v=Math.round(v);}const bs=[];for(let i=0;i+1<tx.length;i+=2)bs.push(parseInt(tx.slice(i,i+2),16));const idx=pos.fb-1;if(idx>=0&&idx<bs.length){const maxv=(1<<Math.min(8,dm.bits))-1;v=Math.max(0,Math.min(maxv,v));const mask=maxv<<pos.bo;bs[idx]=(bs[idx]&(~mask&0xFF))|((v<<pos.bo)&mask);tx=bs.map(x=>x.toString(16).toUpperCase().padStart(2,"0")).join("");}}if(!confirm(`Запис ${dname}${rmwNote}
+Було:  ${base}
+Стане: ${tx}`))return;if(connMode==="off"){isDemo=true;setConnUI("demo");}const raw=await sendCmd(tx,1800);r.rawResp=raw.replace(/[
+>]/g," ").trim()||"NO DATA";r.bytes=hexToBytes(raw);ddtLastDump[tx]=r.rawResp;renderDdtRequests();}function renderDdtRequests(){const q=($("ddtReqFilter").value||"").toLowerCase().trim();const wrap=$("ddtReqList");if(ddtScreens.length&&ddtCurScr>=0){const tabs=`<div style="margin-bottom:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;"><button class="ok" style="padding:4px 9px;font-size:11px;" onclick="ddtReadScreen()">Читати екран</button><button class="ok" style="padding:4px 9px;font-size:11px;" onclick="ddtExportScreen()">Експорт .txt</button>`+ddtScreens.map((sc,i)=>`<span class="screen-pill ${i===ddtCurScr?"active":""}" onclick="setDdtScr(${i})">${sc.name}</span>`).join("")+`<span class="screen-pill" onclick="setDdtScr(-1)">ALL HEX</span></div>`;const sc=ddtScreens[ddtCurScr];const rows=sc.items.filter(it=>!q||it.label.toLowerCase().includes(q)||it.req.toLowerCase().includes(q)).slice(0,60).map((it,ii)=>{const rqIdx=ddtRequests.findIndex(r=>r.name===it.req);const rq=rqIdx>=0?ddtRequests[rqIdx]:null;const dm=ddtDataMap[it.label]||null;const dis=it.isWrite&&!ddtExpert?"disabled":"";const selId="ddt_sel_"+ddtCurScr+"_"+ii;const dec=rq?ddtDecodeVal(rq,it.label):null;const opts=dm&&dm.items.length?`<select id="${selId}" style="padding:4px 6px;font-size:11px;margin-top:4px;" ${dis}>`+dm.items.map(o=>`<option value="${o.v}">${o.t} (${o.v})</option>`).join("")+`</select>`:(it.isWrite?`<input id="${selId}" type="number" step="any" placeholder="Значення${dm&&dm.unit?" ("+dm.unit+")":""}" style="padding:4px 6px;font-size:11px;margin-top:4px;" ${dis} />`:"");const btn=rq?(it.isWrite?`<button class="danger" ${dis} style="padding:4px 8px;font-size:11px;" onclick="ddtWriteSel('${selId}',${rqIdx},'${it.label.replace(/'/g,"")}')">Write</button>`:`<button class="primary" style="padding:4px 8px;font-size:11px;" onclick="execDdtReq(${rqIdx})">Read</button>`):"";return `<div class="cmd-card" style="padding:8px 10px;margin-bottom:6px;"><div class="cmd-top"><span class="param-code" style="max-width:72%;overflow:hidden;text-overflow:ellipsis;">${it.label}</span>${btn}</div>${dec!==null?`<div style="font-size:13px;font-weight:800;color:var(--ok);margin-top:3px;">${dec}</div>`:(dm&&dm.unit?`<div class="sub">Од.: ${dm.unit}</div>`:"")}${opts}${rq&&rq.rawResp&&dec===null?`<div class="cmd-res ok" style="margin-top:4px;">RX: ${rq.rawResp}</div>`:""}</div>`;}).join("");wrap.innerHTML=tabs+(rows||`<div class="sub">Немає пунктів за фільтром.</div>`);return;}const tabs=ddtScreens.length?`<div style="margin-bottom:8px;">`+ddtScreens.map((sc,i)=>`<span class="screen-pill" onclick="setDdtScr(${i})">${sc.name}</span>`).join("")+`<span class="screen-pill active" onclick="setDdtScr(-1)">ALL HEX</span></div>`:"";const list=ddtRequests.filter(r=>!q||r.name.toLowerCase().includes(q)||r.send.toLowerCase().includes(q));wrap.innerHTML=tabs+(list.slice(0,80).map(r=>{const idx=ddtRequests.indexOf(r);const dis=r.isWrite&&!ddtExpert?"disabled":"";return `<div class="cmd-card" style="padding:8px 10px;margin-bottom:6px;"><div class="cmd-top"><span class="param-code">${r.send}</span><button class="${r.isWrite?"danger":"primary"}" ${dis} style="padding:4px 9px;font-size:11px;" onclick="execDdtReq(${idx})">${r.isWrite?"Write":"Read"}</button></div><div class="cmd-title" style="font-size:12px;">${r.name}</div>${r.rawResp?`<div class="cmd-res ok" style="margin-top:5px;">RX: ${r.rawResp}</div>`:""}</div>`;}).join("")||`<div class="sub">Немає команд за фільтром.</div>`);}
   $('ddtReqFilter').addEventListener('input', renderDdtRequests);
 
   window.execDdtReq = async (idx) => {
@@ -3465,6 +3432,9 @@ TX: ${full}`)) return;
     reader.readAsText(file);
   });
 
+    if($("btnDfLookup"))$("btnDfLookup").addEventListener("click",async()=>{const q=($("dfLookupInp").value||"").trim().toUpperCase();const out=$("dfLookupRes");if(!q){out.textContent="Введіть код (напр. DF060 або P2177).";return;}const hits=[];if(OBD_DTC_DICT[q])hits.push(`<b>OBD-II ${q}:</b> ${OBD_DTC_DICT[q]}`);if(DF_10177[q]!==undefined)hits.push(`<b>ABS (10177) ${q}:</b> DF${String(DF_10177[q]).padStart(3,"0")}`);if(DF_10166[q])hits.push(`<b>Airbag (10166) ${q}:</b> ${DF_10166[q]}`);if(!dfMap){try{const r=await fetch("./db/df_map.json");if(r.ok)dfMap=await r.json();}catch(e){}}if(dfMap){let c=0;for(const [eid,mp] of Object.entries(dfMap)){if(c>=8)break;for(const [hx,df] of Object.entries(mp)){if(hx===q||df===q){hits.push(`<b>ECU ${eid}:</b> ${df} (0x${hx})`);c++;break;}}}}try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("pyclip_note_")&&k.toUpperCase().includes(q)){hits.push(`<span style="color:var(--accent);"><b>Нотатка (${k.replace("pyclip_note_","")}):</b> ${localStorage.getItem(k)}</span>`);}}}catch(e){}out.innerHTML=hits.length?hits.join("<br>"):"Збігів не знайдено.";});
+    setInterval(()=>{if(!$("view-ecu")||$("view-ecu").classList.contains("hidden"))return;if($("em-volt"))$("em-volt").textContent=$("b-volt").textContent||"—";if($("em-ect"))$("em-ect").textContent=$("b-ect").textContent||"—";if($("em-rpm"))$("em-rpm").textContent=$("b-rpm").textContent||"—";},1000);
+    window.decodeGenericFreeze=(ecuId,raw)=>{const b=hexToBytes(raw);if(!b||b.length<4)return null;const id=String(ecuId);const rows=[];if(id==="10202"&&b.length>=7){rows.push(["RPM (орієнт.)",((b[3]<<8)|b[4])+" об/хв"]);rows.push(["ОЖ (орієнт.)",(b[5]-40)+" °C"]);rows.push(["АКБ (орієнт.)",(b[6]/10).toFixed(1)+" В"]);}else if(["10248","10165","10109"].includes(id)&&b.length>=5){rows.push(["АКБ (орієнт.)",(b[3]/10).toFixed(1)+" В"]);rows.push(["Швидкість (орієнт.)",b[4]+" км/год"]);}return rows.length?rows:null;};
     loadVehicles();
 </script>
 </body>
