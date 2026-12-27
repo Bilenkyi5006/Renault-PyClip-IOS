@@ -1538,7 +1538,7 @@
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) await sendCmd(`ATSH81${t.addr}${tool}`, 700);
+        if (t.addr) { await sendCmd("ATPC", 500); await sendCmd(`ATSH81${t.addr}${tool}`, 700); await sendCmd("ATFI", 1200); }
       }
 
       // Exact PyClip init logic from user logs:
