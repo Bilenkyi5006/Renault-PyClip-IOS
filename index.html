@@ -3949,6 +3949,23 @@ async function runPostDf060CrossScan() {
       report.push('MUX 2182 error: ' + e.message, '');
     }
 
+    // Request 218A (Etat du systeme) from SRS 10166 (0x2C)
+    try {
+      const r218a = await sendCmd('218A', 650);
+      const cleanA = String(r218a || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+      report.push('=== SRS 10166 SYSTEM STATE (218A) ===');
+      if (cleanA.startsWith('618A') && cleanA.length >= 34) {
+        const b = [];
+        for (let i = 0; i + 1 < cleanA.length; i += 2) b.push(parseInt(cleanA.slice(i, i + 2), 16));
+        report.push(`RAM present: ${b[2]} | RAM fugitif: ${b[3]} | BattOutOfRange: ${b[16]} | raw: ${cleanA}`);
+      } else {
+        report.push('RAW 218A: ' + String(r218a || 'NO DATA').replace(/[\r\n]+/g, ' ').trim());
+      }
+      report.push('');
+    } catch (e) {
+      report.push('218A error: ' + e.message, '');
+    }
+
     for (const t of targets) {
       if (stEl) stEl.textContent = "\u041e\u043f\u0438\u0442\u0443\u044e: " + t.name;
       try {
