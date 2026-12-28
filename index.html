@@ -1908,8 +1908,8 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
 
     // CF (Changing configuration)
-    const renderCmdCards = (arr, emptyMsg) => arr.length ? arr.map(c => {
-      const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
+    const renderCmdCards = (arr, emptyMsg) => arr.length ? `<div class="sess-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center;"><span style="font-size:12px;opacity:.8;">?????:</span><button type="button" onclick="switchDiagSession('10C0')" style="padding:4px 8px;font-size:12px;">10C0 APV</button><button type="button" onclick="switchDiagSession('10FA')" style="padding:4px 8px;font-size:12px;">10FA Etude</button><button type="button" onclick="switchDiagSession('10FB')" style="padding:4px 8px;font-size:12px;">10FB Etude2</button><button type="button" onclick="switchDiagSession('1003')" style="padding:4px 8px;font-size:12px;">1003 Ext</button><button type="button" onclick="switchDiagSession('1081')" style="padding:4px 8px;font-size:12px;">1081 Default</button></div>` + arr.map(c => {
+      let hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
       const _sm = resolveCmdScenario(currentEcu ? currentEcu.id : '', c);
       hex = hex || _sm.hex;
       c = Object.assign({}, c, { params: _sm.params });
@@ -1995,8 +1995,8 @@ false&&$('btnBackScan').addEventListener('click', async () => {
 
     // CMD (with dynamic params + OK/NRC feedback)
     const cmds = (currentEcu.commands || []).filter(c => !q || (c.code||'').toLowerCase().includes(q) || (c.name||'').toLowerCase().includes(q) || (c.reqs||[]).join(' ').toLowerCase().includes(q));
-    $('sub-cmd').innerHTML = cmds.length ? cmds.map(c => {
-      const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
+    $('sub-cmd').innerHTML = cmds.length ? `<div class="sess-bar" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;align-items:center;"><span style="font-size:12px;opacity:.8;">?????:</span><button type="button" onclick="switchDiagSession('10C0')" style="padding:4px 8px;font-size:12px;">10C0 APV</button><button type="button" onclick="switchDiagSession('10FA')" style="padding:4px 8px;font-size:12px;">10FA Etude</button><button type="button" onclick="switchDiagSession('10FB')" style="padding:4px 8px;font-size:12px;">10FB Etude2</button><button type="button" onclick="switchDiagSession('1003')" style="padding:4px 8px;font-size:12px;">1003 Ext</button><button type="button" onclick="switchDiagSession('1081')" style="padding:4px 8px;font-size:12px;">1081 Default</button></div>` + cmds.map(c => {
+      let hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
       const _sm = resolveCmdScenario(currentEcu ? currentEcu.id : '', c);
       hex = hex || _sm.hex;
       c = Object.assign({}, c, { params: _sm.params });
