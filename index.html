@@ -1350,7 +1350,7 @@ const FAM_ADDR = {
 
       if (homeSessReady || isDemo) {
         // Sagem S2000 live frame 21A2 (confirmed in PyClip ecu_log.txt)
-        const a2 = await sendCmd('21A2', 1100);
+        window._homePollBusy=true;let a2="";try{a2=await sendCmd('21A2',1100);}finally{window._homePollBusy=false;}
         const b = hexToBytes(a2);
         if (b.length >= 18 && b[0] === 0x61 && b[1] === 0xA2) { try{localStorage.setItem("pyclip_last_proto","ATSP5");}catch(e){}
           // 10202.json: PR145 (byte 10, UNUM16) = RPM; PR064 (byte 16, UNUM8) = 0.625 * b - 40
@@ -1550,7 +1550,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, t.addr==="7A"?2500:1000)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${t.addr}${tool}`, 800); if (!['7A','0E','07'].includes(t.addr)) { if(!currentEcu||!["7A","0E","07"].includes(currentEcu.addr))await sendCmd("ATFI", 2800); } }
+        if (t.addr) { if(typeof window._homePollBusy!=="undefined"){while(window._homePollBusy)await new Promise(r=>setTimeout(r,100));} await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, t.addr==="7A"?2500:1000)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${t.addr}${tool}`, 800); if (!['7A','0E','07'].includes(t.addr)) { if(!currentEcu||!["7A","0E","07"].includes(currentEcu.addr))await sendCmd("ATFI", 2800); } }
       }
 
       // Exact PyClip init logic from user logs:
