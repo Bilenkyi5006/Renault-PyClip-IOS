@@ -3993,7 +3993,24 @@ async function runPostDf060CrossScan() {
       }
     }
 
-    downloadTextFile(`srs_df060_snapshot_${stamp}.txt`, report.join("\n"), "text/plain;charset=utf-8;");
+        // Cross-check 2182 CAN counters on ABS (0x01) and UCH (0x26)
+    for (const n of [{ name: "ABS/ESP (0x01)", hdr: "ATSH8101F1" }, { name: "UCH (0x26)", hdr: "ATSH8126F1" }]) {
+      try {
+        await sendCmd(n.hdr, 350);
+        const r = await sendCmd('2182', 650);
+        const m = typeof decodeSrsMux2182 === 'function' ? decodeSrsMux2182(r) : null;
+        if (m) {
+          report.push(`[${n.name} 2182] BusOFF=${m.mBusOff}(s=${m.busOffStat}) Mute=${m.mMute}(s=${m.muteStat}) INJ=${m.injAbsent} ABS=${m.absAbsent} TDB=${m.tdbAbsent} UCH=${m.uchAbsent} AIRBAG=${m.airbagAbsent}`);
+        } else {
+          report.push(`[${n.name} 2182] RAW: ` + String(r || 'NO DATA').replace(/[\r\n]+/g, ' ').trim());
+        }
+      } catch (e) {
+        report.push(`[${n.name} 2182] error: ` + e.message);
+      }
+    }
+    report.push('');
+
+downloadTextFile(`srs_df060_snapshot_${stamp}.txt`, report.join("\n"), "text/plain;charset=utf-8;");
     if (stEl) stEl.textContent = "Готово! CSV і знімок 9 блоків збережено.";
     lastSpokenAt = 0;
     speakAlert("Готово. Файли збережено");
