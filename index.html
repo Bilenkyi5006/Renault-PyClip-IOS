@@ -1328,6 +1328,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
       homeTimer = setTimeout(homePollLoop, 800);
       return;
     }
+    if (typeof currentEcu !== "undefined" && currentEcu && document.getElementById("view-ecu") && !document.getElementById("view-ecu").classList.contains("hidden")) return;
     homeBusy = true;
     try {
       const v = await sendCmd('ATRV', 1000);
