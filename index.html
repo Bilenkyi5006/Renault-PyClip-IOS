@@ -1833,10 +1833,18 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
     return {
       mBusOff: (bytes[4] >> 2) & 0x3F,
+      busOffStat: (bytes[4] >> 7) & 1,
+      busOffMax: (bytes[4] >> 6) & 1,
       mMute: (bytes[5] >> 2) & 0x3F,
+      muteStat: (bytes[5] >> 7) & 1,
       injAbsent: bytes[6],
-      absAbsent: bytes[7],
+      absAbsent: (bytes[7] >> 2) & 0x3F,
+      tdbAbsent: (bytes[8] >> 2) & 0x3F,
+      uchAbsent: bytes[9],
       airbagAbsent: bytes[10],
+      verrouAbsent: bytes[11],
+      swaAbsent: bytes[12],
+      climAbsent: bytes[13],
       raw: clean
     };
   }
