@@ -431,28 +431,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
 </style>
 <style>@keyframes kp{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(34,197,94,.6);}50%{transform:scale(1.08);box-shadow:0 0 0 5px rgba(34,197,94,0);}}.kp-on{background:#16a34a!important;animation:kp 1.6s infinite;color:#fff!important;}.kp-off{background:#475569!important;color:#cbd5e1!important;}</style></head>
 <body>
-  <header>
-    <div style="min-width:0;">
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <h1>PyClip Web</h1>
-        <select id="modeSelect" class="mode-select" aria-label="Режим діагностики">
-          <option value="renault">Renault / Dacia</option>
-          <option value="obd">OBD-II (Всі авто)</option>
-          <option value="mazda">Mazda 6 GH</option>
-          <option value="trip">Борткомп’ютер</option>
-          <option value="tools">Інженерний (HUD / CSV / HEX)</option>
-          <option value="ddt">DDT4All (Laguna II / XML)</option>
-        </select>
-      </div>
-      <div class="sub" id="hdrSub">98 моделей • 1178 блоків • Uces.xml</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px;">
-      <button id="btnVoiceToggle" class="ok" style="padding:4px 8px;font-size:11px;border-radius:999px;" title="Голосові підказки">🔊</button>
-      <button id="btnLang" style="padding:4px 8px;font-size:11px;border-radius:999px;">RU</button>
-      <button id="btnBleReconnect" class="hidden" style="padding:4px 8px;font-size:11px;border-radius:999px;" title="Перепідключити BLE">↻ BLE</button> <button id="btnHomePollToggle" class="kp-on" title="Фонове опитування (21A2): Працює / Пауза" style="width:24px;height:24px;border-radius:50%;border:none;padding:0;font-size:11px;line-height:24px;text-align:center;cursor:pointer;vertical-align:middle;margin-left:4px;">▶</button> 
-      <div id="statusBadge" class="badge">Не підключено</div>
-    </div>
-  </header>
+  <header style="flex-direction:column;align-items:stretch;gap:8px;padding-bottom:10px;"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;"><div style="min-width:0;"><h1 style="margin:0;line-height:1.15;">PyClip Web</h1><div class="sub" id="hdrSub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">98 моделей • 1178 блоків • Uces.xml</div></div><div id="statusBadge" class="badge" style="flex-shrink:0;white-space:nowrap;">Не підключено</div></div><div style="display:flex;align-items:center;gap:6px;width:100%;"><select id="modeSelect" class="mode-select" aria-label="Режим діагностики" style="flex:1;min-width:0;height:32px;"><option value="renault">Renault / Dacia</option><option value="obd">OBD-II (Всі авто)</option><option value="mazda">Mazda 6 GH</option><option value="trip">Борткомп’ютер</option><option value="tools">Інженерний (HUD / CSV / HEX)</option><option value="ddt">Сервіс / Програмування (XML)</option></select><button id="btnVoiceToggle" class="ok" style="height:32px;min-width:34px;padding:0 8px;font-size:12px;border-radius:999px;flex-shrink:0;" title="Голосові підказки">🔊</button><button id="btnLang" style="height:32px;min-width:34px;padding:0 8px;font-size:11px;border-radius:999px;flex-shrink:0;">RU</button><button id="btnBleReconnect" class="hidden" style="height:32px;padding:0 10px;font-size:11px;border-radius:999px;white-space:nowrap;flex-shrink:0;" title="Перепідключити BLE">↻ BLE</button><button id="btnHomePollToggle" class="kp-on" title="Фонове опитування (21A2): Працює / Пауза" style="width:32px;height:32px;border-radius:50%;border:none;padding:0;font-size:12px;line-height:32px;text-align:center;cursor:pointer;flex-shrink:0;">▶</button></div></header>
 
   <!-- VIEW 1: HOME -->
   <section id="view-home">
@@ -850,7 +829,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
     <div class="card" style="border-color:rgba(245,158,11,.35);">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
         <div>
-          <div style="font-weight:800; font-size:13px;">DDT4All • Expert Mode</div>
+          <div style="font-weight:800; font-size:13px;">Сервіс • Expert Mode</div>
           <div class="sub" id="ddtExpertSub">Запис заблоковано (тільки читання).</div>
         </div>
         <button id="btnDdtExpert" class="danger" style="padding:7px 12px; font-size:12px; white-space:nowrap;">🔒 Заблоковано</button>
@@ -869,6 +848,23 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
         <button class="mod-btn" data-ddt="TDB" onclick="selectDdtPreset('TDB')">TDB 0x51</button><button class="chip" data-ddt="XENON" onclick="selectDdtPreset('XENON')">💡 XENON</button><button class="chip" data-ddt="SSPP_BPF" onclick="selectDdtPreset('SSPP_BPF')">🛞 SSPP_BPF</button><button class="chip" data-ddt="SSPP_UCE" onclick="selectDdtPreset('SSPP_UCE')">🛞 SSPP_UCE</button><button class="chip" data-ddt="PARK" onclick="selectDdtPreset('PARK')">📡 PARK</button>
       </div>
       <div id="ddtEcuInfo" class="sub">Активний блок: <b>Sagem S2000 (0x7A)</b> • KWP2000 (ATSP5) • ATSH817AF1</div>
+    </div>
+
+    <!-- 2b. Active ECU PyRen Commands (AC / RZ / CF / VP) -->
+    <div id="svcCmdCard" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+        <div class="sub" style="text-transform:uppercase;font-weight:700;">PyRen команди (<span id="svcEcuTitle">оберіть блок</span>)</div>
+        <button onclick="renderSvcCommands()" class="primary" style="padding:4px 10px;font-size:11px;">↻</button>
+      </div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px;">
+        <button class="chip" onclick="setSvcType('ALL')">Всі</button>
+        <button class="chip" onclick="setSvcType('AC')">AC Тести</button>
+        <button class="chip" onclick="setSvcType('RZ')">RZ Скидання</button>
+        <button class="chip" onclick="setSvcType('CF')">CF Конфіг</button>
+        <button class="chip" onclick="setSvcType('VP')">VP Парам.</button>
+        <button class="chip" onclick="setSvcType('SC')">SC Сценарії</button>
+      </div>
+      <div id="svcCmdList" style="max-height:260px;overflow-y:auto;font-size:12px;"></div>
     </div>
 
     <!-- 3. Load DDT2000 .xml from iPhone Files -->
@@ -1724,25 +1720,25 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
   };
 
-  let CAN_MAP = null;
+  let CAN_MAP_EXT = null;
   async function loadCanMap() {
-    if (CAN_MAP) return CAN_MAP;
+    if (CAN_MAP_EXT) return CAN_MAP_EXT;
     try {
       const r = await fetch('db/can_map.json');
-      if (r.ok) CAN_MAP = await r.json();
+      if (r.ok) CAN_MAP_EXT = await r.json();
     } catch (_) {}
-    return CAN_MAP;
+    return CAN_MAP_EXT;
   }
   window.getCanIds = (projCode, funcAddr) => {
-    if (!CAN_MAP) return null;
-    const p = CAN_MAP[(projCode || '').toUpperCase()];
+    if (!CAN_MAP_EXT) return null;
+    const p = CAN_MAP_EXT[(projCode || '').toUpperCase()];
     if (!p || !p.ids) return null;
     const addr = String(funcAddr || '').toUpperCase().replace(/^0X/, '').padStart(2, '0');
     return p.ids[addr] || null; // [tx, rx]
   };
   window.getCanIdsExt = (projCode, funcAddr) => {
-    if (!CAN_MAP) return null;
-    const p = CAN_MAP[(projCode || '').toUpperCase()];
+    if (!CAN_MAP_EXT) return null;
+    const p = CAN_MAP_EXT[(projCode || '').toUpperCase()];
     if (!p || !p.ext) return null;
     const addr = String(funcAddr || '').toUpperCase().replace(/^0X/, '').padStart(2, '0');
     return p.ext[addr] || null; // [tx_29bit, rx_29bit]
@@ -1832,14 +1828,14 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       bytes.push(parseInt(clean.slice(i, i + 2), 16));
     }
     return {
-      mBusOff: (bytes[4] >> 2) & 0x3F,
+      mBusOff: bytes[4] & 0x3F,
       busOffStat: (bytes[4] >> 7) & 1,
       busOffMax: (bytes[4] >> 6) & 1,
-      mMute: (bytes[5] >> 2) & 0x3F,
+      mMute: bytes[5] & 0x3F,
       muteStat: (bytes[5] >> 7) & 1,
       injAbsent: bytes[6],
-      absAbsent: (bytes[7] >> 2) & 0x3F,
-      tdbAbsent: (bytes[8] >> 2) & 0x3F,
+      absAbsent: bytes[7] & 0x3F,
+      tdbAbsent: bytes[8] & 0x3F,
       uchAbsent: bytes[9],
       airbagAbsent: bytes[10],
       verrouAbsent: bytes[11],
@@ -1849,6 +1845,8 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     };
   }
   window.decodeSrsMux2182 = decodeSrsMux2182;
+  function decodeUchMux2182(h){const x=String(h||"").toUpperCase().replace(/[^0-9A-F]/g,"");if(!x.startsWith("6182")||x.length<34)return null;const b=[];for(let i=0;i+1<x.length;i+=2)b.push(parseInt(x.slice(i,i+2),16));const n=v=>({present:(v>>7)&1,confirmed:(v>>6)&1,cnt:v&63});return{busOffCnt:b[4],muteCnt:b[5],inj:n(b[6]),abs:n(b[7]),tdb:n(b[8]),uch:n(b[9]),airbag:n(b[10]),verrou:n(b[11]),acc:n(b[12]),clim:n(b[13]),bva:n(b[14]),ucc:n(b[15]),raw:x};}
+  window.decodeUchMux2182 = decodeUchMux2182;
 
   // PyRen 174 mod_ecu_default.py get_default_std_b() UDS DTC frame splitter (59 02 FF <DTC2> <TYPE> <STATUS>)
   function parseDtcStdB(respHex) {
@@ -2890,7 +2888,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       showView('tools');
       renderBitGrid();
     } else if (m === 'ddt') {
-      $('hdrSub').textContent = 'DDT4All • Laguna II (X74) • XML';
+      $('hdrSub').textContent = 'Сервіс • Програмування • XML';
       showView('ddt');
     }
   });
@@ -3759,6 +3757,15 @@ TX: ${full}`)) return;
   });
 
 
+  let svcCmdFilter='ALL';
+  window.setSvcType=function(t){svcCmdFilter=t;renderSvcCommands();};
+  window.runSvcCmd=async function(code,req){if(!req)return alert('Немає прямого hex-запиту (сценарій PyRen).');if(!confirm('Виконати '+code+' -> '+req+'?'))return;const r=await sendCmd(req,1200);alert(code+': '+(String(r||'NO DATA').replace(/[\r\n>]+/g,' ').trim()));};
+  window.renderSvcCommands=function(){const t=document.getElementById('svcEcuTitle'),l=document.getElementById('svcCmdList');if(!t||!l)return;if(!currentEcu){t.textContent='не вибрано';l.innerHTML='<div class="sub">Спочатку оберіть авто та блок у режимі Renault / Dacia.</div>';return;}t.textContent=(currentEcu.name||currentEcu.id);
+    const all=(currentEcu.commands||[]).filter(c=>svcCmdFilter==='ALL'||String(c.type||c.code||'').toUpperCase().startsWith(svcCmdFilter));
+    if(!all.length){l.innerHTML='<div class="sub">Команд цього типу не знайдено.</div>';return;}
+    l.innerHTML=all.map(c=>{const req=(c.reqs&&c.reqs[0])||'';const pre=c.pre?('<div class="sub" style="font-size:10px;">'+c.pre+'</div>'):'';const btn=req?('<button onclick="runSvcCmd('+JSON.stringify(c.code||c.name)+','+JSON.stringify(req)+')" style="padding:4px 8px;font-size:11px;flex-shrink:0;">'+req+'</button>'):('<span class="sub" style="font-size:10px;">SC</span>');return '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.08);"><div><b>'+(c.code||c.type)+'</b> '+(c.name||'')+pre+'</div>'+btn+'</div>';}).join('');};
+  document.addEventListener('DOMContentLoaded',()=>{const ms=document.getElementById('modeSelect');if(ms)ms.addEventListener('change',()=>{if(ms.value==='ddt')setTimeout(renderSvcCommands,50);});});
+
   // --- DDT4ALL TAB (LAGUNA II X74 + LOCAL XML PARSER) ---
   let ddtExpert = false;
   let ddtCurPreset = 'S2000';
@@ -3998,7 +4005,7 @@ async function runPostDf060CrossScan() {
       try {
         await sendCmd(n.hdr, 350);
         const r = await sendCmd('2182', 650);
-        const m = typeof decodeSrsMux2182 === 'function' ? decodeSrsMux2182(r) : null;
+        const isUch = /UCH/i.test(n.name); const mu = (isUch && typeof decodeUchMux2182 === 'function') ? decodeUchMux2182(r) : null; const m = (!isUch && typeof decodeSrsMux2182 === 'function') ? decodeSrsMux2182(r) : null; if (mu) { report.push('['+n.name+' 2182] BusOFF='+mu.busOffCnt+' Mute='+mu.muteCnt+' AIRBAG(p='+mu.airbag.present+',c='+mu.airbag.confirmed+',n='+mu.airbag.cnt+') ABS(p='+mu.abs.present+',c='+mu.abs.confirmed+',n='+mu.abs.cnt+') INJ='+mu.inj.cnt+' TDB='+mu.tdb.cnt); } else
         if (m) {
           report.push(`[${n.name} 2182] BusOFF=${m.mBusOff}(s=${m.busOffStat}) Mute=${m.mMute}(s=${m.muteStat}) INJ=${m.injAbsent} ABS=${m.absAbsent} TDB=${m.tdbAbsent} UCH=${m.uchAbsent} AIRBAG=${m.airbagAbsent}`);
         } else {
