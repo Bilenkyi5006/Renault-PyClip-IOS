@@ -1186,7 +1186,7 @@ const FAM_ADDR = {
     ['btnPollOnce','btnPollAuto','btnSend'].forEach(id => $(id).disabled = !en);
   }
 
-  let _bleQueue=Promise.resolve();function sendCmd(cmd,timeoutMs=1800){const run=()=>_sendCmdRaw(cmd,timeoutMs);_bleQueue=_bleQueue.then(run,run);return _bleQueue;}async function _sendCmdRaw(cmd,timeoutMs=1800){
+  let _bleQueue=Promise.resolve(),_lastCmdEnd=0;function sendCmd(cmd,timeoutMs=1800){const run=async()=>{const isAt=/^AT/i.test(String(cmd||"").trim());if(!isAt&&!isDemo){const wait=80-(Date.now()-_lastCmdEnd);if(wait>0)await new Promise(r=>setTimeout(r,wait));}let r=await _sendCmdRaw(cmd,timeoutMs);if(!isAt&&!isDemo&&/7F\s*[0-9A-F]{2}\s*21/i.test(r||"")){log("K-Line busy (7F..21), retry: "+cmd,"sys");await new Promise(x=>setTimeout(x,250));r=await _sendCmdRaw(cmd,timeoutMs);}if(!isAt&&!isDemo&&/7F\s*[0-9A-F]{2}\s*78/i.test(r||"")){log("K-Line pending (7F..78), retry: "+cmd,"sys");await new Promise(x=>setTimeout(x,800));r=await _sendCmdRaw(cmd,timeoutMs);}_lastCmdEnd=Date.now();return r;};_bleQueue=_bleQueue.then(run,run);return _bleQueue;}async function _sendCmdRaw(cmd,timeoutMs=1800){
     log('> ' + cmd, 'tx');
     if (isDemo) {
       await new Promise(r => setTimeout(r, 25));
