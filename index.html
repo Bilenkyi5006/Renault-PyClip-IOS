@@ -1128,7 +1128,7 @@ const FAM_ADDR = {
     const p = (ecuMeta && ecuMeta.proto) ? ecuMeta.proto : {};
     const tgt = (ID_ADDR[String(ecuMeta.id)] || p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
     if (['01','26','2C','29'].includes(tgt) && !p.startSess) return;
-    const ka = p.keepAlive || '3E00';
+    const ka = p.keepAlive || '';
     if (!ka || connMode === 'off') return;
     $('kaDot').classList.add('on');
     const kaPeriod = Math.max(1000, parseInt(p.keepAlivePeriod || p.period || 2500, 10) || 2500);
@@ -1457,7 +1457,7 @@ const FAM_ADDR = {
   $('connTerm').addEventListener('click', () => { lastViewBeforeTerm = 'home'; showView('term'); });
   $('btnBackFromTerm').addEventListener('click', () => showView(lastViewBeforeTerm));
   $('btnBackHome').addEventListener('click', () => { scanning = false; stopAuto(); stopKeepAlive(); showView('home'); });
-  if($('btnBackScan')){const _bs=$('btnBackScan').cloneNode(true);$('btnBackScan').replaceWith(_bs);_bs.addEventListener('click',async()=>{_bs.disabled=true;const _ot=_bs.textContent;_bs.textContent="⏳ Закриваю...";try{if(typeof stopAuto==="function")stopAuto();await sendCmd("ATPC",800);await new Promise(r=>setTimeout(r,600));}catch(e){}currentEcu=null;_bs.textContent=_ot;_bs.disabled=false;showView('scan');});}
+  if($('btnBackScan')){const _bs=$('btnBackScan').cloneNode(true);$('btnBackScan').replaceWith(_bs);_bs.addEventListener('click',async()=>{_bs.disabled=true;const _ot=_bs.textContent;_bs.textContent="⏳ Закриваю...";try{if(typeof stopAuto==="function")stopAuto();await sendCmd("ATPC",800);await new Promise(r=>setTimeout(r,600));}catch(e){}currentEcu=null;if(typeof homeSessReady!=="undefined")homeSessReady=false;_bs.textContent=_ot;_bs.disabled=false;showView('scan');});}
 // replaced btnBackScan
 false&&$('btnBackScan').addEventListener('click', async () => {
     stopAuto();
