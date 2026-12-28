@@ -2184,7 +2184,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       const reqs = [...new Set(Object.values(ecuBits).flat().map(x => x[0]))];
       const cache = {};
       for (const req of reqs) {
-        const b = hexToBytes(await sendCmd(req, 1500));
+        const b = hexToBytes(await sendCmdCached(req, 1500, 400));
         const reqSid = parseInt(req.slice(0, 2), 16);
         if (b.length >= 2 && b[0] !== 0x7F && (isNaN(reqSid) || b[0] === (reqSid + 0x40))) cache[req] = b;
       }
@@ -2301,7 +2301,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     const reqs = [...new Set(targetItems.flatMap(p => Object.values(p.mnemos||{}).map(m => m.req)).filter(Boolean))];
     const cache = {};
     for (const req of reqs) {
-      const b = hexToBytes(await sendCmd(req, 1600));
+      const b = hexToBytes(await sendCmdCached(req, 1600, 400));
       const reqSid = parseInt(req.slice(0, 2), 16);
       // Filter out negative responses (0x7F) and ensure positive SID (reqSid + 0x40)
       if (b.length >= 2 && b[0] !== 0x7F && (isNaN(reqSid) || b[0] === (reqSid + 0x40))) {
