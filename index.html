@@ -2128,7 +2128,14 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
 
     if (!handled) {
-      const r17 = await sendCmd('17FF00', 2000);
+      const isKwpStd = !tryUds && !isDemo;
+      if (isKwpStd) { await sendCmd('ATSTFA', 400); await sendCmd('ATAT0', 400); }
+      let r17 = '';
+      try {
+        r17 = await sendCmd('17FF00', 2200);
+      } finally {
+        if (isKwpStd) await sendCmd('ATAT1', 400);
+      }
       const b17 = hexToBytes(r17);
       if (b17.length >= 2 && b17[0] === 0x57) {
         const cnt = b17[1];
