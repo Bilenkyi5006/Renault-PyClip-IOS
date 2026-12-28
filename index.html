@@ -1838,12 +1838,18 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     const renderCmdCards = (arr, emptyMsg) => arr.length ? arr.map(c => {
       const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
       const hasParams = Array.isArray(c.params) && c.params.length > 0;
-      const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) =>
-        `<div class="cmd-param-box">
-          <label>Байт pos:${p.pos} (rank:${p.rank}, dec/0xHEX)</label>
-          <input id="cmdp_${c.code}_${idx}" type="text" value="00" placeholder="00 або 0xFF" oninput="updateCmdPreview('${c.code}','${hex}')" />
-        </div>`
-      ).join('') + `</div>` : '';
+      const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) => {
+        const isVin = (hex || '').toUpperCase() === '3B81';
+        const pSize = parseInt(p.size || '0', 10) || 0;
+        const lbl = isVin
+          ? `VIN pos:${p.pos} (17 ????. ??? I/O ? ASCII+CRC)`
+          : (pSize > 1 ? `???????? pos:${p.pos} (${pSize} ????, dec/0xHEX)` : `???? pos:${p.pos} (rank:${p.rank}, dec/0xHEX)`);
+        const ph = isVin ? 'VF1...' : (pSize > 1 ? '????. 1950 ??? 0x079E' : '00 ??? 0xFF');
+        return `<div class="cmd-param-box">
+          <label>${lbl}</label>
+          <input id="cmdp_${c.code}_${idx}" type="text" value="${isVin ? '' : '00'}" placeholder="${ph}" oninput="updateCmdPreview('${c.code}','${hex}')" />
+        </div>`;
+      }).join('') + `</div>` : '';
       const res = cmdResults[c.code];
       const resHtml = res ? `<div class="cmd-res ${res.ok?'ok':'err'}">${res.ok?'OK':'NRC / ПОМИЛКА'} • TX: ${res.tx} → RX: ${res.rx}</div>` : '';
       return `<div class="cmd-card">
@@ -1916,12 +1922,18 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     $('sub-cmd').innerHTML = cmds.length ? cmds.map(c => {
       const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
       const hasParams = Array.isArray(c.params) && c.params.length > 0;
-      const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) =>
-        `<div class="cmd-param-box">
-          <label>Байт pos:${p.pos} (rank:${p.rank}, dec/0xHEX)</label>
-          <input id="cmdp_${c.code}_${idx}" type="text" value="00" placeholder="00 або 0xFF" oninput="updateCmdPreview('${c.code}','${hex}')" />
-        </div>`
-      ).join('') + `</div>` : '';
+      const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) => {
+        const isVin = (hex || '').toUpperCase() === '3B81';
+        const pSize = parseInt(p.size || '0', 10) || 0;
+        const lbl = isVin
+          ? `VIN pos:${p.pos} (17 ????. ??? I/O ? ASCII+CRC)`
+          : (pSize > 1 ? `???????? pos:${p.pos} (${pSize} ????, dec/0xHEX)` : `???? pos:${p.pos} (rank:${p.rank}, dec/0xHEX)`);
+        const ph = isVin ? 'VF1...' : (pSize > 1 ? '????. 1950 ??? 0x079E' : '00 ??? 0xFF');
+        return `<div class="cmd-param-box">
+          <label>${lbl}</label>
+          <input id="cmdp_${c.code}_${idx}" type="text" value="${isVin ? '' : '00'}" placeholder="${ph}" oninput="updateCmdPreview('${c.code}','${hex}')" />
+        </div>`;
+      }).join('') + `</div>` : '';
       const res = cmdResults[c.code];
       const resHtml = res ? `<div class="cmd-res ${res.ok?'ok':'err'}">${res.ok?'OK':'NRC / ПОМИЛКА'} • TX: ${res.tx} → RX: ${res.rx}</div>` : '';
       return `<div class="cmd-card">
