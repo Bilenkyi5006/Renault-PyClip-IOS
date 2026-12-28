@@ -3924,6 +3924,22 @@ async function runPostDf060CrossScan() {
     lastSpokenAt = 0;
     speakAlert("Сканую інші блоки");
 
+    // Request 2182 (MUX counters) from SRS 10166 (0x2C) before cross-scan
+    try {
+      await sendCmd('ATSH812CF1', 350);
+      const r2182 = await sendCmd('2182', 650);
+      const mux = typeof decodeSrsMux2182 === 'function' ? decodeSrsMux2182(r2182) : null;
+      report.push('=== SRS 10166 MUX COUNTERS (2182) ===');
+      if (mux) {
+        report.push(`M_BusOFF: ${mux.mBusOff} | M_Mute: ${mux.mMute} | INJ_absent: ${mux.injAbsent} | ABS_absent: ${mux.absAbsent} | AIRBAG_absent: ${mux.airbagAbsent}`);
+      } else {
+        report.push('RAW 2182: ' + String(r2182 || 'NO DATA').replace(/[\r\n]+/g, ' ').trim());
+      }
+      report.push('');
+    } catch (e) {
+      report.push('MUX 2182 error: ' + e.message, '');
+    }
+
     for (const t of targets) {
       if (stEl) stEl.textContent = "\u041e\u043f\u0438\u0442\u0443\u044e: " + t.name;
       try {
