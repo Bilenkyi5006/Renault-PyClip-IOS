@@ -1970,7 +1970,13 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
     if (!confirm(`Виконати ${code}?\nЗапит: ${fullHex}\nУмова: ${pre || 'немає'}${extraTip}`)) return;
     if (typeof clearRspCache === 'function') clearRspCache();
-    const raw = await sendCmd(fullHex, 2200);
+    let raw = await sendCmd(fullHex, 2200);
+    let _bChk = hexToBytes(raw);
+    const _ss = currentEcu && currentEcu.proto && currentEcu.proto.startSess;
+    if (_bChk.length >= 3 && _bChk[0] === 0x7F && _bChk[2] === 0x7F && _ss) {
+      await sendCmd(_ss, 1800);
+      raw = await sendCmd(fullHex, 2200);
+    }
     if (typeof clearRspCache === 'function') clearRspCache();
     const clean = raw.replace(/\r/g, ' ').replace(/>/g, '').trim();
     const b = hexToBytes(raw);
