@@ -1690,6 +1690,26 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
   };
 
+  function hexVinPlusCrc(vin) {
+    const v = String(vin || '').trim().toUpperCase();
+    if (v.length !== 17 || /[IO]/.test(v)) return null;
+    let hexVIN = '';
+    let crc = 65535;
+    for (let k = 0; k < v.length; k++) {
+      let b = v.charCodeAt(k);
+      hexVIN += b.toString(16).toUpperCase().padStart(2, '0');
+      for (let i = 0; i < 8; i++) {
+        if ((crc ^ b) & 1) { crc = (crc >> 1) ^ 33800; } else { crc = crc >> 1; }
+        b = b >> 1;
+      }
+    }
+    crc = crc ^ 65535;
+    const b1 = (crc >> 8) & 255;
+    const b2 = crc & 255;
+    const sw = ((b2 << 8) | b1) & 65535;
+    return hexVIN + sw.toString(16).toUpperCase().padStart(4, '0');
+  }
+
   function buildCmdHex(baseHex, params, code) {
     let bytes = [];
     const clean = (baseHex || '').replace(/[^0-9A-Fa-f]/g, '');
@@ -1698,18 +1718,31 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       params.forEach((p, idx) => {
         const inp = document.getElementById(`cmdp_${code}_${idx}`);
         let rawVal = inp ? inp.value.trim() : '00';
-        let byteHex = '00';
-        if (/^[0-9A-Fa-f]{1,2}$/.test(rawVal) && rawVal.startsWith('0x') === false && /[A-Fa-f]/.test(rawVal)) {
-          byteHex = rawVal.toUpperCase().padStart(2, '0');
+        const pSize = parseInt(p.size || '0', 10) || 0;
+        let hexChunk = '';
+        if (rawVal.length === 17 && !/[IO]/i.test(rawVal) && /^[A-HJ-NPR-Z0-9]{17}$/i.test(rawVal)) {
+          hexChunk = hexVinPlusCrc(rawVal) || '';
         } else if (rawVal.toLowerCase().startsWith('0x')) {
-          byteHex = rawVal.slice(2).toUpperCase().padStart(2, '0').slice(-2);
+          hexChunk = rawVal.slice(2).replace(/[^0-9A-Fa-f]/g, '').toUpperCase();
+        } else if (/^\d+$/.test(rawVal) && (pSize > 1 || parseInt(rawVal, 10) > 255)) {
+          const n = BigInt(rawVal);
+          hexChunk = n.toString(16).toUpperCase();
+          const targetLen = pSize > 0 ? pSize * 2 : (hexChunk.length % 2 ? hexChunk.length + 1 : hexChunk.length);
+          hexChunk = hexChunk.padStart(targetLen, '0');
+        } else if (/^[0-9A-Fa-f]+$/.test(rawVal) && (/[A-Fa-f]/.test(rawVal) || rawVal.length % 2 === 0)) {
+          hexChunk = rawVal.toUpperCase();
         } else if (/^\d+$/.test(rawVal)) {
           const n = Math.max(0, Math.min(255, parseInt(rawVal, 10)));
-          byteHex = n.toString(16).toUpperCase().padStart(2, '0');
+          hexChunk = n.toString(16).toUpperCase().padStart(2, '0');
         }
+        if (!hexChunk) hexChunk = '00';
+        if (hexChunk.length % 2 !== 0) hexChunk = '0' + hexChunk;
+        if (pSize > 0 && hexChunk.length < pSize * 2) hexChunk = hexChunk.padStart(pSize * 2, '0');
+        const chunkBytes = [];
+        for (let j = 0; j + 1 < hexChunk.length; j += 2) chunkBytes.push(hexChunk.slice(j, j + 2));
         const posIdx = (p.pos || (bytes.length + 1)) - 1;
-        while (bytes.length <= posIdx) bytes.push('00');
-        bytes[posIdx] = byteHex;
+        while (bytes.length < posIdx + chunkBytes.length) bytes.push('00');
+        chunkBytes.forEach((cb, k) => { bytes[posIdx + k] = cb; });
       });
     }
     return bytes.join('');
