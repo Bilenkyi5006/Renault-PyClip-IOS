@@ -987,9 +987,10 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
     return parts.length ? parts.join(' • ') : `Статус 0x${stByte.toString(16).toUpperCase().padStart(2,'0')}`;
   }
 
-  const FAM_ADDR = {
+  const ID_ADDR = {'10113':'07','10170':'0E'};
+const FAM_ADDR = {
     '1': '7A', '2': '01', '3': '51', '4': '26', '5': '2C',
-    '8': '29', '9': '26', '12': '04', '52': '55', '55': '26'
+    '8': '29', '9': '26', '12': '04', '52': '0E', '55': '26'
   };
 
   let vehicles = [];
@@ -1094,7 +1095,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
 
   async function applyEcuProto(ecuMeta) {
     const p = (ecuMeta && ecuMeta.proto) ? ecuMeta.proto : {};
-    const target = (p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
+    const target = (ID_ADDR[String(ecuMeta.id)] || p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
     const tool = (p.toolAddr || 'F1').toUpperCase();
     const useCan = isCanStd(p.stdType);
     const spCmd = useCan ? 'ATSP6' : 'ATSP5';
@@ -1112,7 +1113,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
         await sendCmd(`ATSH${target.padStart(3,'0')}`, 900);
       }
     } else {
-      if (target) { if (typeof stopAuto === "function") stopAuto(); await sendCmd("ATPC", 600); await new Promise(r => setTimeout(r, 250)); await sendCmd(`ATSH81${target}${tool}`, 700); await sendCmd("ATFI", 1500); }
+      if (target) { if (typeof stopAuto === "function") stopAuto(); await sendCmd("ATPC", 600); await new Promise(r => setTimeout(r, 450)); await sendCmd(`ATSH81${target}${tool}`, 700); await sendCmd("ATFI", 1500); }
     }
     const noSessAddrs = ['01', '26', '2C', '29'];
     if (p.startSess && !noSessAddrs.includes(target)) {
@@ -1125,7 +1126,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
   function startKeepAlive(ecuMeta) {
     stopKeepAlive();
     const p = (ecuMeta && ecuMeta.proto) ? ecuMeta.proto : {};
-    const tgt = (p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
+    const tgt = (ID_ADDR[String(ecuMeta.id)] || p.targetAddr || FAM_ADDR[ecuMeta.fam] || '').toUpperCase();
     if (['01','26','2C','29'].includes(tgt) && !p.startSess) return;
     const ka = p.keepAlive || '3E00';
     if (!ka || connMode === 'off') return;
@@ -1498,7 +1499,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
     const uniqueTargets = new Map();
     for (const e of ecus) {
       const p = e.proto || {};
-      const addr = (p.targetAddr || FAM_ADDR[e.fam] || '').toUpperCase();
+      const addr = (ID_ADDR[String(e.id)] || p.targetAddr || FAM_ADDR[e.fam] || '').toUpperCase();
       const useCan = isCanStd(p.stdType);
       const key = `${useCan ? 'CAN' : 'KLINE'}_${addr || e.fam}`;
       if (!uniqueTargets.has(key)) {
@@ -1547,7 +1548,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 600)); await sendCmd(`ATSH81${t.addr}${tool}`, 800); const _fi = await sendCmd("ATFI", 2800); if (/ERROR|UNABLE|NO DATA|STOPPED/i.test(_fi)) { await new Promise(r => setTimeout(r, 500)); await sendCmd("ATFI", 2800); } }
+        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 800)); await sendCmd(`ATSH81${t.addr}${tool}`, 800); const _fi = await sendCmd("ATFI", 2800); if (/ERROR|UNABLE|NO DATA|STOPPED/i.test(_fi)) { await new Promise(r => setTimeout(r, 500)); await sendCmd("ATFI", 2800); } }
       }
 
       // Exact PyClip init logic from user logs:
@@ -1647,7 +1648,7 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
       currentEcu = await res.json();
       const p = currentEcu.proto || {};
       $('ecuName').textContent = currentEcu.name || currentEcu.doc || currentEcu.id;
-      $('ecuMetaTxt').textContent = `ID:${currentEcu.id} • ${p.stdType||'KWP'} • Addr:${p.targetAddr||FAM_ADDR[currentEcu.fam]||'?'} • Sess:${p.startSess||'—'}`;
+      $('ecuMetaTxt').textContent = `ID:${currentEcu.id} • ${p.stdType||'KWP'} • Addr:${ID_ADDR[String(currentEcu.id)]||p.targetAddr||FAM_ADDR[currentEcu.fam]||'?'} • Sess:${p.startSess||'—'}`;
       if (isDemo || txChar) {
         await applyEcuProto(currentEcu);
         startKeepAlive(currentEcu);
