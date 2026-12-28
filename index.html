@@ -1740,6 +1740,13 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     const addr = String(funcAddr || '').toUpperCase().replace(/^0X/, '').padStart(2, '0');
     return p.ids[addr] || null; // [tx, rx]
   };
+  window.getCanIdsExt = (projCode, funcAddr) => {
+    if (!CAN_MAP) return null;
+    const p = CAN_MAP[(projCode || '').toUpperCase()];
+    if (!p || !p.ext) return null;
+    const addr = String(funcAddr || '').toUpperCase().replace(/^0X/, '').padStart(2, '0');
+    return p.ext[addr] || null; // [tx_29bit, rx_29bit]
+  };
   loadCanMap();
 
   const NRC_MAP = {
