@@ -1329,7 +1329,7 @@ const FAM_ADDR = {
       homeTimer = setTimeout(homePollLoop, 800);
       return;
     }
-    if (typeof currentEcu !== "undefined" && currentEcu && document.getElementById("view-ecu") && !document.getElementById("view-ecu").classList.contains("hidden")) return;
+    if (document.getElementById("view-home") && document.getElementById("view-home").classList.contains("hidden")) return;
     homeBusy = true;
     try {
       const v = await sendCmd('ATRV', 1000);
@@ -1518,8 +1518,8 @@ const FAM_ADDR = {
     }
 
     const targets = [...uniqueTargets.values()].sort((a, b) => {
-      if (a.addr === '7A' && b.addr !== '7A') return 1;
-      if (b.addr === '7A' && a.addr !== '7A') return -1;
+      if (a.addr === '7A' && b.addr !== '7A') return -1;
+      if (b.addr === '7A' && a.addr !== '7A') return 1;
       return 0;
     });
     let answered = 0, totalErrs = 0;
@@ -1548,7 +1548,7 @@ const FAM_ADDR = {
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 800)); await sendCmd(`ATSH81${t.addr}${tool}`, 800); const _fi = await sendCmd("ATFI", 2800); if (/ERROR|UNABLE|NO DATA|STOPPED/i.test(_fi)) { await new Promise(r => setTimeout(r, 500)); await sendCmd("ATFI", 2800); } }
+        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 1200)); await sendCmd(`ATSH81${t.addr}${tool}`, 800); const _fi = await sendCmd("ATFI", 2800); if (/ERROR|UNABLE|NO DATA|STOPPED/i.test(_fi)) { await new Promise(r => setTimeout(r, 500)); await sendCmd("ATFI", 2800); } }
       }
 
       // Exact PyClip init logic from user logs:
@@ -3449,7 +3449,7 @@ TX: ${full}`)) return;
   });
 
     if($("btnDfLookup"))$("btnDfLookup").addEventListener("click",async()=>{const q=($("dfLookupInp").value||"").trim().toUpperCase();const out=$("dfLookupRes");if(!q){out.textContent="Введіть код (напр. DF060 або P2177).";return;}const hits=[];if(OBD_DTC_DICT[q])hits.push(`<b>OBD-II ${q}:</b> ${OBD_DTC_DICT[q]}`);if(DF_10177[q]!==undefined)hits.push(`<b>ABS (10177) ${q}:</b> DF${String(DF_10177[q]).padStart(3,"0")}`);if(DF_10166[q])hits.push(`<b>Airbag (10166) ${q}:</b> ${DF_10166[q]}`);if(!dfMap){try{const r=await fetch("./db/df_map.json");if(r.ok)dfMap=await r.json();}catch(e){}}if(!window._bbCache){try{const rb=await fetch("./db/bitbit_full.json");if(rb.ok)window._bbCache=await rb.json();}catch(e){}}if(window._bbCache){let bc=0;for(const [eid,mp] of Object.entries(window._bbCache)){if(bc>=15)break;for(const [k,v] of Object.entries(mp)){const vs=String(typeof v==="object"?JSON.stringify(v):v);if(k.toUpperCase().includes(q)||vs.toUpperCase().includes(q)){hits.push(`<b>BITBIT ECU ${eid} (${k}):</b> ${vs}`);bc++;if(bc>=15)break;}}}}if(dfMap){let c=0;for(const [eid,mp] of Object.entries(dfMap)){if(c>=25)break;for(const [hx,df] of Object.entries(mp)){if(hx===q||df===q){hits.push(`<b>ECU ${eid}:</b> ${df} (0x${hx})`);c++;break;}}}}try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("pyclip_note_")&&k.toUpperCase().includes(q)){hits.push(`<span style="color:var(--accent);"><b>Нотатка (${k.replace("pyclip_note_","")}):</b> ${localStorage.getItem(k)}</span>`);}}}catch(e){}out.innerHTML=hits.length?hits.join("<br>"):"Збігів не знайдено.";});
-    setInterval(()=>{if(!$("view-ecu")||$("view-ecu").classList.contains("hidden"))return;if($("em-volt"))$("em-volt").textContent=$("b-volt").textContent||"—";if($("em-ect"))$("em-ect").textContent=$("b-ect").textContent||"—";if($("em-rpm"))$("em-rpm").textContent=$("b-rpm").textContent||"—";const _sb=$("srs-logger-box");if(_sb){const _isSrs=currentEcu&&(String(currentEcu.id)==="10166"||String(currentEcu.addr||"").toUpperCase()==="2C"||/airbag|srs|acu3/i.test(String(currentEcu.name||"")));_sb.style.display=_isSrs?"":"none";}},1000);
+    setInterval(()=>{if(!$("view-ecu")||$("view-ecu").classList.contains("hidden"))return;const _findP=(kws)=>{const ps=(typeof currentEcu!=="undefined"&&currentEcu&&currentEcu.params)||[];for(const x of ps){const nm=(x.name||"").toUpperCase();if(kws.some(k=>nm.includes(k))){const el=document.querySelector(`[data-code="${x.code}"] .val, #val-${x.code}`);if(el&&el.textContent&&el.textContent!=="—")return el.textContent;}}return "—";};if($("em-volt"))$("em-volt").textContent=_findP(["НАПРЯЖЕН","TENSION","АКБ","BATT","VOLT"]);if($("em-ect"))$("em-ect").textContent=_findP(["ОХЛАЖД","ОЖ","EAU","COOLANT","ECT"]);if($("em-rpm"))$("em-rpm").textContent=_findP(["ОБОРОТ","РЕЖИМ ДВИГАТ","REGIME","RPM"]);if($("em-rpm"))$("em-rpm").textContent=$("b-rpm").textContent||"—";const _sb=$("srs-logger-box");if(_sb){const _isSrs=currentEcu&&(String(currentEcu.id)==="10166"||String(currentEcu.addr||"").toUpperCase()==="2C"||/airbag|srs|acu3/i.test(String(currentEcu.name||"")));_sb.style.display=_isSrs?"":"none";}},1000);
     window.decodeGenericFreeze=(ecuId,raw)=>{const b=hexToBytes(raw);if(!b||b.length<4)return null;const id=String(ecuId);const rows=[];if(id==="10202"&&b.length>=7){rows.push(["RPM (орієнт.)",((b[3]<<8)|b[4])+" об/хв"]);rows.push(["ОЖ (орієнт.)",(b[5]-40)+" °C"]);rows.push(["АКБ (орієнт.)",(b[6]/10).toFixed(1)+" В"]);}else if(["10248","10165","10109"].includes(id)&&b.length>=5){rows.push(["АКБ (орієнт.)",(b[3]/10).toFixed(1)+" В"]);rows.push(["Швидкість (орієнт.)",b[4]+" км/год"]);}return rows.length?rows:null;};
   
   // --- SRS 10166 AUTO-LOGGER v2 ---
