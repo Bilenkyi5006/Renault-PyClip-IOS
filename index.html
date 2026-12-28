@@ -2113,7 +2113,13 @@ false&&$('btnBackScan').addEventListener('click', async () => {
 
     let handled = false;
     if (tryUds) {
-      const rUds = await sendCmd('1902FF', 2200);
+      if (!isDemo) { await sendCmd('ATSTFA', 400); await sendCmd('ATAT0', 400); }
+      let rUds = '';
+      try {
+        rUds = await sendCmd('1902FF', 2400);
+      } finally {
+        if (!isDemo) await sendCmd('ATAT1', 400);
+      }
       const bu = hexToBytes(rUds);
       if (bu.length >= 3 && bu[0] === 0x59 && bu[1] === 0x02) {
         handled = true;
