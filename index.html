@@ -1761,6 +1761,14 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     };
   }
 
+  function asciiToHex(str) {
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      out += str.charCodeAt(i).toString(16).toUpperCase().padStart(2, '0');
+    }
+    return out;
+  }
+
   function buildCmdHex(baseHex, params, code) {
     let bytes = [];
     const clean = (baseHex || '').replace(/[^0-9A-Fa-f]/g, '');
