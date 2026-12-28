@@ -1113,7 +1113,7 @@ const FAM_ADDR = {
         await sendCmd(`ATSH${target.padStart(3,'0')}`, 900);
       }
     } else {
-      if (target) { if (typeof stopAuto === "function") stopAuto(); await sendCmd("ATPC", 600); await new Promise(r => setTimeout(r, 450)); await sendCmd(`ATSH81${target}${tool}`, 700); await sendCmd("ATFI", 1500); }
+      if (target) { if (typeof stopAuto === "function") stopAuto(); await sendCmd("ATPC", 600); await new Promise(r => setTimeout(r, 900)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${target}${tool}`, 700); await sendCmd("ATFI", 1500); }
     }
     const noSessAddrs = ['01', '26', '2C', '29'];
     if (p.startSess && !noSessAddrs.includes(target)) {
@@ -1550,7 +1550,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 1200)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${t.addr}${tool}`, 800); if (!['7A','0E','07'].includes(t.addr)) { await sendCmd("ATFI", 2800); } }
+        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 1200)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${t.addr}${tool}`, 800); if (!['7A','0E','07'].includes(t.addr)) { if(!currentEcu||!["7A","0E","07"].includes(currentEcu.addr))await sendCmd("ATFI", 2800); } }
       }
 
       // Exact PyClip init logic from user logs:
