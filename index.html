@@ -1800,6 +1800,29 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     };
   }
 
+  // PyRen 174 mod_ecu_default.py get_default_std_a() DTC frame splitter (57 <N> <DTC2> <STATUS>)
+  function parseDtcStdA(respHex) {
+    const clean = String(respHex || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+    if (clean.length < 6 || !clean.startsWith('57')) return [];
+    const count = parseInt(clean.slice(2, 4), 16);
+    const body = clean.slice(4);
+    const out = [];
+    for (let i = 0; i < count && (i * 6 + 6) <= body.length; i++) {
+      const dtc = body.slice(i * 6, i * 6 + 4);
+      const status = parseInt(body.slice(i * 6 + 4, i * 6 + 6), 16);
+      // Synthetic PyRen frame '57 01 XX YY SS' for get_mnemonicDTC formulas
+      const stHex = status.toString(16).toUpperCase().padStart(2, '0');
+      out.push({
+        dtc,
+        status,
+        statusHex: stHex,
+        synth: `57 01 ${dtc.slice(0,2)} ${dtc.slice(2,4)} ${stHex}`
+      });
+    }
+    return out;
+  }
+  window.parseDtcStdA = parseDtcStdA;
+
   // PyRen 174 mod_ecu_parameter.py signed integer conversion (SNUM8/16/32)
   function decodeSignedHex(hexVal, type) {
     const clean = String(hexVal || '00').replace(/[^0-9A-Fa-f]/g, '') || '00';
