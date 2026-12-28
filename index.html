@@ -1800,6 +1800,41 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     };
   }
 
+  // PyRen 174 mod_ecu_parameter.py signed integer conversion (SNUM8/16/32)
+  function decodeSignedHex(hexVal, type) {
+    const clean = String(hexVal || '00').replace(/[^0-9A-Fa-f]/g, '') || '00';
+    const v = BigInt('0x' + clean);
+    const t = String(type || '').toUpperCase();
+    if (t === 'SNUM8' && v > 0x7Fn) return Number(v - 0x100n);
+    if (t === 'SNUM16' && v > 0x7FFFn) return Number(v - 0x10000n);
+    if (t === 'SNUM32' && v > 0x7FFFFFFFn) return Number(v - 0x100000000n);
+    return Number(v);
+  }
+  window.decodeSignedHex = decodeSignedHex;
+
+  // DDT4ALL-style CAN speed auto-detector (250k <-> 500k) with per-TX cache
+  window._canSpeedCache = window._canSpeedCache || {};
+  async function detectCanSpeed(txHex, rxHex) {
+    const tx = String(txHex || '7E0').toUpperCase().replace(/[^0-9A-F]/g, '');
+    const rx = String(rxHex || '7E8').toUpperCase().replace(/[^0-9A-F]/g, '');
+    if (window._canSpeedCache[tx]) {
+      const cached = window._canSpeedCache[tx];
+      await initCanBlock(tx, rx, cached);
+      return cached;
+    }
+    for (const baud of [250, 500]) {
+      await initCanBlock(tx, rx, baud);
+      const rsp = String(await sendCmd('0210C0', 700) || '').toUpperCase().replace(/\s+/g, '');
+      if (rsp.includes('50C0') || rsp.includes('7F10')) {
+        window._canSpeedCache[tx] = baud;
+        return baud;
+      }
+    }
+    await initCanBlock(tx, rx, 500);
+    return 500;
+  }
+  window.detectCanSpeed = detectCanSpeed;
+
   // DDT4ALL-style CAN (11-bit & 29-bit) init with Flow Control, AT CP split, and 500k/250k support
   async function initCanBlock(txHex, rxHex, baud = 500) {
     const tx = String(txHex || '7E0').toUpperCase().replace(/[^0-9A-F]/g, '');
