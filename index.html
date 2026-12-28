@@ -1518,8 +1518,8 @@ const FAM_ADDR = {
     }
 
     const targets = [...uniqueTargets.values()].sort((a, b) => {
-      if (a.addr === '7A' && b.addr !== '7A') return -1;
-      if (b.addr === '7A' && a.addr !== '7A') return 1;
+      if (a.addr === '7A' && b.addr !== '7A') return 1;
+      if (b.addr === '7A' && a.addr !== '7A') return -1;
       return 0;
     });
     let answered = 0, totalErrs = 0;
