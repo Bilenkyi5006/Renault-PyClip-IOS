@@ -1823,6 +1823,29 @@ false&&$('btnBackScan').addEventListener('click', async () => {
   }
   window.parseDtcStdA = parseDtcStdA;
 
+  // PyRen 174 mod_ecu_default.py get_default_std_b() UDS DTC frame splitter (59 02 FF <DTC2> <TYPE> <STATUS>)
+  function parseDtcStdB(respHex) {
+    const clean = String(respHex || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+    if (clean.length < 14 || !clean.startsWith('59')) return [];
+    const body = clean.slice(6); // strip 3-byte header e.g. 5902FF
+    const out = [];
+    for (let i = 0; (i + 8) <= body.length; i += 8) {
+      const dtc = body.slice(i, i + 4);
+      const dtcType = body.slice(i + 4, i + 6);
+      const statusHex = body.slice(i + 6, i + 8);
+      const status = parseInt(statusHex, 16);
+      out.push({
+        dtc,
+        dtcType,
+        status,
+        statusHex,
+        synth: `59 02 FF ${dtc.slice(0,2)} ${dtc.slice(2,4)} ${dtcType} ${statusHex}`
+      });
+    }
+    return out;
+  }
+  window.parseDtcStdB = parseDtcStdB;
+
   // PyRen 174 mod_ecu_parameter.py signed integer conversion (SNUM8/16/32)
   function decodeSignedHex(hexVal, type) {
     const clean = String(hexVal || '00').replace(/[^0-9A-Fa-f]/g, '') || '00';
