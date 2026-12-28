@@ -2575,10 +2575,18 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       return v;
     }
     if (m.bits === 24 && idx + 2 < bytes.length) {
-      return ((bytes[idx] << 16) | (bytes[idx+1] << 8) | bytes[idx+2]);
+      let v = m.le
+        ? (bytes[idx] | (bytes[idx+1] << 8) | (bytes[idx+2] << 16))
+        : ((bytes[idx] << 16) | (bytes[idx+1] << 8) | bytes[idx+2]);
+      if (m.type && m.type.startsWith('SNUM') && v > 0x7FFFFF) v -= 0x1000000;
+      return v;
     }
     if (m.bits === 32 && idx + 3 < bytes.length) {
-      return (((bytes[idx] << 24) | (bytes[idx+1] << 16) | (bytes[idx+2] << 8) | bytes[idx+3]) >>> 0);
+      let v = m.le
+        ? ((bytes[idx] | (bytes[idx+1] << 8) | (bytes[idx+2] << 16) | (bytes[idx+3] << 24)) >>> 0)
+        : (((bytes[idx] << 24) | (bytes[idx+1] << 16) | (bytes[idx+2] << 8) | bytes[idx+3]) >>> 0);
+      if (m.type && m.type.startsWith('SNUM') && v > 0x7FFFFFFF) v -= 0x100000000;
+      return v;
     }
     return bytes[idx];
   }
