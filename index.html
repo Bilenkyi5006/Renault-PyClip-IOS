@@ -412,7 +412,20 @@
       background: rgba(15, 23, 42, 0.7); border: 1px solid var(--border); color: var(--text);
     }
     .mod-btn.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  </style>
+  
+/* --- MODERN DARK COCKPIT UI v2 (CSS-ONLY) --- */
+:root{--ui-bg:#0a0f18;--ui-card:rgba(19,27,42,0.82);--ui-border:rgba(148,163,184,0.16);--ui-accent:#3b82f6;}
+body{background:radial-gradient(circle at 50% 0%,#162238 0%,#0a0f18 55%,#070b12 100%) fixed!important;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;-webkit-overflow-scrolling:touch;letter-spacing:0.1px;}
+button,.srs-mbtn,select,input{border-radius:12px!important;transition:transform .08s ease,filter .15s ease,border-color .15s ease;}
+button,.srs-mbtn{min-height:42px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.25);}
+button:active,.srs-mbtn:active{transform:scale(0.97);filter:brightness(1.14);}
+select,input{min-height:40px;background-color:rgba(12,18,30,0.9)!important;border:1px solid var(--ui-border)!important;padding-left:10px;padding-right:10px;}
+select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;box-shadow:0 0 0 2px rgba(59,130,246,0.25);}
+#srs-logger-box{background:var(--ui-card)!important;border:1px solid rgba(245,158,11,0.38)!important;border-radius:16px!important;padding:12px!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(0,0,0,0.42);}
+.srs-mbtn{min-height:44px!important;font-size:14px!important;background:rgba(30,41,59,0.9)!important;border:1px solid var(--ui-border)!important;}
+#srs-logger-status{font-size:12.5px!important;line-height:1.4;opacity:.92;}
+@media(max-width:480px){body{font-size:14.5px;}}
+</style>
 </head>
 <body>
   <header>
