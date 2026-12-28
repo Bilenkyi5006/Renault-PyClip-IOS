@@ -1825,6 +1825,32 @@ false&&$('btnBackScan').addEventListener('click', async () => {
   }
   window.initIsoBlock = initIsoBlock;
 
+  // PyRen 174 mod_ecu_mnemonic.py exact bitfield + littleEndian extractor
+  function extractMnemonic(bytesArr, m) {
+    if (!Array.isArray(bytesArr) || !m) return '00';
+    const sb = (parseInt(m.startByte || '1', 10) || 1) - 1;
+    const bits = parseInt(m.bitsLength || '8', 10) || 8;
+    const sbit = parseInt(m.startBit || '0', 10) || 0;
+    const nBytes = Math.floor((bits + sbit - 1) / 8) + 1;
+    if (sb < 0 || sb + nBytes > bytesArr.length) return '00';
+    let hexChunk = '';
+    for (let i = 0; i < nBytes; i++) {
+      hexChunk += (bytesArr[sb + i] & 0xFF).toString(16).toUpperCase().padStart(2, '0');
+    }
+    const rshift = BigInt(((nBytes + 1) * 8 - (bits + sbit)) % 8);
+    const mask = (1n << BigInt(bits)) - 1n;
+    let val = (BigInt('0x' + (hexChunk || '00')) >> rshift) & mask;
+    let out = val.toString(16).toUpperCase();
+    if (out.length % 2) out = '0' + out;
+    if (String(m.littleEndian) === '1' && out.length >= 4) {
+      let rev = '';
+      for (let i = 0; i < out.length; i += 2) rev = out.slice(i, i + 2) + rev;
+      out = rev;
+    }
+    return out;
+  }
+  window.extractMnemonic = extractMnemonic;
+
   function asciiToHex(str) {
     let out = '';
     for (let i = 0; i < str.length; i++) {
