@@ -1793,6 +1793,31 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     };
   }
 
+  // DDT4ALL-style K-Line (ISO 14230) init with StopCommunication(82), ATWM wakeup and SI->FI fallback
+  async function initIsoBlock(addrHex, useWakeup = true) {
+    const a = String(addrHex || '7A').toUpperCase().replace(/^0X/, '').padStart(2, '0');
+    try { await sendCmd('82', 400); } catch (_) {}
+    await sendCmd(`ATSH81${a}F1`, 400);
+    if (useWakeup) {
+      await sendCmd('ATSW96', 350);
+      await sendCmd(`ATWM81${a}F13E`, 350);
+    }
+    await sendCmd('ATIB10', 350);
+    await sendCmd('ATSTFF', 350);
+    await sendCmd('ATAT0', 350);
+    await sendCmd('ATSP5', 600);
+    let r = await sendCmd('ATFI', 1500);
+    if (r && /ERROR|UNABLE|FB/i.test(String(r))) {
+      await sendCmd('ATSP4', 500);
+      await sendCmd(`ATIIA${a}`, 350);
+      await sendCmd('ATSI', 2000);
+      await sendCmd('ATSP5', 500);
+      r = await sendCmd('ATFI', 1500);
+    }
+    return r;
+  }
+  window.initIsoBlock = initIsoBlock;
+
   function asciiToHex(str) {
     let out = '';
     for (let i = 0; i < str.length; i++) {
