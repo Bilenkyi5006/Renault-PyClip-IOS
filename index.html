@@ -3939,7 +3939,8 @@ async function runPostDf060CrossScan() {
       const mux = typeof decodeSrsMux2182 === 'function' ? decodeSrsMux2182(r2182) : null;
       report.push('=== SRS 10166 MUX COUNTERS (2182) ===');
       if (mux) {
-        report.push(`M_BusOFF: ${mux.mBusOff} | M_Mute: ${mux.mMute} | INJ_absent: ${mux.injAbsent} | ABS_absent: ${mux.absAbsent} | AIRBAG_absent: ${mux.airbagAbsent}`);
+        report.push(`M_BusOFF: ${mux.mBusOff} (stat=${mux.busOffStat}, max=${mux.busOffMax}) | M_Mute: ${mux.mMute} (stat=${mux.muteStat})`);
+        report.push(`Absent -> INJ: ${mux.injAbsent} | ABS: ${mux.absAbsent} | TDB: ${mux.tdbAbsent} | UCH: ${mux.uchAbsent} | AIRBAG: ${mux.airbagAbsent} | VERROU: ${mux.verrouAbsent} | SWA: ${mux.swaAbsent} | CLIM: ${mux.climAbsent}`);
       } else {
         report.push('RAW 2182: ' + String(r2182 || 'NO DATA').replace(/[\r\n]+/g, ' ').trim());
       }
