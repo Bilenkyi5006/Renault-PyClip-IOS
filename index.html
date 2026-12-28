@@ -1550,7 +1550,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) { if(typeof window._homePollBusy!=="undefined"){while(window._homePollBusy)await new Promise(r=>setTimeout(r,100));} await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, t.addr==="7A"?2500:1000)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${t.addr}${tool}`, 800); if (!['7A','0E','07'].includes(t.addr)) { if(!currentEcu||!["7A","0E","07"].includes(currentEcu.addr))await sendCmd("ATFI", 2800); } }
+        if (t.addr) { if(typeof window._homePollBusy!=="undefined"){while(window._homePollBusy)await new Promise(r=>setTimeout(r,100));} await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, t.addr==="7A"?2500:1000)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${t.addr}${tool}`, 800); if (!['7A','0E','07'].includes(t.addr)) { await sendCmd("ATFI", 2800); } }
       }
 
       // Exact PyClip init logic from user logs:
@@ -1562,7 +1562,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       if (needs10C0) {
         let sessResp = await sendCmd('10C0', 2200); if (!sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp)) { await new Promise(r => setTimeout(r, 400)); sessResp = await sendCmd('10C0', 2400); }
         const bs = hexToBytes(sessResp);
-        if (bs.length >= 1 && bs[0] === 0x50) { ok = true; }
+        if ((bs.length >= 1 && bs[0] === 0x50) || /(?:^|\s)50(?:\s|$)/.test(sessResp)) { ok = true; }
         else if (!sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp)) { noReply = true; }
       } else {
         let idResp = await sendCmd('2180', 2200); if (!idResp || /NO DATA|ERROR|STOPPED/i.test(idResp)) { await new Promise(r => setTimeout(r, 400)); idResp = await sendCmd('2180', 2400); }
@@ -2863,7 +2863,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       await rxChar.startNotifications();
       if (window._rxHandler) rxChar.addEventListener('characteristicvaluechanged', window._rxHandler);
       isDemo = false; setConnUI('ble');
-      log('BLE перепідключено', 'sys');
+      log('BLE перепідключено', 'sys'); homeSessReady=false; if(window.setKlineBusy)window.setKlineBusy(true,"⏳ Ініціалізую ELM..."); try{for(const c of ["ATZ","ATE0","ATL0","ATS0","ATH0","ATSP5"])await sendCmd(c,c==="ATZ"?1800:700);}catch(e){} if(window.setKlineBusy)window.setKlineBusy(false,"● K-Line: вільна");
     } catch (e) {
       log('Помилка перепідключення BLE: ' + e.message, 'sys');
     }
