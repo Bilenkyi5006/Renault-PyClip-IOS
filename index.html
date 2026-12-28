@@ -1724,6 +1724,24 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     }
   };
 
+  let CAN_MAP = null;
+  async function loadCanMap() {
+    if (CAN_MAP) return CAN_MAP;
+    try {
+      const r = await fetch('db/can_map.json');
+      if (r.ok) CAN_MAP = await r.json();
+    } catch (_) {}
+    return CAN_MAP;
+  }
+  window.getCanIds = (projCode, funcAddr) => {
+    if (!CAN_MAP) return null;
+    const p = CAN_MAP[(projCode || '').toUpperCase()];
+    if (!p || !p.ids) return null;
+    const addr = String(funcAddr || '').toUpperCase().replace(/^0X/, '').padStart(2, '0');
+    return p.ids[addr] || null; // [tx, rx]
+  };
+  loadCanMap();
+
   const NRC_MAP = {
     '10': 'General Reject (???????? ???????)',
     '11': 'Service Not Supported (?????? ?? ?????????????)',
