@@ -425,6 +425,9 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
 .srs-mbtn{min-height:44px!important;font-size:14px!important;background:rgba(30,41,59,0.9)!important;border:1px solid var(--ui-border)!important;}
 #srs-logger-status{font-size:12.5px!important;line-height:1.4;opacity:.92;}
 @media(max-width:480px){body{font-size:14.5px;}}
+
+/* --- FIX MENU TILES DARK --- */
+.menu-grid button, .ecu-menu button, button.menu-card, button.tile { background: rgba(25,35,52,0.92)!important; color:#e2e8f0!important; border:1px solid rgba(148,163,184,0.22)!important; }
 </style>
 </head>
 <body>
@@ -928,8 +931,8 @@ select:focus,input:focus{outline:none;border-color:var(--ui-accent)!important;bo
   ];
 
   const FAM_NAMES = {
-    '1': 'Двигун', '2': 'ABS / ESP', '3': 'Панель приладів', '4': 'Airbag / SRS',
-    '5': 'АКПП', '8': 'Клімат', '9': 'ЦЕКБС (UCH)', '12': 'ЕУР',
+    '1': 'Двигун', '2': 'ABS / ESP', '3': 'Панель приладів', '4': 'ЦЕКБС (UCH)',
+    '5': 'Airbag / SRS', '8': 'Клімат', '9': 'АКПП', '12': 'ГБО (GPL)',
     '52': 'Парктронік', '55': 'Тиск в шинах', '56': 'Мультимедіа / ін.'
   };
   const CAN_MAP = {
