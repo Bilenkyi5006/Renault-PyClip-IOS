@@ -1113,7 +1113,7 @@ const FAM_ADDR = {
         await sendCmd(`ATSH${target.padStart(3,'0')}`, 900);
       }
     } else {
-      if (target) { if (typeof stopAuto === "function") stopAuto(); await sendCmd("ATPC", 600); await new Promise(r => setTimeout(r, 900)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${target}${tool}`, 700); if (!["7A","0E","07","51"].includes(target)) { await sendCmd("ATFI", 1500); } }
+      if (target) { if (typeof stopAuto === "function") stopAuto(); if (typeof window._homePollBusy !== "undefined") { while (window._homePollBusy) await new Promise(r => setTimeout(r, 100)); } await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, target === "7A" ? 2500 : 1000)); await sendCmd("ATSP5", 600); await sendCmd(`ATSH81${target}${tool}`, 800); if (!["7A","0E","07","51"].includes(target)) { await sendCmd("ATFI", 1500); } }
     }
     const noSessAddrs = ['01', '26', '2C', '29'];
     if (p.startSess && !noSessAddrs.includes(target)) {
