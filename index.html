@@ -3535,26 +3535,31 @@ async function runPostDf060CrossScan() {
     speakAlert("Сканую інші блоки");
 
     for (const t of targets) {
-      if (stEl) stEl.textContent = "Опитую: " + t.name;
+      if (stEl) stEl.textContent = "\u041e\u043f\u0438\u0442\u0443\u044e: " + t.name;
       try {
-        await sendCmd("ATSP5", 700);
-        await sendCmd(t.hdr, 600);
-        if (t.sess) await sendCmd(t.sess, 1200);
-        const r = await sendCmd(t.cmd, 1500);
-        const clean = String(r || "").replace(/[\r\n>]/g, " ").trim() || "NO DATA";
+        const tgt = (t.hdr.slice(6, 8) || "").toUpperCase();
+        await sendCmd("ATPC", 700);
+        await new Promise(r => setTimeout(r, tgt === "7A" ? 2000 : 800));
+        await sendCmd("ATSP5", 600);
+        await sendCmd(t.hdr, 700);
+        if (!["7A", "0E", "07", "51"].includes(tgt)) await sendCmd("ATFI", 1500);
+        if (t.sess) await sendCmd(t.sess, 1500);
+        let r = await sendCmd(t.cmd, 1500);
+        let clean = String(r || "").replace(/[\r\n>]/g, " ").trim() || "NO DATA";
+        if (/7F\s*17\s*1[12]/i.test(clean)) {
+          r = await sendCmd("1800FF00", 1500);
+          clean = String(r || "").replace(/[\r\n>]/g, " ").trim() || "NO DATA";
+        }
         const b = hexToBytes(r);
         let summary = clean;
-        if (b.length >= 2 && b[0] === 0x57) {
-          summary = `Помилок: ${b[1]} | RAW: ${clean}`;
+        if (b.length >= 2 && (b[0] === 0x57 || b[0] === 0x58)) {
+          summary = `\u041f\u043e\u043c\u0438\u043b\u043e\u043a: ${b[1]} | RAW: ${clean}`;
         }
         report.push(`[${t.name}] ${summary}`);
       } catch (e) {
         report.push(`[${t.name}] ERR: ${e.message || e}`);
       }
     }
-
-    // Повертаємося назад на SRS 10166 (0x2C)
-    try { await sendCmd("ATSH812CF1", 600); } catch (e) {}
 
     downloadTextFile(`srs_df060_snapshot_${stamp}.txt`, report.join("\n"), "text/plain;charset=utf-8;");
     if (stEl) stEl.textContent = "Готово! CSV і знімок 9 блоків збережено.";
