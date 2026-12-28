@@ -1133,7 +1133,7 @@ const FAM_ADDR = {
     $('kaDot').classList.add('on');
     const kaPeriod = Math.max(1000, parseInt(p.keepAlivePeriod || p.period || 2500, 10) || 2500);
     kaTimer = setInterval(() => {
-      if (!scanning && !autoTimer && currentEcu && (isDemo || txChar)) {
+      if (!scanning && !autoTimer && !homeBusy && !window.klineBusy && currentEcu && (isDemo || txChar)) {
         sendCmd(ka, 800);
       }
     }, kaPeriod);
@@ -1345,7 +1345,8 @@ const FAM_ADDR = {
         }
         await sendCmd('ATSH817AF1', 800);
         const s = await sendCmd('10C0', 1800);
-        if (s && (/50|BUS INIT:\s*OK/i.test(s) || isDemo)) {
+        const cleanHomeSess = (s || '').replace(/BUS INIT:\s*OK/gi, '').trim();
+        if (cleanHomeSess && (/(?:^|\s)50(?:\s|$)/.test(cleanHomeSess) || isDemo)) {
           homeSessReady = true;
         }
       }
@@ -1381,7 +1382,7 @@ const FAM_ADDR = {
     }
     homeBusy = false;
     // Wait AFTER previous commands finish (prevents overlapping BLE requests)
-    if (connMode !== 'off') homeTimer = setTimeout(homePollLoop, 1000);
+    if (connMode !== 'off' && !window.homePollPaused) homeTimer = setTimeout(homePollLoop, 1000);
   }
 
   function startHomePoll() {
@@ -3352,7 +3353,7 @@ TX: ${full}`)) return;
   XENON: { name: "Коректор фар (0x07)", file: "Coslad_M2S.xml", proto: "ATSP5", hdr: "ATSH8107F1", sess: "" },
   SSPP_BPF: { name: "SSPP / TPMS (0x55)", file: "SSPP_BPF_V2.1.xml", proto: "ATSP5", hdr: "ATSH8155F1", sess: "" },
   SSPP_UCE: { name: "SSPP через UCH (0x26)", file: "UCE_SSPP.xml", proto: "ATSP5", hdr: "ATSH8126F1", sess: "" },
-  PARK: { name: "Парктронік (0x0E)", file: "Aide_Au_Parking___iDVU___X83___X61___X62__v11.xml", proto: "ATSP5", hdr: "ATSH810EF1", sess: "" }
+  PARK: { name: "Парктронік (0x0E)", file: "Aide_Au_Parking___iDVU___X83___X61___X62__v11.xml", proto: "ATSP5", hdr: "ATSH810EF1", sess: "10C0" }
 };
 
   $('btnDdtExpert').addEventListener('click', () => {
