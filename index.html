@@ -432,7 +432,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:6px;">
       <button id="btnVoiceToggle" class="ok" style="padding:4px 8px;font-size:11px;border-radius:999px;" title="Голосові підказки">🔊</button>
-      <button id="btnLang" style="padding:4px 8px;font-size:11px;border-radius:999px;">UK</button>
+      <button id="btnLang" style="padding:4px 8px;font-size:11px;border-radius:999px;">RU</button>
       <button id="btnBleReconnect" class="hidden" style="padding:4px 8px;font-size:11px;border-radius:999px;" title="Перепідключити BLE">↻ BLE</button>
       <div id="statusBadge" class="badge">Не підключено</div>
     </div>
@@ -522,15 +522,7 @@
       </div>
     </div>
 
-    <div id="srs-logger-box" class="card" style="padding:10px;margin-bottom:8px;border-color:rgba(245,158,11,.35);">
-  <div style="font-weight:700;font-size:12px;margin-bottom:6px;color:var(--accent);">Логгер SRS 10166 (DF060 / 9050) + Авто-скан 9 блоків</div>
-  <div class="grid3" style="margin-bottom:6px;">
-    <button id="btn-srs-log-toggle" class="primary" style="padding:7px 6px;font-size:11px;" onclick="toggleSrsLogger()">Старт лог</button>
-    <button id="btn-srs-marker" style="padding:7px 6px;font-size:11px;" onclick="addSrsMarker()" disabled>Маркер</button>
-    <button id="btn-srs-export" class="ok" style="padding:7px 6px;font-size:11px;" onclick="exportSrsCsv()" disabled>CSV</button>
-  </div>
-  <div id="srs-logger-status" class="sub">Готовий. Кільцевий буфер 30с ДО → після DF060 ще 30с → CSV → скан 9 блоків.</div>
-</div>
+    <div id="srs-logger-box" class="card" style="display:none;padding:10px;margin-bottom:8px;border-color:rgba(245,158,11,.35);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;"><div style="font-weight:700;font-size:12px;color:var(--accent);">Логгер SRS 10166 (DF060 / 90xx)</div><div style="display:flex;gap:4px;"><select id="srs-buf-sec" style="padding:3px 4px;font-size:11px;"><option value="30" selected>Буфер 30с</option><option value="60">Буфер 60с</option><option value="120">Буфер 120с</option></select><select id="srs-trig-mode" style="padding:3px 4px;font-size:11px;"><option value="9050" selected>Лише DF060</option><option value="any90">Будь-яка 90xx</option></select></div></div><div class="grid3" style="margin-bottom:6px;"><button id="btn-srs-log-toggle" class="primary" style="padding:7px 6px;font-size:11px;" onclick="toggleSrsLogger()">Старт лог</button><button id="btn-srs-export" class="ok" style="padding:7px 6px;font-size:11px;" onclick="exportSrsCsv()" disabled>CSV</button><button id="btn-srs-restore" style="padding:7px 6px;font-size:11px;" onclick="restoreLastSrsCsv()">Останній</button></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px;"><button class="srs-mbtn" style="padding:6px 2px;font-size:11px;" onclick="addSrsMarker('BUMP')" disabled>Яма</button><button class="srs-mbtn" style="padding:6px 2px;font-size:11px;" onclick="addSrsMarker('ACCEL')" disabled>Розгін</button><button class="srs-mbtn" style="padding:6px 2px;font-size:11px;" onclick="addSrsMarker('STEER')" disabled>Кермо</button><button class="srs-mbtn" style="padding:6px 2px;font-size:11px;" onclick="addSrsMarker('SEAT')" disabled>Сидіння</button></div><div id="srs-logger-status" class="sub">Готовий. Авто-сейв у localStorage увімкнено.</div></div>
 <div id="ecuMiniBar" class="card" style="padding:6px 10px;margin-bottom:8px;display:flex;justify-content:space-around;font-family:ui-monospace,monospace;font-size:11px;font-weight:700;"><span>АКБ: <span id="em-volt" style="color:var(--ok);">—</span></span><span>ОЖ: <span id="em-ect" style="color:var(--accent);">—</span></span><span>RPM: <span id="em-rpm" style="color:#60a5fa;">—</span></span></div><div id="ecuMenuGrid" class="ecu-menu-list">
       <button class="ecu-menu-btn" onclick="openEcuSub('df')"><span class="ecu-menu-code">DE</span><span>Помилки блоку (Device errors)</span></button>
       <button class="ecu-menu-btn" onclick="openEcuSub('id')"><span class="ecu-menu-code">ID</span><span>Ідентифікація (Identifications)</span></button>
@@ -996,7 +988,7 @@
   let selectedDtcIdx = null, dtcCtxData = null;
   let cmdResults = {};
   let activeScreenIdx = 0;
-  let txChar = null, rxChar = null, isDemo = false, connMode = 'off', curLang = 'uk', ruDict = null;
+  let txChar = null, rxChar = null, isDemo = false, connMode = 'off', curLang = 'ru', ruDict = null;
   let bitbitMap = null;
   let dfMap = null;
   let rxBuffer = '', pendingResolve = null;
@@ -1139,7 +1131,7 @@
   async function loadVehicles() {
     try {
       fetch('./db/bitbit_full.json').then(r => r.ok ? r.json() : null).then(j => { if (j) bitbitMap = j; }).catch(() => {});
-      fetch('./db/df_map.json').then(r => r.ok ? r.json() : null).then(j => { if (j) dfMap = j; }).catch(() => {});
+      fetch('./db/df_map.json').then(r => r.ok ? r.json() : null).then(j => { if (j) dfMap = j; }).catch(() => {});fetch('./db/ru.json').then(r => r.ok ? r.json() : null).then(j => { if (j) { ruDict = j; if (currentEcu) renderEcu(); } }).catch(() => {});
       const res = await fetch('./db/vehicles.json');
       if (!res.ok) throw new Error('HTTP ' + res.status);
       vehicles = await res.json();
@@ -1538,7 +1530,7 @@
         }
       } else {
         const tool = ((e.proto && e.proto.toolAddr) || 'F1').toUpperCase();
-        if (t.addr) { await sendCmd("ATPC", 600); await new Promise(r => setTimeout(r, 250)); await sendCmd(`ATSH81${t.addr}${tool}`, 700); await sendCmd("ATFI", 1500); }
+        if (t.addr) { await sendCmd("ATPC", 800); await new Promise(r => setTimeout(r, 600)); await sendCmd(`ATSH81${t.addr}${tool}`, 800); const _fi = await sendCmd("ATFI", 2800); if (/ERROR|UNABLE|NO DATA|STOPPED/i.test(_fi)) { await new Promise(r => setTimeout(r, 500)); await sendCmd("ATFI", 2800); } }
       }
 
       // Exact PyClip init logic from user logs:
@@ -1548,12 +1540,12 @@
       let ok = false, dtcCount = 0, noReply = false;
 
       if (needs10C0) {
-        const sessResp = await sendCmd('10C0', 1600);
+        let sessResp = await sendCmd('10C0', 2200); if (!sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp)) { await new Promise(r => setTimeout(r, 400)); sessResp = await sendCmd('10C0', 2400); }
         const bs = hexToBytes(sessResp);
         if (bs.length >= 1 && bs[0] === 0x50) { ok = true; }
         else if (!sessResp || /NO DATA|ERROR|STOPPED/i.test(sessResp)) { noReply = true; }
       } else {
-        const idResp = await sendCmd('2180', 1600);
+        let idResp = await sendCmd('2180', 2200); if (!idResp || /NO DATA|ERROR|STOPPED/i.test(idResp)) { await new Promise(r => setTimeout(r, 400)); idResp = await sendCmd('2180', 2400); }
         const bi = hexToBytes(idResp);
         if (bi.length >= 2 && bi[0] === 0x61 && bi[1] === 0x80) { ok = true; }
         else if (!idResp || /NO DATA|ERROR|STOPPED/i.test(idResp)) { noReply = true; }
@@ -2031,7 +2023,7 @@
     if (dfMap && dfMap[id] && dfMap[id][key]) return dfMap[id][key];
     if (id === '10166' && DF_10166[key]) return DF_10166[key];
     if (id === '10177' && DF_10177[key] !== undefined) return 'DF' + String(DF_10177[key]).padStart(3,'0');
-    return 'DF' + key.slice(-3);
+    return 'DTC' + key;
   }
 
   // Reply: 52 00 xx FL FR RL RR angle volt travel flags 04 DTC_hi DTC_lo
@@ -3439,18 +3431,11 @@ TX: ${full}`)) return;
   });
 
     if($("btnDfLookup"))$("btnDfLookup").addEventListener("click",async()=>{const q=($("dfLookupInp").value||"").trim().toUpperCase();const out=$("dfLookupRes");if(!q){out.textContent="Введіть код (напр. DF060 або P2177).";return;}const hits=[];if(OBD_DTC_DICT[q])hits.push(`<b>OBD-II ${q}:</b> ${OBD_DTC_DICT[q]}`);if(DF_10177[q]!==undefined)hits.push(`<b>ABS (10177) ${q}:</b> DF${String(DF_10177[q]).padStart(3,"0")}`);if(DF_10166[q])hits.push(`<b>Airbag (10166) ${q}:</b> ${DF_10166[q]}`);if(!dfMap){try{const r=await fetch("./db/df_map.json");if(r.ok)dfMap=await r.json();}catch(e){}}if(dfMap){let c=0;for(const [eid,mp] of Object.entries(dfMap)){if(c>=8)break;for(const [hx,df] of Object.entries(mp)){if(hx===q||df===q){hits.push(`<b>ECU ${eid}:</b> ${df} (0x${hx})`);c++;break;}}}}try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("pyclip_note_")&&k.toUpperCase().includes(q)){hits.push(`<span style="color:var(--accent);"><b>Нотатка (${k.replace("pyclip_note_","")}):</b> ${localStorage.getItem(k)}</span>`);}}}catch(e){}out.innerHTML=hits.length?hits.join("<br>"):"Збігів не знайдено.";});
-    setInterval(()=>{if(!$("view-ecu")||$("view-ecu").classList.contains("hidden"))return;if($("em-volt"))$("em-volt").textContent=$("b-volt").textContent||"—";if($("em-ect"))$("em-ect").textContent=$("b-ect").textContent||"—";if($("em-rpm"))$("em-rpm").textContent=$("b-rpm").textContent||"—";},1000);
+    setInterval(()=>{if(!$("view-ecu")||$("view-ecu").classList.contains("hidden"))return;if($("em-volt"))$("em-volt").textContent=$("b-volt").textContent||"—";if($("em-ect"))$("em-ect").textContent=$("b-ect").textContent||"—";if($("em-rpm"))$("em-rpm").textContent=$("b-rpm").textContent||"—";const _sb=$("srs-logger-box");if(_sb){const _isSrs=currentEcu&&(String(currentEcu.id)==="10166"||String(currentEcu.addr||"").toUpperCase()==="2C"||/airbag|srs|acu3/i.test(String(currentEcu.name||"")));_sb.style.display=_isSrs?"":"none";}},1000);
     window.decodeGenericFreeze=(ecuId,raw)=>{const b=hexToBytes(raw);if(!b||b.length<4)return null;const id=String(ecuId);const rows=[];if(id==="10202"&&b.length>=7){rows.push(["RPM (орієнт.)",((b[3]<<8)|b[4])+" об/хв"]);rows.push(["ОЖ (орієнт.)",(b[5]-40)+" °C"]);rows.push(["АКБ (орієнт.)",(b[6]/10).toFixed(1)+" В"]);}else if(["10248","10165","10109"].includes(id)&&b.length>=5){rows.push(["АКБ (орієнт.)",(b[3]/10).toFixed(1)+" В"]);rows.push(["Швидкість (орієнт.)",b[4]+" км/год"]);}return rows.length?rows:null;};
   
-  // --- SRS 10166 (DF060 / 9050) AUTO-LOGGER (30s pre + 30s post) + 9-ECU CROSS-SCAN ---
-  let srsLogRunning = false, srsLogTimer = null, srsLogRows = [], srsPrevDf060 = false;
-  let srsPendingMarker = "", srsPostTriggerTimer = null, srsCountdownEnd = 0;
-
-  window.addSrsMarker = () => {
-    if (!srsLogRunning) return;
-    srsPendingMarker = "USER_MARKER";
-    speakAlert("Маркер");
-  };
+  // --- SRS 10166 AUTO-LOGGER v2 ---
+let srsLogRunning=false,srsLogTimer=null,srsLogRows=[],srsPrevFault="",srsPendingMarker="",srsPostTriggerTimer=null,srsCountdownEnd=0;const SRS_LS_KEY="pyclip_srs_last_csv_v2";function setSrsMarkerBtns(d){document.querySelectorAll(".srs-mbtn").forEach(b=>b.disabled=d);}function saveSrsBackup(){try{if(srsLogRows.length>1)localStorage.setItem(SRS_LS_KEY,srsLogRows.map(r=>r.join(",")).join("\n"));}catch(e){}}window.restoreLastSrsCsv=()=>{try{const csv=localStorage.getItem(SRS_LS_KEY);if(!csv){alert("Збереженого логу ще немає.");return;}const st=new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");downloadTextFile(`srs_recovered_${st}.csv`,csv,"text/csv;charset=utf-8;");}catch(e){alert("Помилка localStorage");}};window.addSrsMarker=(tag)=>{if(!srsLogRunning)return;srsPendingMarker=tag||"USER_MARKER";speakAlert(tag==="BUMP"?"Яма":tag==="ACCEL"?"Розгін":tag==="STEER"?"Кермо":tag==="SEAT"?"Сидіння":"Маркер");};
 
   function hasDf060In17Resp(b) {
     if (!b || b.length < 5 || b[0] !== 0x57) return { active: false, st: "" };
@@ -3473,7 +3458,8 @@ TX: ${full}`)) return;
     setTimeout(() => URL.revokeObjectURL(a.href), 2500);
   }
 
-  async function runPostDf060CrossScan() {
+  async function captureFullSrsDump(){const stEl=$("srs-logger-status");if(stEl)stEl.textContent="Знімаю повний лог SRS...";const stamp=new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");const lines=["=== FULL SRS 10166 DUMP ===",new Date().toLocaleString(),"CSV rows: "+Math.max(0,srsLogRows.length-1)];try{await sendCmd("ATSP5",700);await sendCmd("ATSH812CF1",600);}catch(e){}const extra=["17FF00","2180","2185","2101"];const ecuReqs=currentEcu?[...new Set([...(currentEcu.ident||[]),...(currentEcu.params||[]),...(currentEcu.states||[])].flatMap(x=>Object.values(x.mnemos||{}).map(m=>m.req)).filter(Boolean))]:[];const allReqs=[...new Set([...extra,...ecuReqs])];const cache={};for(const req of allReqs){try{const raw=await sendCmd(req,1400);const clean=String(raw||"").replace(/[\r\n>]/g," ").trim()||"NO DATA";lines.push("["+req+"] "+clean);const b=hexToBytes(raw);const rs=parseInt(req.slice(0,2),16);if(b.length>=2&&b[0]!==0x7F&&(isNaN(rs)||b[0]===(rs+0x40)))cache[req]=b;}catch(e){lines.push("["+req+"] ERR");}}if(currentEcu){const fmt=(it)=>{if(!it.formula||!it.mnemos)return null;const vars={};for(const [mn,meta] of Object.entries(it.mnemos)){const v=readMnemoVal(cache[meta.req],meta);if(v===null)return null;vars[mn]=v;}return evalFormula(it.formula,vars);};for(const it of (currentEcu.params||[])){const v=fmt(it);lines.push(it.code+" | "+it.name+" = "+(v!==null?v+(it.unit?" "+it.unit:""):"-"));}for(const it of (currentEcu.states||[])){const v=fmt(it);const k=v!==null?String(Math.round(v)):null;lines.push(it.code+" | "+it.name+" = "+(k!==null?(it.vals&&it.vals[k]?it.vals[k]:k):"-"));}}downloadTextFile(`srs_full_dump_${stamp}.txt`,lines.join("\n"),"text/plain;charset=utf-8;");}
+async function runPostDf060CrossScan() {
     const stEl = $("srs-logger-status");
     const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
     const targets = [
@@ -3532,120 +3518,24 @@ TX: ${full}`)) return;
     if (srsPostTriggerTimer) { clearTimeout(srsPostTriggerTimer); srsPostTriggerTimer = null; }
     srsCountdownEnd = 0;
 
-    const bt = $("btn-srs-log-toggle"), bm = $("btn-srs-marker"), be = $("btn-srs-export");
+    const bt = $("btn-srs-log-toggle"), be = $("btn-srs-export");
     bt.textContent = "Старт лог";
     bt.className = "primary";
-    bm.disabled = true;
+    if(typeof setSrsMarkerBtns==="function")setSrsMarkerBtns(true);
     be.disabled = srsLogRows.length <= 1;
 
     window.exportSrsCsv();
-    await runPostDf060CrossScan();
+    await captureFullSrsDump(); await runPostDf060CrossScan();
   }
 
-  async function pollSrsLoggerOnce() {
-    if (!srsLogRunning) return;
-    const ts = new Date().toISOString();
-    let volt = "", dtcRaw = "", df060 = false, stHex = "";
-    let ev = srsPendingMarker;
-    srsPendingMarker = "";
+  async function pollSrsLoggerOnce(){if(!srsLogRunning)return;const ts=new Date().toISOString(),bufMs=(Number(($("srs-buf-sec")||{}).value)||30)*1000,trigMode=($("srs-trig-mode")||{}).value||"9050";let volt="",dtcRaw="",faultCode="",stHex="",resHex="",voltWarn="";try{const vr=await sendCmd("ATRV",700),vm=String(vr||"").match(/(\d+\.\d+)/);if(vm){volt=vm[1];if(Number(volt)<11.8)voltWarn="LOW_V";}}catch(e){}try{dtcRaw=String(await sendCmd("17FF00",1300)||"").replace(/\s+/g,"").toUpperCase();const m=trigMode==="any90"?dtcRaw.match(/57[0-9A-F]{2}(90[0-9A-F]{2})([0-9A-F]{2})/):dtcRaw.match(/(9050)([0-9A-F]{2})/);if(m){faultCode=m[1];stHex=m[2];}}catch(e){}try{const rr=String(await sendCmd("2101",1000)||"").replace(/\s+/g,"").toUpperCase();if(rr.startsWith("6101"))resHex=rr.slice(4,24);}catch(e){}const ev=[srsPendingMarker,voltWarn].filter(Boolean).join("|");srsPendingMarker="";if(faultCode&&!srsPrevFault&&!srsPostTriggerTimer){speakAlert("Тригер "+faultCode);srsCountdownEnd=Date.now()+bufMs;srsPostTriggerTimer=setTimeout(()=>finishSrsLogAndScan(),bufMs);}srsPrevFault=faultCode;srsLogRows.push([ts,faultCode?"1":"0",faultCode,stHex,volt,ev,resHex,dtcRaw.slice(0,60)]);if(!srsPostTriggerTimer){const cut=Date.now()-bufMs;while(srsLogRows.length>2&&Date.parse(srsLogRows[1][0])<cut)srsLogRows.splice(1,1);}if(srsLogRows.length%4===0)saveSrsBackup();const stEl=$("srs-logger-status");if(stEl){const cd=srsCountdownEnd?` | Стоп через ${Math.max(0,Math.ceil((srsCountdownEnd-Date.now())/1000))}с`:"";stEl.textContent=`Запис: ${srsLogRows.length-1} | ${faultCode?faultCode+" ("+stHex+")":"OK"}${volt?" | "+volt+"V":""}${cd}`;}if(srsLogRunning)srsLogTimer=setTimeout(pollSrsLoggerOnce,250);}window.toggleSrsLogger=()=>{const bt=$("btn-srs-log-toggle"),be=$("btn-srs-export");if(!srsLogRunning){if(connMode==="off"){isDemo=true;setConnUI("demo");}stopAuto();stopKeepAlive();srsLogRunning=true;srsPrevFault="";srsPendingMarker="";srsCountdownEnd=0;if(srsPostTriggerTimer){clearTimeout(srsPostTriggerTimer);srsPostTriggerTimer=null;}srsLogRows=[["timestamp","fault_active","fault_code","status_hex","voltage_v","event","res_2101_hex","raw_17ff00"]];bt.textContent="Стоп лог";bt.className="danger";setSrsMarkerBtns(false);be.disabled=true;speakAlert("Логгер запущено");pollSrsLoggerOnce();}else{srsLogRunning=false;if(srsLogTimer){clearTimeout(srsLogTimer);srsLogTimer=null;}if(srsPostTriggerTimer){clearTimeout(srsPostTriggerTimer);srsPostTriggerTimer=null;}srsCountdownEnd=0;bt.textContent="Старт лог";bt.className="primary";setSrsMarkerBtns(true);be.disabled=srsLogRows.length<=1;saveSrsBackup();speakAlert("Логгер зупинено");const stEl=$("srs-logger-status");if(stEl)stEl.textContent=`Зупинено. Записів: ${Math.max(0,srsLogRows.length-1)} (збережено).`;}};window.exportSrsCsv=()=>{if(srsLogRows.length<=1)return;saveSrsBackup();const csv=srsLogRows.map(r=>r.join(",")).join("\n"),st=new Date().toISOString().slice(0,19).replace(/[:T]/g,"-");downloadTextFile(`srs_df060_log_${st}.csv`,csv,"text/csv;charset=utf-8;");};
 
-    try {
-      const r17 = await sendCmd("17FF00", 1300);
-      dtcRaw = String(r17 || "").replace(/[\r\n>]/g, " ").trim();
-      const b17 = hexToBytes(r17);
-      const hit = hasDf060In17Resp(b17);
-      df060 = hit.active;
-      stHex = hit.st;
-
-      const vRaw = await sendCmd("ATRV", 700);
-      const vm = String(vRaw || "").match(/(\d+\.\d+)/);
-      if (vm) volt = vm[1];
-
-      if (df060 && !srsPrevDf060) {
-        ev = ev ? ev + "|TRIGGER_DF060" : "TRIGGER_DF060";
-        if (!srsPostTriggerTimer) {
-          srsCountdownEnd = Date.now() + 30000;
-          lastSpokenAt = 0;
-          speakAlert("Помилка ДФ нуль шість нуль! Записую тридцять секунд");
-          srsPostTriggerTimer = setTimeout(() => { finishSrsLogAndScan(); }, 30000);
-        }
-      } else if (!df060 && srsPrevDf060) {
-        ev = ev ? ev + "|CLEAR_DF060" : "CLEAR_DF060";
-        lastSpokenAt = 0;
-        speakAlert("Помилка зникла");
-      }
-      srsPrevDf060 = df060;
-    } catch (e) {
-      ev = ev ? ev + "|ERR" : "ERR";
-      dtcRaw = String(e.message || e);
-    }
-
-    srsLogRows.push([
-      ts,
-      df060 ? "1" : "0",
-      stHex,
-      volt,
-      ev,
-      `"${dtcRaw.replace(/"/g, '""')}"`
-    ]);
-
-    // Кільцевий буфер: поки помилка не спрацювала, тримаємо в пам'яті тільки останні 30 секунд
-    if (!srsPostTriggerTimer) {
-      const cutoff = Date.now() - 30000;
-      while (srsLogRows.length > 2 && Date.parse(srsLogRows[1][0]) < cutoff) {
-        srsLogRows.splice(1, 1);
-      }
-    }
-
-    const stEl = $("srs-logger-status");
-    if (stEl) {
-      const cd = srsCountdownEnd ? ` | Стоп через ${Math.max(0, Math.ceil((srsCountdownEnd - Date.now()) / 1000))}с` : "";
-      stEl.textContent = `Запис: ${srsLogRows.length - 1} | DF060: ${df060 ? "АКТИВНА (" + stHex + ")" : "ні"}${volt ? " | " + volt + "V" : ""}${cd}`;
-    }
-    if (srsLogRunning) srsLogTimer = setTimeout(pollSrsLoggerOnce, 250);
-  }
-
-  window.toggleSrsLogger = () => {
-    const bt = $("btn-srs-log-toggle"), bm = $("btn-srs-marker"), be = $("btn-srs-export");
-    if (!srsLogRunning) {
-      if (connMode === "off") { isDemo = true; setConnUI("demo"); }
-      stopAuto(); stopKeepAlive();
-      srsLogRunning = true;
-      srsPrevDf060 = false;
-      srsPendingMarker = "";
-      srsCountdownEnd = 0;
-      if (srsPostTriggerTimer) { clearTimeout(srsPostTriggerTimer); srsPostTriggerTimer = null; }
-      srsLogRows = [["timestamp", "df060_active", "status_hex", "voltage_v", "event", "raw_17ff00"]];
-      bt.textContent = "Стоп лог";
-      bt.className = "danger";
-      bm.disabled = false;
-      be.disabled = true;
-      lastSpokenAt = 0;
-      speakAlert("Логгер запущено");
-      pollSrsLoggerOnce();
-    } else {
-      srsLogRunning = false;
-      if (srsLogTimer) { clearTimeout(srsLogTimer); srsLogTimer = null; }
-      if (srsPostTriggerTimer) { clearTimeout(srsPostTriggerTimer); srsPostTriggerTimer = null; }
-      srsCountdownEnd = 0;
-      bt.textContent = "Старт лог";
-      bt.className = "primary";
-      bm.disabled = true;
-      be.disabled = srsLogRows.length <= 1;
-      lastSpokenAt = 0;
-      speakAlert("Логгер зупинено");
-      const stEl = $("srs-logger-status");
-      if (stEl) stEl.textContent = `Зупинено. Записів: ${Math.max(0, srsLogRows.length - 1)}`;
-    }
-  };
-
-  window.exportSrsCsv = () => {
-    if (srsLogRows.length <= 1) return;
-    const csv = srsLogRows.map(r => r.join(",")).join("\n");
-    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-");
-    downloadTextFile(`srs_df060_log_${stamp}.csv`, csv, "text/csv;charset=utf-8;");
-  };
-
+  
+  // --- AUTO-SAVE & BLE RECONNECT ON SAFARI BACKGROUND ---
+  let _bleReconnecting=false;
+  async function tryAutoReconnectBle(){if(_bleReconnecting||isDemo||!lastBleDevice||!lastBleDevice.gatt||lastBleDevice.gatt.connected)return;_bleReconnecting=true;try{if(typeof log==="function")log("Авто-перепідключення BLE...","sys");const btn=$("btnBleReconnect");if(btn)btn.click();}catch(e){}setTimeout(()=>{_bleReconnecting=false;},2500);}
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(typeof saveSrsBackup==="function")saveSrsBackup();}else{if(connMode==="ble"&&lastBleDevice&&lastBleDevice.gatt&&!lastBleDevice.gatt.connected){tryAutoReconnectBle();}else if(connMode==="off"&&!isDemo&&lastBleDevice){tryAutoReconnectBle();}}});
+  window.addEventListener("pagehide",()=>{if(typeof saveSrsBackup==="function")saveSrsBackup();});
   loadVehicles();
 </script>
 </body>
