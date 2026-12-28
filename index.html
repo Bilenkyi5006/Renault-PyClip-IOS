@@ -1955,7 +1955,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
   window.selectScreen = i => { activeScreenIdx = i; renderEcu(); };
 
   window.execCmd = async (code, baseHex, pre) => {
-    const cObj = (currentEcu.commands || []).find(x => x.code === code);
+    const cObj = (currentEcu.commands || []).find(x => x.code === code || (x.codeMR && x.codeMR === code));
     const fullHex = buildCmdHex(baseHex, cObj && cObj.params, code);
     const up = (code || '').toUpperCase();
     let extraTip = '';
@@ -1969,7 +1969,9 @@ false&&$('btnBackScan').addEventListener('click', async () => {
       extraTip = '\n⚠️ Чеклист: переконайтеся, що ніщо не заважає роботі виконавчого механізму.';
     }
     if (!confirm(`Виконати ${code}?\nЗапит: ${fullHex}\nУмова: ${pre || 'немає'}${extraTip}`)) return;
+    if (typeof clearRspCache === 'function') clearRspCache();
     const raw = await sendCmd(fullHex, 2200);
+    if (typeof clearRspCache === 'function') clearRspCache();
     const clean = raw.replace(/\r/g, ' ').replace(/>/g, '').trim();
     const b = hexToBytes(raw);
     const reqSid = parseInt(fullHex.slice(0, 2), 16);
