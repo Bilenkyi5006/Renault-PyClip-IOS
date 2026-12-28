@@ -1813,6 +1813,8 @@ false&&$('btnBackScan').addEventListener('click', async () => {
         let hexChunk = '';
         if (rawVal.length === 17 && !/[IO]/i.test(rawVal) && /^[A-HJ-NPR-Z0-9]{17}$/i.test(rawVal)) {
           hexChunk = hexVinPlusCrc(rawVal) || '';
+        } else if (rawVal.toLowerCase().startsWith('ascii:')) {
+          hexChunk = asciiToHex(rawVal.slice(6).toUpperCase());
         } else if (rawVal.toLowerCase().startsWith('0x')) {
           hexChunk = rawVal.slice(2).replace(/[^0-9A-Fa-f]/g, '').toUpperCase();
         } else if (/^\d+$/.test(rawVal) && (pSize > 1 || parseInt(rawVal, 10) > 255)) {
