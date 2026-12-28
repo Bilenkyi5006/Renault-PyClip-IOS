@@ -1710,6 +1710,32 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     return hexVIN + sw.toString(16).toUpperCase().padStart(4, '0');
   }
 
+  const SCENARIO_MAP = {
+    '10202:VP020': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10166:VP010': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10177:VP001': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10248:VP004': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10165:VP001': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10113:VP001': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10170:VP001': { hex: '3B81', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10166:VP003': { hex: '3BD0', params: [] },
+    '10166:VP004': { hex: '3BE0', params: [] },
+    '10177:CF079': { hex: '3BD3', params: [{ rank: 1, type: 'n', pos: 3 }] },
+    '10177:VP003': { hex: '30FA01', params: [] },
+    '10177:VP026': { hex: '30FA02', params: [] },
+    '10177:VP025': { hex: '30FA04', params: [] },
+    '10248:VP005': { hex: '3BD8', params: [{ rank: 1, type: 'n', pos: 3 }] },
+  };
+  function resolveCmdScenario(ecuId, c) {
+    const key = `${ecuId}:${c.code}`;
+    const mapped = SCENARIO_MAP[key];
+    if (!mapped) return { hex: (c.reqs && c.reqs[0]) || '', params: c.params || [] };
+    return {
+      hex: (c.reqs && c.reqs[0]) || mapped.hex,
+      params: (Array.isArray(c.params) && c.params.length) ? c.params : mapped.params
+    };
+  }
+
   function buildCmdHex(baseHex, params, code) {
     let bytes = [];
     const clean = (baseHex || '').replace(/[^0-9A-Fa-f]/g, '');
@@ -1837,6 +1863,9 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     // CF (Changing configuration)
     const renderCmdCards = (arr, emptyMsg) => arr.length ? arr.map(c => {
       const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
+      const _sm = resolveCmdScenario(currentEcu ? currentEcu.id : '', c);
+      hex = hex || _sm.hex;
+      c = Object.assign({}, c, { params: _sm.params });
       const hasParams = Array.isArray(c.params) && c.params.length > 0;
       const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) => {
         const isVin = (hex || '').toUpperCase() === '3B81';
@@ -1921,6 +1950,9 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     const cmds = (currentEcu.commands || []).filter(c => !q || (c.code||'').toLowerCase().includes(q) || (c.name||'').toLowerCase().includes(q) || (c.reqs||[]).join(' ').toLowerCase().includes(q));
     $('sub-cmd').innerHTML = cmds.length ? cmds.map(c => {
       const hex = (c.reqs && c.reqs.length) ? c.reqs[0] : '';
+      const _sm = resolveCmdScenario(currentEcu ? currentEcu.id : '', c);
+      hex = hex || _sm.hex;
+      c = Object.assign({}, c, { params: _sm.params });
       const hasParams = Array.isArray(c.params) && c.params.length > 0;
       const pHtml = hasParams ? `<div class="cmd-params">` + c.params.map((p, idx) => {
         const isVin = (hex || '').toUpperCase() === '3B81';
