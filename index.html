@@ -1823,6 +1823,25 @@ false&&$('btnBackScan').addEventListener('click', async () => {
   }
   window.parseDtcStdA = parseDtcStdA;
 
+  // ACU3_MK2_X74___X73.xml Request "Diagnostic r?seau MUX" (2182) for SRS 10166 DF060
+  function decodeSrsMux2182(respHex) {
+    const clean = String(respHex || '').toUpperCase().replace(/[^0-9A-F]/g, '');
+    if (!clean.startsWith('6182') || clean.length < 22) return null;
+    const bytes = [];
+    for (let i = 0; i + 1 < clean.length; i += 2) {
+      bytes.push(parseInt(clean.slice(i, i + 2), 16));
+    }
+    return {
+      mBusOff: (bytes[4] >> 2) & 0x3F,
+      mMute: (bytes[5] >> 2) & 0x3F,
+      injAbsent: bytes[6],
+      absAbsent: bytes[7],
+      airbagAbsent: bytes[10],
+      raw: clean
+    };
+  }
+  window.decodeSrsMux2182 = decodeSrsMux2182;
+
   // PyRen 174 mod_ecu_default.py get_default_std_b() UDS DTC frame splitter (59 02 FF <DTC2> <TYPE> <STATUS>)
   function parseDtcStdB(respHex) {
     const clean = String(respHex || '').toUpperCase().replace(/[^0-9A-F]/g, '');
