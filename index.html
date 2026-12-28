@@ -1800,6 +1800,35 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     };
   }
 
+  // DDT4ALL-style CAN (11-bit & 29-bit) init with Flow Control, AT CP split, and 500k/250k support
+  async function initCanBlock(txHex, rxHex, baud = 500) {
+    const tx = String(txHex || '7E0').toUpperCase().replace(/[^0-9A-F]/g, '');
+    const rx = String(rxHex || '7E8').toUpperCase().replace(/[^0-9A-F]/g, '');
+    const isExt = rx.length === 8;
+    if (isExt) {
+      await sendCmd(`ATCP${tx.slice(0, 2)}`, 350);
+      await sendCmd(`ATSH${tx.slice(2)}`, 350);
+    } else {
+      await sendCmd(`ATSH${tx}`, 350);
+    }
+    await sendCmd(`ATFCSH${tx}`, 350);
+    await sendCmd('ATFCSD300000', 350);
+    await sendCmd('ATFCSM1', 350);
+    await sendCmd('ATSTFF', 350);
+    await sendCmd('ATAT0', 350);
+    // 500k: ATSP6 (11-bit) / ATSP7 (29-bit); 250k: ATSP8 (11-bit) / ATSP9 (29-bit)
+    const sp = baud === 250 ? (isExt ? 'ATSP9' : 'ATSP8') : (isExt ? 'ATSP7' : 'ATSP6');
+    await sendCmd(sp, 600);
+    // Re-apply after ATSP (clones reset CAF/S/AL on protocol switch)
+    await sendCmd('ATCAF0', 300);
+    await sendCmd('ATS0', 300);
+    await sendCmd('ATAL', 300);
+    await sendCmd('ATAT1', 300);
+    await sendCmd(`ATCRA${rx}`, 350);
+    return { tx, rx, isExt, sp };
+  }
+  window.initCanBlock = initCanBlock;
+
   // DDT4ALL-style K-Line (ISO 14230) init with StopCommunication(82), ATWM wakeup and SI->FI fallback
   async function initIsoBlock(addrHex, useWakeup = true) {
     const a = String(addrHex || '7A').toUpperCase().replace(/^0X/, '').padStart(2, '0');
