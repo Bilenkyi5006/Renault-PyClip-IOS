@@ -1042,6 +1042,25 @@ const FAM_ADDR = {
     return `NRC 0x${code}: ${NRC_CODES[code] || 'Невідома відмова блоку'}`;
   }
 
+  
+  let CF_OPTS = null;
+  fetch("db/cf_options.json").then(r=>r.ok?r.json():null).then(d=>{CF_OPTS=d;}).catch(()=>{});
+  function getCfOptions(hex){
+    if(!CF_OPTS||!hex) return null;
+    const h=hex.slice(0,4).toUpperCase();
+    const en=((currentEcu&&(currentEcu.name||currentEcu.id))||"").toUpperCase();
+    const keys=Object.keys(CF_OPTS);
+    const match=keys.find(k=>k.toUpperCase().includes("S2000")&&en.includes("S2000"))
+      ||keys.find(k=>k.toUpperCase().includes("ABS")&&en.includes("ABS"))
+      ||keys.find(k=>k.toUpperCase().includes("UCH")&&en.includes("UCH"))
+      ||keys.find(k=>k.toUpperCase().includes("CLIM")&&en.includes("CLIM"))
+      ||keys.find(k=>k.toUpperCase().includes("ACU3")&&(en.includes("AIRBAG")||en.includes("ACU")))
+      ||keys.find(k=>k.toUpperCase().includes("SSPP")&&en.includes("SSPP"))
+      ||keys.find(k=>k.toUpperCase().includes("PARKING")&&en.includes("PARK"))
+      ||keys.find(k=>k.toUpperCase().includes("TDB")&&(en.includes("TDB")||en.includes("TABLEAU")||en.includes("COMPTEUR")));
+    if(match&&CF_OPTS[match][h]&&CF_OPTS[match][h].length) return CF_OPTS[match][h];
+    return null;
+  }
   function updateCmdPreview(code, baseHex) {
     const cObj = (currentEcu && currentEcu.commands || []).find(x => x.code === code);
     const el = document.getElementById(`cmdprev_${code}`);
@@ -2136,7 +2155,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
         const ph = isVin ? 'VF1...' : (pSize > 1 ? '????. 1950 ??? 0x079E' : '00 ??? 0xFF');
         return `<div class="cmd-param-box">
           <label>${lbl}</label>
-          <input id="cmdp_${c.code}_${idx}" type="text" value="${isVin ? '' : '00'}" placeholder="${ph}" oninput="updateCmdPreview('${c.code}','${hex}')" />
+          ${(()=>{const _co=getCfOptions(hex);if(_co&&_co[idx]&&_co[idx].options&&_co[idx].options.length){return `<select id="cmdp_${c.code}_${idx}" onchange="updateCmdPreview('${c.code}','${hex}')" style="width:100%;padding:6px;font-size:12px;">`+_co[idx].options.map(o=>`<option value="${o.hex}">${o.hex} — ${o.label}</option>`).join("")+`</select>`;}return `<input id="cmdp_${c.code}_${idx}" type="text" value="${isVin ? '' : '00'}" placeholder="${ph}" oninput="updateCmdPreview('${c.code}','${hex}')" />`;})()}
         </div>`;
       }).join('') + `</div>` : '';
       const res = cmdResults[c.code];
@@ -2223,7 +2242,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
         const ph = isVin ? 'VF1...' : (pSize > 1 ? '????. 1950 ??? 0x079E' : '00 ??? 0xFF');
         return `<div class="cmd-param-box">
           <label>${lbl}</label>
-          <input id="cmdp_${c.code}_${idx}" type="text" value="${isVin ? '' : '00'}" placeholder="${ph}" oninput="updateCmdPreview('${c.code}','${hex}')" />
+          ${(()=>{const _co=getCfOptions(hex);if(_co&&_co[idx]&&_co[idx].options&&_co[idx].options.length){return `<select id="cmdp_${c.code}_${idx}" onchange="updateCmdPreview('${c.code}','${hex}')" style="width:100%;padding:6px;font-size:12px;">`+_co[idx].options.map(o=>`<option value="${o.hex}">${o.hex} — ${o.label}</option>`).join("")+`</select>`;}return `<input id="cmdp_${c.code}_${idx}" type="text" value="${isVin ? '' : '00'}" placeholder="${ph}" oninput="updateCmdPreview('${c.code}','${hex}')" />`;})()}
         </div>`;
       }).join('') + `</div>` : '';
       const res = cmdResults[c.code];
