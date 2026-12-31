@@ -1,0 +1,3056 @@
+{
+  "ABS_ESP_MK60_v18.xml": {
+    "3BD2": [
+      {
+        "name": "Calibrage ABS ESP",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "X74 - K4M"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "X74 - F4P"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "X74 - F4R ou F5R"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "X74 - F4Rt ou L7X PROSCS"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "X74 - F9Qt 652, 751 ou 752"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "X74 - F9Qt 650, 750 ou 754"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "X74 - G9Tt"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "X74 - L7X hors PROSCS"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "X73 - F4Rt"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "X73 - G9Tt"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "X73 - P9X"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "X73 - V4Y"
+          },
+          {
+            "hex": "0D",
+            "dec": "13",
+            "label": "X81 - F4R"
+          },
+          {
+            "hex": "0E",
+            "dec": "14",
+            "label": "X81 - F4Rt"
+          },
+          {
+            "hex": "0F",
+            "dec": "15",
+            "label": "X81 - F9Qt 750 ou 752"
+          },
+          {
+            "hex": "10",
+            "dec": "16",
+            "label": "X81 - G9Tt"
+          },
+          {
+            "hex": "11",
+            "dec": "17",
+            "label": "X81 - P9X"
+          },
+          {
+            "hex": "12",
+            "dec": "18",
+            "label": "X81 - V4Y"
+          },
+          {
+            "hex": "FF",
+            "dec": "255",
+            "label": "Absence de calib."
+          }
+        ]
+      }
+    ],
+    "3BB1": [
+      {
+        "name": "Présence ABS",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence ACC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence AIRBAG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence BVA",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence CLIM",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence FPA",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence GPL",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence INJ",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence SWA",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence SYP",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence TdB",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence UCC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence UCH",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence VERROU",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      },
+      {
+        "name": "Présence VIGNETTE",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "NON"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "OUI"
+          }
+        ]
+      }
+    ],
+    "3BD0": [
+      {
+        "name": "Choix du pneumatique",
+        "options": [
+          {
+            "hex": "40",
+            "dec": "64",
+            "label": "X74 - DG - hors 205 60 R16"
+          },
+          {
+            "hex": "4B",
+            "dec": "75",
+            "label": "X74 - DD - hors 205 60 R16"
+          },
+          {
+            "hex": "69",
+            "dec": "105",
+            "label": "205 60 R16"
+          },
+          {
+            "hex": "D8",
+            "dec": "216",
+            "label": "X73 - tout type"
+          },
+          {
+            "hex": "E2",
+            "dec": "226",
+            "label": "J81 - tout type"
+          },
+          {
+            "hex": "FF",
+            "dec": "255",
+            "label": "Développée non prog."
+          }
+        ]
+      }
+    ],
+    "3BD1": [
+      {
+        "name": "Définition de freinage",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "X74 - K4M, F4P, F4R, F5R ou F9Qt"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "X74 - F4Rt, L7X ou G9Tt"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "X73"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "X81 - F4R, F4Rt ou F9Qt"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "X81 - G9Tt, P9X ou V4Y"
+          },
+          {
+            "hex": "FF",
+            "dec": "255",
+            "label": "Non  prog."
+          }
+        ]
+      }
+    ],
+    "3BD3": [
+      {
+        "name": "Fonction ACC",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "absente"
+          },
+          {
+            "hex": "AC",
+            "dec": "172",
+            "label": "présente"
+          }
+        ]
+      },
+      {
+        "name": "Type de boite",
+        "options": [
+          {
+            "hex": "B5",
+            "dec": "181",
+            "label": "manuelle"
+          },
+          {
+            "hex": "BA",
+            "dec": "186",
+            "label": "automatique"
+          },
+          {
+            "hex": "FF",
+            "dec": "255",
+            "label": "Non prog"
+          }
+        ]
+      }
+    ]
+  },
+  "ACU3_MK2_X74___X73.xml": {
+    "3BD5": [
+      {
+        "name": "Autoriser capteur posit. siege CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser CLE INHIBITION",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser High G pour X73",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "E/S bit 0",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "zero"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "un"
+          }
+        ]
+      },
+      {
+        "name": "E/S bit 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "zero"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "un"
+          }
+        ]
+      },
+      {
+        "name": "E/S bit 4",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "zero"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "un"
+          }
+        ]
+      },
+      {
+        "name": "E/S bit 6",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "zero"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "un"
+          }
+        ]
+      },
+      {
+        "name": "E/S bit 7",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "zero"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "un"
+          }
+        ]
+      }
+    ],
+    "3BDA": [
+      {
+        "name": "Configuration inhibition PSG",
+        "options": [
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Frontale et latérale"
+          },
+          {
+            "hex": "19",
+            "dec": "25",
+            "label": "Frontale"
+          }
+        ]
+      }
+    ],
+    "3BD1": [
+      {
+        "name": "Autoriser AB CDC Niveau 1",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB CDC Niveau 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB PSG Niveau 1",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB PSG Niveau 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ligne 15",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ligne 16",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax AR CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax AR PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPB PSG en série avec enrouleur arrière coté PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPB CDC en série avec enrouleur arrière coté CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPV conducteur",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPV passager (pour X73)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      }
+    ],
+    "3BD9": [
+      {
+        "name": "Autoriser satellite conducteur",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser satellite passager",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfig"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "sans effet"
+          }
+        ]
+      }
+    ],
+    "3BD2": [
+      {
+        "name": "Ligne de MAF à corriger",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "PPV conducteur"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "PPV passager"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "PPB CDC en série avec enrouleur arrière cote CDC"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "PPB PSG en serie avec enrouleur arrière cote PSG"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "AirBag Frontal Passager Adaptatif Niveau 1"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "AirBag Frontal Passager Adaptatif Niveau 2"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "AirBag Frontal Conducteur Adaptatif Niveau 1"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "AirBag Frontal Conducteur Adaptatif Niveau 2"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "AB rideau CDC (1ère et 2ème rangées)"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "AB rideau PSG (1ère et 2ème rangées)"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "AirBag Lateral Thorax Avant Conducteur"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "AirBag Lateral Thorax Avant Passager"
+          },
+          {
+            "hex": "0D",
+            "dec": "13",
+            "label": "ligne 15"
+          },
+          {
+            "hex": "0E",
+            "dec": "14",
+            "label": "lign 16"
+          }
+        ]
+      },
+      {
+        "name": "Seuil CO ou CC ligne de MAF à corriger",
+        "options": [
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Circuit ouvert"
+          },
+          {
+            "hex": "19",
+            "dec": "25",
+            "label": "Court-circuit"
+          }
+        ]
+      }
+    ],
+    "3BDC": [
+      {
+        "name": "Configuration coté de direction",
+        "options": [
+          {
+            "hex": "695A",
+            "dec": "26970",
+            "label": "Configuration conduite à gauche"
+          },
+          {
+            "hex": "96A5",
+            "dec": "38565",
+            "label": "Configuration conduite à droite"
+          },
+          {
+            "hex": "FFFF",
+            "dec": "65535",
+            "label": "Pas de configuration"
+          }
+        ]
+      }
+    ],
+    "3BC0": [
+      {
+        "name": "Type de date a ecrire",
+        "options": [
+          {
+            "hex": "B0",
+            "dec": "176",
+            "label": "Date fabrication véhicule"
+          },
+          {
+            "hex": "C0",
+            "dec": "192",
+            "label": "Date intervention APV"
+          }
+        ]
+      }
+    ],
+    "3BD7": [
+      {
+        "name": "Inhibition AB_PSG en APV",
+        "options": [
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Activer AB_PSG"
+          },
+          {
+            "hex": "19",
+            "dec": "25",
+            "label": "Inhiber AB_PSG"
+          }
+        ]
+      }
+    ],
+    "3BE0": [
+      {
+        "name": "Verrouillage_Déverrouillage",
+        "options": [
+          {
+            "hex": "D0",
+            "dec": "208",
+            "label": "Verrouillage"
+          },
+          {
+            "hex": "E0",
+            "dec": "224",
+            "label": "Déverrouillage"
+          }
+        ]
+      }
+    ]
+  },
+  "ACU3_MK3_X74_2_v1.4.xml": {
+    "3BD5": [
+      {
+        "name": "Autoriser capteur posit. siege CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser CLE INHIBITION",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser High G pour X73",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      }
+    ],
+    "3BD2": [
+      {
+        "name": "Ligne de MAF à corriger",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "PPV conducteur"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "PPV passager"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "PPB CDC en série avec enrouleur arrière cote CDC"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "PPB PSG en serie avec enrouleur arrière cote PSG"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "AirBag Frontal Passager Adaptatif Niveau 1"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "AirBag Frontal Passager Adaptatif Niveau 2"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "AirBag Frontal Conducteur Adaptatif Niveau 1"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "AirBag Frontal Conducteur Adaptatif Niveau 2"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "AB rideau CDC (1ère et 2ème rangées)"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "AB rideau PSG (1ère et 2ème rangées)"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "AirBag Lateral Thorax Avant Conducteur"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "AirBag Lateral Thorax Avant Passager"
+          },
+          {
+            "hex": "0D",
+            "dec": "13",
+            "label": "ligne 15"
+          },
+          {
+            "hex": "0E",
+            "dec": "14",
+            "label": "ligne 16"
+          }
+        ]
+      },
+      {
+        "name": "Seuil CO ou CC ligne de MAF à corriger",
+        "options": [
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Circuit ouvert"
+          },
+          {
+            "hex": "19",
+            "dec": "25",
+            "label": "Court-circuit"
+          }
+        ]
+      }
+    ],
+    "3BDC": [
+      {
+        "name": "Configuration coté de direction",
+        "options": [
+          {
+            "hex": "695A",
+            "dec": "26970",
+            "label": "Configuration conduite à gauche"
+          },
+          {
+            "hex": "96A5",
+            "dec": "38565",
+            "label": "Configuration conduite à droite"
+          },
+          {
+            "hex": "FFFF",
+            "dec": "65535",
+            "label": "Pas de configuration"
+          }
+        ]
+      }
+    ],
+    "3BD7": [
+      {
+        "name": "Inhibition AB_PSG en APV",
+        "options": [
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Activer AB_PSG"
+          },
+          {
+            "hex": "19",
+            "dec": "25",
+            "label": "Inhiber AB_PSG"
+          }
+        ]
+      }
+    ],
+    "3BE0": [
+      {
+        "name": "Verrouillage_Déverrouillage",
+        "options": [
+          {
+            "hex": "D0",
+            "dec": "208",
+            "label": "Verrouillage"
+          },
+          {
+            "hex": "E0",
+            "dec": "224",
+            "label": "Déverrouillage"
+          }
+        ]
+      }
+    ],
+    "3BD1": [
+      {
+        "name": "Autoriser AB CDC Niveau 1",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB CDC Niveau 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB PSG Niveau 1",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB PSG Niveau 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ligne 15",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ligne 16",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax AR CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax AR PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPB PSG en série avec enrouleur arrière coté PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPB CDC en série avec enrouleur arrière coté CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPV conducteur",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPV passager (pour X73 et J81)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPB avant en serie J81",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPV conducteur",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser PPV passager (pour X73 et J81)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ligne 4",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Deconfigurer"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Configurer"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB CDC Niveau 1",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB CDC Niveau 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB PSG Niveau 1",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB PSG Niveau 2",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU CDC rangees 1 et 2 (J81)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Deconfigurer"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Configurer"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU PSG rangees 1 et 2 (J81)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax AR CDC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser ABLAT Thorax AR PSG",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU CDC 3eme rangee (J81)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Configuration"
+          }
+        ]
+      },
+      {
+        "name": "Autoriser AB RIDEAU PSG 3eme rangee (J81)",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Deconfiguration"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Configuration"
+          }
+        ]
+      }
+    ]
+  },
+  "Aide_Au_Parking___iDVU___X83___X61___X62__v11.xml": {
+    "3BD1": [
+      {
+        "name": "Annee Prog UCE",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Annee 2000"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Annee 2001"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Annee 2002"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Annee 2003"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Annee 2004"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Annee 2005"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Annee 2006"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Annee 2007"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "Annee 2008"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "Annee 2009"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "Annee 2010"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "Annee 2011"
+          },
+          {
+            "hex": "62",
+            "dec": "98",
+            "label": "Annee 1998"
+          }
+        ]
+      },
+      {
+        "name": "Mois Prog UCE",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "janvier"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Fevrier"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Mars"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Avril"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Mai"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Juin"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Juillet"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "Aout"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "Septembre"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "Octobre"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "Novembre"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "Decembre"
+          }
+        ]
+      }
+    ],
+    "3BC1": [
+      {
+        "name": "Buzzer Frequency",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Frequence 500hz"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Frequence 666hz"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Frequence 800Hz"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Frequence 1000hz"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Frequence 2000hz"
+          }
+        ]
+      }
+    ],
+    "3BB1": [
+      {
+        "name": "Buzzer Volume",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "desactiver la fonction"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Volume faible"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Volume moyen"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Volume moyen fort"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Volume assez fort"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Volume fort"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Volume trés fort"
+          }
+        ]
+      }
+    ],
+    "3BA1": [
+      {
+        "name": "Choix du Vehicule_Vehicle_Type",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "1 X62 Front Wheel Drive without Foot Step"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "2 X62 Front Wheel Drive with Foot Step"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "3 Rear Wheel Drive"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "4 Non utilisé"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "5 Par défaut"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "6 Non utilisé"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "X61"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "X83"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "9 Non Utilisé"
+          }
+        ]
+      },
+      {
+        "name": "Type boite de vitesse_Gearbox_type",
+        "options": [
+          {
+            "hex": "B5",
+            "dec": "181",
+            "label": "Boite Manuelle"
+          },
+          {
+            "hex": "BA",
+            "dec": "186",
+            "label": "Boite Automatique"
+          }
+        ]
+      }
+    ],
+    "3BE3": [
+      {
+        "name": "Configuration of inhibition button",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Bouton désactivé (disabled)"
+          },
+          {
+            "hex": "80",
+            "dec": "128",
+            "label": "Bouton activé (enabled)"
+          }
+        ]
+      }
+    ]
+  },
+  "Clim_X74_X73_Version_K.xml": {
+    "3BD0": [
+      {
+        "name": "Variable à configurer",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "255 avec commande PBE - 0 sans"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "255 avec capteur évapo - 0 sans"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "255 DàD - 0 DàG"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "type de compresseur"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "valeur du rapport entrainement"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Version de véhicule"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "avec ou sans chaudière"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "avec ou sans chauffage parking"
+          }
+        ]
+      }
+    ]
+  },
+  "Coslad_M2S.xml": {
+    "3BC0": [
+      {
+        "name": "Année",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "2000"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "2001"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "2002"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "2003"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "2004"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "2005"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "2006"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "2007"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "2008"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "2009"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "2010"
+          },
+          {
+            "hex": "63",
+            "dec": "99",
+            "label": "1999"
+          }
+        ]
+      },
+      {
+        "name": "Choix des dates",
+        "options": [
+          {
+            "hex": "B0",
+            "dec": "176",
+            "label": "Fabrication"
+          },
+          {
+            "hex": "C0",
+            "dec": "192",
+            "label": "Après-Vente"
+          }
+        ]
+      },
+      {
+        "name": "Jour",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "1"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "2"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "3"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "4"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "5"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "6"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "7"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "8"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "9"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "10"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "11"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "12"
+          },
+          {
+            "hex": "0D",
+            "dec": "13",
+            "label": "13"
+          },
+          {
+            "hex": "0E",
+            "dec": "14",
+            "label": "14"
+          },
+          {
+            "hex": "0F",
+            "dec": "15",
+            "label": "15"
+          },
+          {
+            "hex": "10",
+            "dec": "16",
+            "label": "16"
+          },
+          {
+            "hex": "11",
+            "dec": "17",
+            "label": "17"
+          },
+          {
+            "hex": "12",
+            "dec": "18",
+            "label": "18"
+          },
+          {
+            "hex": "13",
+            "dec": "19",
+            "label": "19"
+          },
+          {
+            "hex": "14",
+            "dec": "20",
+            "label": "20"
+          },
+          {
+            "hex": "15",
+            "dec": "21",
+            "label": "21"
+          },
+          {
+            "hex": "16",
+            "dec": "22",
+            "label": "22"
+          },
+          {
+            "hex": "17",
+            "dec": "23",
+            "label": "23"
+          },
+          {
+            "hex": "18",
+            "dec": "24",
+            "label": "24"
+          },
+          {
+            "hex": "19",
+            "dec": "25",
+            "label": "25"
+          },
+          {
+            "hex": "1A",
+            "dec": "26",
+            "label": "26"
+          },
+          {
+            "hex": "1B",
+            "dec": "27",
+            "label": "27"
+          },
+          {
+            "hex": "1C",
+            "dec": "28",
+            "label": "28"
+          },
+          {
+            "hex": "1D",
+            "dec": "29",
+            "label": "29"
+          },
+          {
+            "hex": "1E",
+            "dec": "30",
+            "label": "30"
+          },
+          {
+            "hex": "1F",
+            "dec": "31",
+            "label": "31"
+          }
+        ]
+      },
+      {
+        "name": "Mois",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Janvier"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Février"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Mars"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Avril"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Mai"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Juin"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Juillet"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "Août"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "Septembre"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "Octobre"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "Novembre"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "Décembre"
+          }
+        ]
+      }
+    ],
+    "3BA1": [
+      {
+        "name": "Type de véhicule",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "A documenté"
+          },
+          {
+            "hex": "73",
+            "dec": "115",
+            "label": "VELSATIS"
+          },
+          {
+            "hex": "74",
+            "dec": "116",
+            "label": "LAGUNA II"
+          },
+          {
+            "hex": "81",
+            "dec": "129",
+            "label": "ESPACE IV"
+          }
+        ]
+      }
+    ]
+  },
+  "S2000_Atmo___SoftA3.xml": {
+    "3BE1": [
+      {
+        "name": "Boite de vitesses",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "manuelle"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "automatique"
+          }
+        ]
+      }
+    ],
+    "3BE2": [
+      {
+        "name": "Climatisation",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "sans"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "à cylindrée fixe"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "à cylindrée variable"
+          }
+        ]
+      }
+    ],
+    "3BE3": [
+      {
+        "name": "Direction assistee",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "sans"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "avec"
+          }
+        ]
+      }
+    ],
+    "3BE4": [
+      {
+        "name": "Thermoplongeurs",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "sans"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "avec"
+          }
+        ]
+      }
+    ],
+    "3BE6": [
+      {
+        "name": "Regulateur de vitesse",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "sans"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "avec"
+          }
+        ]
+      }
+    ],
+    "3BD0": [
+      {
+        "name": "Consigne",
+        "options": [
+          {
+            "hex": "D1",
+            "dec": "209",
+            "label": "Régime de ralenti"
+          }
+        ]
+      },
+      {
+        "name": "Correction",
+        "options": [
+          {
+            "hex": "10",
+            "dec": "16",
+            "label": "INCREMENTER"
+          },
+          {
+            "hex": "20",
+            "dec": "32",
+            "label": "DECREMENTER"
+          }
+        ]
+      }
+    ]
+  },
+  "SSPP_BPF_V2.1.xml": {
+    "3B03": [
+      {
+        "name": "Configuration_X85",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Wrong"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "True"
+          }
+        ]
+      },
+      {
+        "name": "Configuration_X77",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Wrong"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "True"
+          }
+        ]
+      }
+    ],
+    "3B05": [
+      {
+        "name": "FlagMemoSelectionJeuRoues",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Summer"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Winter"
+          }
+        ]
+      }
+    ],
+    "3B07": [
+      {
+        "name": "PositionRoue",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Front left"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Front right"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Rear right"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Rear left"
+          }
+        ]
+      }
+    ],
+    "3B01": [
+      {
+        "name": "Inhibition_SSPP",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Wrong"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "True"
+          }
+        ]
+      },
+      {
+        "name": "Inhibition_Localisation",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Wrong"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "True"
+          }
+        ]
+      }
+    ]
+  },
+  "UCE_SSPP.xml": {
+    "3BD1": [
+      {
+        "name": "   Présence PAX",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "PAX présent"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "PAX non présent"
+          }
+        ]
+      },
+      {
+        "name": "   SSPP Inhibition",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "SSPP présent"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "SSPP non présent"
+          }
+        ]
+      },
+      {
+        "name": "   Type de Véhicule en HEXA",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "X73 sélectionnée"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "X64 sélectionnée"
+          }
+        ]
+      }
+    ]
+  },
+  "UCH___M2S_X74_et_X73.xml": {
+    "3BD0": [
+      {
+        "name": "N° Bit de configuration à modifier",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Bit 0"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Bit 1"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Bit 2"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Bit 3"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Bit 4"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Bit 5"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Bit 6"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Bit 7"
+          }
+        ]
+      },
+      {
+        "name": "N° Octet à configurer",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Octet 1"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Octet 2"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Octet 3"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Octet 4"
+          }
+        ]
+      },
+      {
+        "name": "Valeur variable à configurer",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "0"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "1"
+          }
+        ]
+      }
+    ],
+    "3BD1": [
+      {
+        "name": "Selectionner une loi",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "Loi 0"
+          },
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Loi 1"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Loi 2"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Loi 3"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Loi 4"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Loi 5"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Loi 6"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Loi 7"
+          }
+        ]
+      },
+      {
+        "name": "N° Octet",
+        "options": [
+          {
+            "hex": "01",
+            "dec": "1",
+            "label": "Octet 1"
+          },
+          {
+            "hex": "02",
+            "dec": "2",
+            "label": "Octet 2"
+          },
+          {
+            "hex": "03",
+            "dec": "3",
+            "label": "Octet 3"
+          },
+          {
+            "hex": "04",
+            "dec": "4",
+            "label": "Octet 4"
+          },
+          {
+            "hex": "05",
+            "dec": "5",
+            "label": "Octet 5"
+          },
+          {
+            "hex": "06",
+            "dec": "6",
+            "label": "Octet 6"
+          },
+          {
+            "hex": "07",
+            "dec": "7",
+            "label": "Octet 7"
+          },
+          {
+            "hex": "08",
+            "dec": "8",
+            "label": "Octet 8"
+          },
+          {
+            "hex": "09",
+            "dec": "9",
+            "label": "Octet 9"
+          },
+          {
+            "hex": "0A",
+            "dec": "10",
+            "label": "Octet 10"
+          },
+          {
+            "hex": "0B",
+            "dec": "11",
+            "label": "Octet 11"
+          },
+          {
+            "hex": "0C",
+            "dec": "12",
+            "label": "Octet 12"
+          },
+          {
+            "hex": "0D",
+            "dec": "13",
+            "label": "Octet 13"
+          },
+          {
+            "hex": "0E",
+            "dec": "14",
+            "label": "Octet 14"
+          }
+        ]
+      }
+    ]
+  },
+  "tdbX74_X73.xml": {
+    "3BC4": [
+      {
+        "name": "config présence ACC",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "ACC présent"
+          },
+          {
+            "hex": "55",
+            "dec": "85",
+            "label": "ACC absent"
+          }
+        ]
+      },
+      {
+        "name": "Sélection configuration",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "ACC présent"
+          },
+          {
+            "hex": "55",
+            "dec": "85",
+            "label": "ACC absent"
+          }
+        ]
+      }
+    ],
+    "3BC1": [
+      {
+        "name": "config langue",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "francais"
+          },
+          {
+            "hex": "10",
+            "dec": "16",
+            "label": "anglais"
+          },
+          {
+            "hex": "20",
+            "dec": "32",
+            "label": "italien"
+          },
+          {
+            "hex": "30",
+            "dec": "48",
+            "label": "allemand"
+          },
+          {
+            "hex": "40",
+            "dec": "64",
+            "label": "espagnol"
+          },
+          {
+            "hex": "50",
+            "dec": "80",
+            "label": "hollandais"
+          },
+          {
+            "hex": "60",
+            "dec": "96",
+            "label": "portugais"
+          },
+          {
+            "hex": "70",
+            "dec": "112",
+            "label": "turque"
+          },
+          {
+            "hex": "80",
+            "dec": "128",
+            "label": "Japonais"
+          },
+          {
+            "hex": "90",
+            "dec": "144",
+            "label": "Russe"
+          }
+        ]
+      }
+    ],
+    "3BC3": [
+      {
+        "name": "config unité pneu",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "BAR"
+          },
+          {
+            "hex": "55",
+            "dec": "85",
+            "label": "PSI"
+          }
+        ]
+      }
+    ],
+    "3BC5": [
+      {
+        "name": "config boite",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "BVA Seuil régime 1600 rpm"
+          },
+          {
+            "hex": "55",
+            "dec": "85",
+            "label": "BVM Seuil régime 1600 rpm"
+          },
+          {
+            "hex": "91",
+            "dec": "145",
+            "label": "BVA Seuil régime 1"
+          },
+          {
+            "hex": "92",
+            "dec": "146",
+            "label": "BVM Seuil régime 1"
+          },
+          {
+            "hex": "95",
+            "dec": "149",
+            "label": "BVA Seuil régime 600 rpm"
+          },
+          {
+            "hex": "96",
+            "dec": "150",
+            "label": "BVM Seuil régime 600 rpm"
+          }
+        ]
+      },
+      {
+        "name": "Sélection configuration Boite",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "BVA"
+          },
+          {
+            "hex": "55",
+            "dec": "85",
+            "label": "BVM"
+          }
+        ]
+      }
+    ],
+    "3BC2": [
+      {
+        "name": "config type véhicule",
+        "options": [
+          {
+            "hex": "00",
+            "dec": "0",
+            "label": "X74"
+          },
+          {
+            "hex": "10",
+            "dec": "16",
+            "label": "X73"
+          },
+          {
+            "hex": "F0",
+            "dec": "240",
+            "label": "non configuré"
+          }
+        ]
+      }
+    ]
+  }
+}
