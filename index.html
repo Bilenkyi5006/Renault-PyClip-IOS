@@ -1061,6 +1061,11 @@ const FAM_ADDR = {
     if(match&&CF_OPTS[match][h]&&CF_OPTS[match][h].length) return CF_OPTS[match][h];
     return null;
   }
+  
+  let activeCmdCode = null;
+  window.openCmdScreen = (code) => { activeCmdCode = code; if(typeof renderEcu==="function") renderEcu(); };
+  window.closeCmdScreen = () => { activeCmdCode = null; if(typeof renderEcu==="function") renderEcu(); };
+  window.execCmdOpt = async (code, baseHex, valHex, pre) => { if(pre && !confirm("Умова: "+pre+"\nПродовжити?")) return; const tx = baseHex.slice(0,4).toUpperCase() + valHex.toUpperCase(); if(!confirm("Відправити команду?\nTX: "+tx)) return; if(connMode==="off"){isDemo=true;setConnUI("demo");} const raw = await sendCmd(tx,1800); const clean = (raw||"").replace(/[\r>]/g," ").trim() || "NO DATA"; const ok = clean !== "NO DATA" && !clean.toUpperCase().replace(/[^0-9A-F]/g,"").includes("7F"); cmdResults[code] = {ok, tx, rx: clean}; if(typeof renderEcu==="function") renderEcu(); };
   function updateCmdPreview(code, baseHex) {
     const cObj = (currentEcu && currentEcu.commands || []).find(x => x.code === code);
     const el = document.getElementById(`cmdprev_${code}`);
