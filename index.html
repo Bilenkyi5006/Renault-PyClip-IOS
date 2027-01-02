@@ -2222,7 +2222,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
     $('sub-ac').innerHTML = renderCmdCards(acCmds, 'У цьому блоці немає команд тесту виконавчих механізмів (AC).');
 
     // SP (Special functions & scenarios)
-    const spCmds = allCmds.filter(c => ((c.code||'').toUpperCase().startsWith('SP') || (c.type||'').toUpperCase().includes('SP')) && (!q || (c.code||'').toLowerCase().includes(q) || (c.name||'').toLowerCase().includes(q)));
+    const spCmds = allCmds.filter(c => !['CF','RZ','VP','AC'].includes((c.code||'').toUpperCase().slice(0,2)) && (!q || (c.code||'').toLowerCase().includes(q) || (c.name||'').toLowerCase().includes(q)));
     $('sub-sp').innerHTML = renderCmdCards(spCmds, 'У цьому блоці немає окремих сервісних команд (SP).');
 
     const favList = (currentEcu.params || []).filter(p => favSet.has(p.code) && match(p));
