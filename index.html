@@ -1672,7 +1672,7 @@ false&&$('btnBackScan').addEventListener('click', async () => {
   }
 
   let activeEcuSub = null;
-  window.openEcuSub = (sub) => {
+  window.openEcuSub = (sub) => { activeCmdCode = null;
     activeEcuSub = sub;
     $('ecuMenuGrid').classList.add('hidden');
     $('ecuSubWrap').classList.remove('hidden');
